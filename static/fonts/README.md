@@ -1,0 +1,7 @@
+Fonts bundled with the project (self-hosted, no Google Fonts requests):
+
+- Inter (The Inter Project Authors), SIL Open Font License 1.1
+- Noto Sans Bengali, Noto Serif, Noto Serif Bengali (Google / Noto project), SIL Open Font License 1.1
+
+`web/` holds WOFF2 files for the website; `print/` holds OTF/TTF files that WeasyPrint embeds in PDFs.
+The license text is in OFL.txt. The OFL allows bundling and embedding in software and documents.

@@ -1,0 +1,20 @@
+Senior Backend Engineer (Python/Django) - Brightpath Logistics
+
+Brightpath Logistics is hiring a backend engineer to scale our delivery platform.
+
+What you'll do
+* Design and build REST APIs in Django and Django REST Framework.
+* Keep p95 latency under 200 ms for our tracking endpoints.
+* Run background jobs with Celery and Redis.
+* Own our PostgreSQL schema and write migrations.
+* Ship with Docker, GitHub Actions and AWS (ECS, S3, RDS).
+* Review code and mentor two junior engineers.
+
+Requirements
+- 4+ years with Python in production.
+- Solid understanding of data structures, system design and distributed systems.
+- Experience writing unit tests with pytest.
+- Comfortable on Linux and with Git.
+
+Bonus
+- Kubernetes, Terraform or Go experience is a plus.

@@ -1,0 +1,139 @@
+{% extends "mockups/_layout.html" %}{% load static ui %}
+{% block title %}Editor with Tailor panel · Seamline{% endblock %}
+{% block chrome %}
+{# The editor has its own compact top bar instead of the marketing nav #}
+<header class="sticky top-0 z-30 border-b border-ink-200 bg-white">
+  <div class="flex h-14 items-center gap-3 px-4">
+    <a href="landing.html" class="shrink-0">{% include "partials/logo.html" with cls="size-7" %}<span class="sr-only">Seamline home</span></a>
+    <div class="min-w-0">
+      <p class="truncate text-sm font-semibold">Ayesha Rahman · Resume</p>
+      <p class="flex items-center gap-1 text-xs text-ink-700">{% icon "check" "size-3.5 text-accent-700" %}Saved in this browser</p>
+    </div>
+    <label class="ml-4 hidden lg:flex items-center gap-2 text-sm"><span class="text-ink-700">Version</span>
+      <select class="rounded-md border border-ink-500 bg-white px-2 py-1.5 text-sm">
+        <option>Base resume</option><option selected>Northwind, Senior Data Analyst</option><option>Brightpath, BI Lead</option>
+      </select>
+    </label>
+    <div class="ml-auto flex items-center gap-2">
+      <div role="radiogroup" aria-label="Paper size" class="hidden sm:inline-flex rounded-md border border-ink-300 p-0.5 text-xs font-semibold">
+        <button role="radio" aria-checked="true" class="rounded bg-ink-900 px-2 py-1 text-white">A4</button>
+        <button role="radio" aria-checked="false" class="rounded px-2 py-1 text-ink-700">US Letter</button>
+      </div>
+      <a href="templates.html" class="btn-ghost btn-sm hidden md:inline-flex">{% icon "layout-template" "size-4" %}Modern</a>
+      <button class="btn-primary btn-sm">{% icon "download" "size-4" %}Download PDF</button>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block main %}
+<div class="grid min-h-[calc(100vh-5.5rem)] lg:grid-cols-[minmax(320px,380px)_1fr_minmax(340px,400px)]">
+  {# ---------- Left: form ---------- #}
+  <section aria-label="Edit" class="border-r border-ink-200 bg-white">
+    <nav aria-label="Sections" class="flex gap-1 overflow-x-auto border-b border-ink-200 px-3 py-2 text-sm font-medium">
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">Contact</a>
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">Summary</a>
+      <a href="#" aria-current="true" class="rounded-md bg-primary-50 px-2.5 py-1.5 text-primary-800">Experience</a>
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">Education</a>
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">Skills</a>
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">+ Section</a>
+    </nav>
+    <div class="space-y-5 p-4">
+      <div class="card p-4">
+        <div class="flex items-start gap-2">
+          {% icon "grip-vertical" "size-4 mt-1 text-ink-500" %}
+          <div class="grid flex-1 gap-3 sm:grid-cols-2">
+            <div class="sm:col-span-2"><label class="label" for="role">Job title</label><input id="role" class="input" value="Data Analyst"></div>
+            <div><label class="label" for="org">Employer</label><input id="org" class="input" value="Northwind Retail Ltd."></div>
+            <div><label class="label" for="loc">City</label><input id="loc" class="input" value="Dhaka"></div>
+            <div><label class="label" for="s">Start</label><input id="s" class="input" value="Mar 2023"></div>
+            <div><label class="label" for="e">End</label><input id="e" class="input" value="Present"></div>
+          </div>
+        </div>
+        <p class="label mt-4">Bullets</p>
+        <ul class="space-y-2">
+          <li class="rounded-md border-2 border-primary-600 bg-primary-50/40 p-2 text-sm"><span class="sr-only">Changed by an accepted suggestion: </span>Built a Power BI sales dashboard for stakeholder reporting to 40 regional managers, replacing 6 weekly Excel reports.<span class="mt-1 flex items-center gap-1 text-xs font-medium text-primary-800">{% icon "sparkles" "size-3.5" %}Edited by a suggestion you accepted · <button class="underline">Undo</button></span></li>
+          <li class="rounded-md border border-ink-300 p-2 text-sm">Wrote SQL queries to clean 2 million transaction records, cutting month-end reporting from 3 days to 4 hours.</li>
+          <li class="rounded-md border border-ink-300 p-2 text-sm">Analysed customer churn with Python (pandas) and presented findings that shaped a loyalty pilot.</li>
+        </ul>
+        <button class="btn-ghost btn-sm mt-3">{% icon "plus" "size-4" %}Add bullet</button>
+      </div>
+      <div class="card p-4 text-sm"><p class="font-semibold">Junior Business Analyst</p><p class="text-ink-700">Brightpath Logistics · Jan 2022 – Feb 2023</p></div>
+      <button class="btn-ghost w-full">{% icon "plus" "size-4" %}Add a job</button>
+    </div>
+  </section>
+
+  {# ---------- Middle: live preview (server-rendered, same template as the PDF) ---------- #}
+  <section aria-label="Preview" class="bg-ink-100 px-6 py-8">
+    <div class="mx-auto max-w-[640px]">
+      <div class="mb-3 flex items-center justify-between text-xs text-ink-700">
+        <span class="flex items-center gap-1">{% icon "eye" "size-3.5" %}Live preview · page 1 of 1</span>
+        <span>Updates as you type</span>
+      </div>
+      <div class="paper overflow-hidden rounded-sm"><img src="{% static 'img/templates/modern-en-A4.webp' %}" alt="Live preview of the resume in the Modern template" width="909" height="1286"></div>
+    </div>
+  </section>
+
+  {# ---------- Right: Tailor panel ---------- #}
+  <aside aria-label="Tailor to a job" class="border-l border-ink-200 bg-white" x-data="{ s1: 'accepted', s2: 'open', s3: 'open' }">
+    <div class="flex items-center justify-between border-b border-ink-200 px-4 py-3">
+      <h2 class="flex items-center gap-2 font-semibold">{% icon "target" "size-5 text-primary-700" %}Tailor</h2>
+      <button class="btn btn-sm text-ink-700 hover:bg-ink-50">{% icon "history" "size-4" %}Versions</button>
+    </div>
+    <div class="space-y-5 p-4">
+      <div>
+        <label class="label" for="jd">Job description</label>
+        <textarea id="jd" rows="4" class="input text-sm">Senior Data Analyst, Northwind Retail. You will own stakeholder reporting for regional sales, design A/B tests for promotions, and maintain our dbt models in BigQuery. Strong SQL and Power BI required…</textarea>
+        <p class="mt-1 text-xs text-ink-700">1,420 of 20,000 characters</p>
+      </div>
+      <div class="rounded-lg border border-ink-200 p-4">
+        <div class="flex items-end justify-between">
+          <p class="text-sm font-semibold">Keyword match</p>
+          <p><span class="text-2xl font-bold tabular-nums">74</span><span class="text-sm text-ink-700"> / 100</span><span class="ml-2 chip bg-match-bg text-match-fg">+16</span></p>
+        </div>
+        <div class="mt-2 h-2 rounded-full bg-ink-100"><div class="h-2 w-[74%] rounded-full bg-primary-600"></div></div>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div><dt class="mb-1.5 font-medium text-ink-700">Matched (6)</dt><dd class="flex flex-wrap gap-1.5"><span class="chip-match">{% icon "circle-check" "size-3.5" %}SQL</span><span class="chip-match">{% icon "circle-check" "size-3.5" %}Power BI</span><span class="chip-match">{% icon "circle-check" "size-3.5" %}stakeholder reporting</span><span class="chip-match">{% icon "circle-check" "size-3.5" %}Python</span><span class="chip-match">{% icon "circle-check" "size-3.5" %}dashboards</span><span class="chip-match">{% icon "circle-check" "size-3.5" %}retail</span></dd></div>
+          <div><dt class="mb-1.5 font-medium text-ink-700">Weak, mentioned once (1)</dt><dd class="flex flex-wrap gap-1.5"><span class="chip-weak">{% icon "circle-alert" "size-3.5" %}A/B testing</span></dd></div>
+          <div><dt class="mb-1.5 font-medium text-ink-700">Missing (2)</dt><dd class="flex flex-wrap gap-1.5"><span class="chip-miss">{% icon "x" "size-3.5" %}dbt</span><span class="chip-miss">{% icon "x" "size-3.5" %}BigQuery</span></dd></div>
+        </dl>
+        <p class="mt-3 flex items-start gap-1.5 text-xs text-ink-700">{% icon "info" "size-3.5 mt-0.5 shrink-0" %}Missing keywords are only worth adding if you've really used them.</p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold">Suggested edits (3)</h3>
+        <ol class="mt-3 space-y-3">
+          <li class="rounded-lg border border-ink-200 p-3 text-sm" :class="s1 === 'accepted' && 'bg-ink-50'">
+            <p class="flex items-center gap-1.5 text-xs font-semibold text-accent-800">{% icon "circle-check" "size-3.5" %}Accepted · Experience, bullet 1</p>
+            <p class="mt-1.5 text-ink-700">…sales dashboard <span class="diff-del">used by</span> <span class="diff-add">for stakeholder reporting to</span> 40 regional managers…</p>
+          </li>
+          <li class="rounded-lg border border-ink-200 p-3 text-sm" x-show="s2 !== 'rejected'">
+            <p class="text-xs font-semibold text-ink-700">Experience, bullet 3 · adds “A/B testing”</p>
+            <div class="mt-2 grid gap-2">
+              <p class="rounded-md bg-ink-50 p-2"><span class="mb-0.5 block text-[11px] font-semibold uppercase tracking-wide text-ink-700">Now</span>Analysed customer churn with Python (pandas) and presented findings that shaped a loyalty pilot.</p>
+              <p class="rounded-md border border-ink-200 p-2"><span class="mb-0.5 block text-[11px] font-semibold uppercase tracking-wide text-ink-700">Suggested</span>Analysed customer churn with Python (pandas) <span class="diff-add">and ran an A/B test of the loyalty pilot</span>, presenting findings to sales leads.</p>
+            </div>
+            <p class="mt-2 flex items-start gap-1.5 text-xs text-ink-700">{% icon "info" "size-3.5 mt-0.5 shrink-0" %}Add this only if it's true for you.</p>
+            <div class="mt-3 flex gap-2" x-show="s2 === 'open'">
+              <button class="btn-primary btn-sm" @click="s2 = 'accepted'">{% icon "check" "size-4" %}Accept</button>
+              <button class="btn-ghost btn-sm">{% icon "pencil" "size-4" %}Edit</button>
+              <button class="btn-ghost btn-sm" @click="s2 = 'rejected'">{% icon "x" "size-4" %}Reject</button>
+            </div>
+            <p x-show="s2 === 'accepted'" x-cloak class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-accent-800 animate-pop">{% icon "circle-check" "size-3.5" %}Accepted, the preview has updated</p>
+          </li>
+          <li class="rounded-lg border border-dashed border-ink-300 p-3 text-sm">
+            <p class="text-xs font-semibold text-ink-700">Skills · “dbt” and “BigQuery”</p>
+            <p class="mt-1.5 text-ink-700">No bullet mentions these, so there's nothing to reword. If you've used them, add a line yourself.</p>
+            <button class="btn-ghost btn-sm mt-2">{% icon "plus" "size-4" %}Add to Skills myself</button>
+          </li>
+        </ol>
+      </div>
+      <div class="rounded-lg bg-primary-50 p-4">
+        <label class="label text-primary-900" for="vname">Save as a version for this job</label>
+        <div class="flex gap-2"><input id="vname" class="input text-sm" value="Northwind, Senior Data Analyst"><button class="btn-primary btn-sm shrink-0">{% icon "save" "size-4" %}Save</button></div>
+        <p class="mt-2 text-xs text-primary-900">Also adds the job to your tracker.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}

@@ -1,0 +1,8 @@
+{% load ui %}<div id="bib-out" role="status" aria-live="polite">
+  {% if error %}<p class="text-sm text-miss-fg">{{ error }}</p>{% endif %}
+  {% if refs %}
+  <ol class="space-y-2 pl-5 text-sm leading-relaxed text-ink-900 list-decimal">{% for r in refs %}<li>{{ r|safe }}</li>{% endfor %}</ol>
+  {% if more %}<p class="mt-2 text-xs text-ink-700">And {{ more }} more. The editor imports them all.</p>{% endif %}
+  {% endif %}
+  {% for w in warnings %}<p class="mt-2 flex items-start gap-1.5 text-xs text-weak-fg">{% icon "info" "size-3.5 mt-0.5 shrink-0" %}{{ w }}</p>{% endfor %}
+</div>

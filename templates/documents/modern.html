@@ -1,0 +1,43 @@
+{% load documents %}{# Modern: one column, indigo accents, sans-serif. ATS-friendly: real text, single column, standard headings. #}
+<link rel="stylesheet" href="/static/css/resume-print.css">
+<style>
+.doc--modern { font-family: "Doc Sans", "Doc Bangla", sans-serif; }
+.doc--modern .head { border-bottom: 2.2pt solid #4338CA; padding-bottom: 8pt; margin-bottom: 10pt; }
+.doc--modern .name { font-size: 22pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+.doc--modern .headline { font-size: 11.5pt; color: #4338CA; font-weight: 600; margin-top: 2pt; }
+.doc--modern .contact { font-size: 8.8pt; color: #374151; margin-top: 5pt; }
+.doc--modern .section { margin-top: 10pt; }
+.doc--modern .sec-title { font-size: 9.5pt; font-weight: 700; color: #4338CA; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 0.6pt solid #C7D2FE; padding-bottom: 2pt; margin-bottom: 5pt; }
+.doc--modern .entry { margin-top: 6pt; }
+.doc--modern .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+.doc--modern .role { font-weight: 600; font-size: 10.3pt; }
+.doc--modern .org { color: #374151; }
+.doc--modern .dates { font-size: 8.8pt; color: #4B5563; white-space: nowrap; }
+.doc--modern .skills td { padding: 1.5pt 0; vertical-align: top; }
+.doc--modern .skills td:first-child { font-weight: 600; width: 28%; padding-right: 8pt; }
+</style>
+<article class="doc doc--modern" lang="{{ doc.lang|default:'en' }}">
+  <header class="head">
+    <h1 class="name">{{ doc.basics.name }}</h1>
+    {% if doc.basics.headline %}<p class="headline">{{ doc.basics.headline }}</p>{% endif %}
+    <p class="contact">{% include "documents/_basics.html" with b=doc.basics %}</p>
+  </header>
+  {% if doc.basics.summary %}<section class="section"><h2 class="sec-title">{{ "Summary"|doclabel:doc.lang }}</h2><p>{{ doc.basics.summary }}</p></section>{% endif %}
+  {% if doc.experience %}<section class="section"><h2 class="sec-title">{{ "Experience"|doclabel:doc.lang }}</h2>
+    {% for e in doc.experience %}<div class="entry">
+      <div class="row"><p><span class="role">{{ e.role }}</span> <span class="org">· {{ e.company }}{% if e.location %}, {{ e.location }}{% endif %}</span></p><p class="dates">{{ e.start|docdate:doc.lang }} – {{ e.end|docdate:doc.lang }}</p></div>
+      <ul class="bullets">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+    </div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.projects %}<section class="section"><h2 class="sec-title">{{ "Projects"|doclabel:doc.lang }}</h2>
+    {% for p in doc.projects %}<div class="entry"><div class="row"><p class="role">{{ p.name }}</p><p class="dates">{{ p.link }}</p></div>
+      <ul class="bullets">{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul></div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.education %}<section class="section"><h2 class="sec-title">{{ "Education"|doclabel:doc.lang }}</h2>
+    {% for e in doc.education %}<div class="entry"><div class="row"><p><span class="role">{{ e.degree }}</span> <span class="org">· {{ e.school }}</span></p><p class="dates">{{ e.start|docdate:doc.lang }} – {{ e.end|docdate:doc.lang }}</p></div>{% if e.details %}<p class="org">{{ e.details }}</p>{% endif %}</div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.skills %}<section class="section"><h2 class="sec-title">{{ "Skills"|doclabel:doc.lang }}</h2>
+    <table class="skills">{% for s in doc.skills %}<tr><td>{{ s.group }}</td><td>{{ s.items|join:", " }}</td></tr>{% endfor %}{% if doc.languages %}<tr><td>{{ "Languages"|doclabel:doc.lang }}</td><td>{{ doc.languages|join:", " }}</td></tr>{% endif %}</table>
+  </section>{% endif %}
+  {% if show_footer %}<p class="made-with">Made with {{ site_name|default:"Seamline" }}</p>{% endif %}
+</article>

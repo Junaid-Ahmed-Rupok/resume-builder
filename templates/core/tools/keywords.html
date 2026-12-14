@@ -1,0 +1,13 @@
+{% extends "core/tools/_base.html" %}{% load ui %}
+{% block title %}Job description keyword finder: free · {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Paste a job description to list its skills, tools and qualifications, with the required ones marked. Free, no sign-up.{% endblock %}
+{% block tool %}
+<h1 class="mt-8 text-3xl font-bold tracking-tight">Job keyword finder</h1>
+<p class="mt-2 max-w-2xl text-ink-700">Paste a job post. We list the skills, tools and qualifications it asks for, most important first.</p>
+<form method="post" class="mt-8" hx-post="{% url 'tool_keywords' %}" hx-target="#kw-result" hx-swap="outerHTML" hx-disabled-elt="find button">{% csrf_token %}
+  <label for="jd" class="label">The job post</label>
+  <textarea id="jd" name="jd" rows="10" maxlength="20000" class="input text-sm" placeholder="Paste the job description here">{{ jd }}</textarea>
+  <button class="btn-primary mt-4">{% icon "sparkles" "size-4" %}Find the keywords</button>
+</form>
+<div class="mt-8">{% include "core/tools/_keywords_result.html" %}</div>
+{% endblock %}

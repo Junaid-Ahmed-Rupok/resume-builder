@@ -1,0 +1,57 @@
+{% extends "mockups/_layout.html" %}{% load static ui %}
+{% block title %}Editor on a phone · Seamline{% endblock %}
+{% block main %}
+<div class="container-page py-10">
+  <h1 class="text-2xl font-bold tracking-tight">Editor on a phone</h1>
+  <p class="mt-2 max-w-2xl text-ink-700">On small screens the three panes become three tabs at the bottom: Edit, Preview and Tailor. Shown here side by side at 390 px wide. The first phone is clickable.</p>
+  <div class="mt-10 flex flex-wrap justify-center gap-10">
+    {% for tab in tabs %}
+    <div class="w-[390px] max-w-full" x-data="{ tab: '{{ tab }}' }">
+      <p class="mb-3 text-center text-sm font-semibold text-ink-700">{{ forloop.counter }}. {{ tab|title }} tab</p>
+      <div class="relative flex h-[780px] flex-col overflow-hidden rounded-[2.2rem] border-[10px] border-ink-900 bg-white shadow-lift">
+        <div class="flex items-center gap-2 border-b border-ink-200 px-4 py-3">
+          {% include "partials/logo.html" with cls="size-6" %}
+          <div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">Northwind, Senior Data Analyst</p><p class="text-[11px] text-ink-700">Saved in this browser</p></div>
+          <button class="btn-primary btn-sm px-2.5">{% icon "download" "size-4" label="Download PDF" %}</button>
+        </div>
+        <div class="flex-1 overflow-y-auto">
+          {# Edit #}
+          <div x-show="tab === 'edit'" class="space-y-4 p-4">
+            <div class="flex gap-1.5 overflow-x-auto text-xs font-medium"><span class="rounded-full bg-primary-50 px-3 py-1.5 text-primary-800">Experience</span><span class="rounded-full bg-ink-100 px-3 py-1.5 text-ink-700">Contact</span><span class="rounded-full bg-ink-100 px-3 py-1.5 text-ink-700">Summary</span><span class="rounded-full bg-ink-100 px-3 py-1.5 text-ink-700">Skills</span></div>
+            <div><label class="label">Job title</label><input class="input" value="Data Analyst"></div>
+            <div><label class="label">Employer</label><input class="input" value="Northwind Retail Ltd."></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="label">Start</label><input class="input" value="Mar 2023"></div><div><label class="label">End</label><input class="input" value="Present"></div></div>
+            <p class="label">Bullets</p>
+            <p class="rounded-md border-2 border-primary-600 p-2 text-sm">Built a Power BI sales dashboard for stakeholder reporting to 40 regional managers…<span class="mt-1 flex items-center gap-1 text-xs font-medium text-primary-800">{% icon "sparkles" "size-3.5" %}From a suggestion</span></p>
+            <p class="rounded-md border border-ink-300 p-2 text-sm">Wrote SQL queries to clean 2 million transaction records…</p>
+            <button class="btn-ghost btn-sm w-full">{% icon "plus" "size-4" %}Add bullet</button>
+          </div>
+          {# Preview #}
+          <div x-show="tab === 'preview'" x-cloak class="bg-ink-100 p-4">
+            <div class="paper overflow-hidden rounded-sm"><img src="{% static 'img/templates/modern-en-A4.webp' %}" alt="Resume preview" width="909" height="1286"></div>
+            <p class="mt-3 text-center text-xs text-ink-700">Pinch to zoom · Page 1 of 1</p>
+          </div>
+          {# Tailor #}
+          <div x-show="tab === 'tailor'" x-cloak class="space-y-4 p-4">
+            <div class="flex items-center justify-between"><p class="text-sm font-semibold">Keyword match</p><p><span class="text-xl font-bold">74</span><span class="text-sm text-ink-700"> / 100</span></p></div>
+            <div class="h-2 rounded-full bg-ink-100"><div class="h-2 w-[74%] rounded-full bg-primary-600"></div></div>
+            <div class="flex flex-wrap gap-1.5"><span class="chip-match">{% icon "circle-check" "size-3.5" %}SQL</span><span class="chip-weak">{% icon "circle-alert" "size-3.5" %}A/B testing</span><span class="chip-miss">{% icon "x" "size-3.5" %}dbt</span><span class="chip-miss">{% icon "x" "size-3.5" %}BigQuery</span></div>
+            <div class="rounded-lg border border-ink-200 p-3 text-sm">
+              <p class="text-xs font-semibold text-ink-700">Bullet 3 · adds “A/B testing”</p>
+              <p class="mt-2">Analysed customer churn with Python (pandas) <span class="diff-add">and ran an A/B test of the loyalty pilot</span>, presenting findings to sales leads.</p>
+              <p class="mt-2 text-xs text-ink-700">Add this only if it's true for you.</p>
+              <div class="mt-3 grid grid-cols-3 gap-2"><button class="btn-primary btn-sm">Accept</button><button class="btn-ghost btn-sm">Edit</button><button class="btn-ghost btn-sm">Reject</button></div>
+            </div>
+          </div>
+        </div>
+        <nav aria-label="Editor views" role="tablist" class="grid grid-cols-3 border-t border-ink-200 bg-white text-xs font-medium">
+          <button role="tab" :aria-selected="tab==='edit'" @click="tab='edit'" class="flex min-h-14 flex-col items-center justify-center gap-1" :class="tab==='edit' ? 'text-primary-700 font-semibold' : 'text-ink-700'">{% icon "pencil" "size-5" %}Edit</button>
+          <button role="tab" :aria-selected="tab==='preview'" @click="tab='preview'" class="flex min-h-14 flex-col items-center justify-center gap-1" :class="tab==='preview' ? 'text-primary-700 font-semibold' : 'text-ink-700'">{% icon "eye" "size-5" %}Preview</button>
+          <button role="tab" :aria-selected="tab==='tailor'" @click="tab='tailor'" class="relative flex min-h-14 flex-col items-center justify-center gap-1" :class="tab==='tailor' ? 'text-primary-700 font-semibold' : 'text-ink-700'">{% icon "target" "size-5" %}Tailor<span class="absolute right-8 top-2 rounded-full bg-primary-600 px-1.5 text-[10px] font-bold text-white">2</span></button>
+        </nav>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

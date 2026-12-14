@@ -1,0 +1,31 @@
+{% load ui %}<div id="demo-out" aria-live="polite">
+{% if error %}<p class="flex items-start gap-1.5 text-sm text-miss-fg" role="alert">{% icon "circle-alert" "size-4 mt-0.5 shrink-0" %}{{ error }}</p>
+{% else %}
+<div x-data="{ after: false }">
+  <div class="flex items-center justify-between gap-3">
+    <p class="truncate text-sm font-semibold">{{ title|default:"Your job post" }}</p>
+    <div class="flex shrink-0 items-center gap-2 text-sm"><span class="text-ink-700">Match</span>
+      <span class="rounded-md bg-ink-100 px-2 py-0.5 font-bold tabular-nums" x-text="after ? '{{ after }}' : '{{ score }}'">{{ score }}</span><span class="text-ink-700">/ 100</span></div>
+  </div>
+  <div class="mt-3 h-2 rounded-full bg-ink-100" role="progressbar" aria-label="Keyword match" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="after ? {{ after }} : {{ score }}">
+    <div class="h-2 rounded-full bg-primary-600 transition-[width] duration-500" style="width:{{ score }}%" :style="'width:' + (after ? {{ after }} : {{ score }}) + '%'"></div></div>
+  <div class="mt-4 flex flex-wrap gap-2">
+    {% for k in matched %}<span class="chip-match">{% icon "circle-check" "size-3.5" %}{{ k }}</span>{% endfor %}
+    {% for k in weak %}<span class="chip-weak">{% icon "circle-alert" "size-3.5" %}{{ k }}</span>{% endfor %}
+    {% for k in missing %}<span class="chip-miss">{% icon "x" "size-3.5" %}{{ k }}</span>{% endfor %}
+  </div>
+  {% for s in suggestions %}{% if forloop.first %}
+  <div class="mt-5 rounded-md border border-ink-200 bg-ink-50 p-4 text-sm leading-relaxed">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-700">Suggested edit · {{ s.where }}</p>
+    <p x-show="!after">{{ s.original }}</p>
+    <p x-show="after" x-cloak>{% for t, add in s.pieces %}{% if add %}<span class="diff-add">{{ t }}</span>{% else %}{{ t }}{% endif %}{% endfor %}</p>
+    <p class="mt-2 flex items-start gap-1.5 text-xs text-ink-700">{% icon "info" "size-3.5 mt-0.5 shrink-0" %}{{ s.note|default:"Accept it only if it's true for you." }}</p>
+  </div>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button type="button" class="btn-primary btn-sm" @click="after = true" x-show="!after">{% icon "check" "size-4" %}Accept</button>
+    <button type="button" class="btn-ghost btn-sm" x-show="after" x-cloak @click="after = false">{% icon "rotate-ccw" "size-4" %}Show the original</button>
+  </div>
+  {% endif %}{% empty %}<p class="mt-4 text-sm text-ink-700">The sample resume already covers this post well. Try it with your own resume.</p>{% endfor %}
+</div>
+{% endif %}
+</div>

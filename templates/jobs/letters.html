@@ -1,0 +1,31 @@
+{% extends "layout.html" %}{% load ui %}
+{% block title %}Cover letters · {{ SITE_NAME }}{% endblock %}
+{% block main %}
+<div class="container-page max-w-3xl py-10">
+  <a href="{% url 'jobs:list' %}" class="text-sm text-ink-700 hover:text-ink-900">← Job tracker</a>
+  <h1 class="mt-2 text-2xl font-bold tracking-tight">Cover letters</h1>
+  <p class="mt-1 text-ink-700">A starting point built from your resume and the job post. Anything only you know is in [square brackets].</p>
+  {% if not allowed %}
+  <div class="card mt-6 p-5"><p class="font-semibold">Cover letters are part of Premium</p>
+    <p class="mt-1 text-sm text-ink-700">Premium also gives you unlimited tailored versions, every template and no footer.</p>
+    <a href="/pricing/" class="btn-primary mt-4">See Premium</a></div>
+  {% else %}
+  <form method="post" action="{% url 'jobs:letter_new' %}" class="card mt-6 space-y-4 p-5">{% csrf_token %}
+    <h2 class="font-semibold">Start a new letter</h2>
+    <div><label class="label" for="lj">For which job</label>
+      <select id="lj" name="job" class="input"><option value="">No job yet</option>{% for j in jobs %}<option value="{{ j.pk }}">{{ j }}</option>{% endfor %}</select></div>
+    <fieldset><legend class="label">Style</legend>
+      <div class="grid gap-2 sm:grid-cols-3">{% for k, name, desc in styles %}
+        <label class="flex cursor-pointer gap-2 rounded-md border border-ink-200 p-3 text-sm has-[:checked]:border-primary-600 has-[:checked]:bg-primary-50">
+          <input type="radio" name="style" value="{{ k }}" {% if forloop.first %}checked{% endif %} class="mt-1"><span><span class="font-semibold">{{ name }}</span><span class="block text-xs text-ink-700">{{ desc }}</span></span></label>{% endfor %}</div>
+    </fieldset>
+    <button class="btn-primary">Write the first draft</button>
+  </form>
+  {% endif %}
+  <ul class="mt-8 space-y-2">
+    {% for l in letters %}<li class="card flex items-center justify-between gap-3 p-4"><div><a href="{% url 'jobs:letter_edit' l.pk %}" class="font-semibold hover:text-primary-700">{{ l.title }}</a><p class="text-xs text-ink-700">Edited {{ l.updated|date:"j M Y" }}</p></div>
+      <form method="post" action="{% url 'jobs:letter_delete' l.pk %}" onsubmit="return confirm('Delete this letter?')">{% csrf_token %}<button class="btn-ghost btn-sm">Delete</button></form></li>
+    {% empty %}{% if allowed %}<li class="text-sm text-ink-700">No letters yet.</li>{% endif %}{% endfor %}
+  </ul>
+</div>
+{% endblock %}

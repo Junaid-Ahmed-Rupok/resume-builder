@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block title %}Privacy · {{ SITE_NAME }}{% endblock %}
+{% block main %}
+<article class="container-page max-w-3xl py-14 prose-legal">
+  <h1 class="text-3xl font-bold tracking-tight">Privacy policy</h1>
+  <div class="mt-4">{% include "core/_legal_note.html" %}</div>
+  <p class="mt-6">{{ SITE_NAME }} is run by {{ legal_name }} in Dhaka, Bangladesh. This page says what we collect, why, how long we keep it and how to delete it. In short: we collect as little as we can, we never sell your data, and we show no ads.</p>
+
+  <h2>Without an account</h2>
+  <ul>
+    <li><strong>Your draft</strong> is kept in your own browser (local storage). It is sent to our server only to draw the preview and make your PDF, and is not stored there.</li>
+    <li><strong>Your PDF</strong> is stored for about {{ keep_minutes }} minutes so you can download it, then deleted.</li>
+    <li><strong>A random browser ID</strong> in a cookie lets only you download your PDF and keeps our free tools from being overloaded (rate limits). It contains no personal details.</li>
+    <li><strong>Job posts and BibTeX you paste into the demos and free tools</strong> are processed to show the result and are not stored.</li>
+    <li><strong>Error reports</strong>: if the site breaks, a technical report (which page, the error, your browser type) goes to our error-tracking service, Sentry. We remove what you typed, your cookies and your IP address from these reports before they are sent.</li>
+  </ul>
+
+  <h2>With an account</h2>
+  <ul>
+    <li><strong>Your email address</strong> and a securely hashed password, or your Google account's email and name if you sign in with Google. We don't receive your Google password or your contacts.</li>
+    <li><strong>What you save</strong>: resumes, CVs, tailored versions, job tracker entries and cover letters.</li>
+    <li><strong>ORCID import</strong>: when you ask, we read your public works from ORCID's public API and keep a copy for up to a day so repeat imports are fast.</li>
+  </ul>
+
+  <h2>Payments</h2>
+  <p>Premium is sold through a payment partner that acts as the merchant of record. You pay on their page; we never see or store your card or bank details. We receive only what we need to switch Premium on: your plan, its status and renewal date.</p>
+
+  <h2>Cookies</h2>
+  <p>We use only cookies the site needs to work: sign-in session, security token (CSRF, cross-site request forgery protection), your language choice and the browser ID above. No advertising or tracking cookies.</p>
+
+  <h2>Who processes data for us</h2>
+  <p>These providers store or process data on our behalf and may not use it for anything else:</p>
+  <ul>
+    <li>Oracle Cloud: the server that runs the site.</li>
+    <li>Neon: the database that holds accounts and saved documents.</li>
+    <li>Cloudflare: secure connections (HTTPS), file storage for PDFs, and encrypted backups.</li>
+    <li>Sentry: error reports, with what you typed removed.</li>
+    <li>Our payment partner (the merchant of record): payments, if you buy Premium. We never see or store your card.</li>
+    <li>Our email provider: sign-in and account emails.</li>
+  </ul>
+  <p>If a provider changes, we update this list before the change.</p>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>Account data: until you delete your account.</li>
+    <li>PDFs: about {{ keep_minutes }} minutes.</li>
+    <li>Server logs (IP address, page, time) for security: up to 30 days.</li>
+    <li>Encrypted database backups: 7 daily and 4 weekly copies, so up to about 5 weeks.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Delete any document from <a href="{% url 'dashboard' %}">My documents</a>.</li>
+    <li>Delete your whole account at <a href="{% url 'account_delete' %}">Account › Delete account</a>. It takes effect at once. Encrypted backups roll over within 5 weeks, after which no copy remains.</li>
+    <li>Ask for a copy of your data, or a correction, by emailing <a href="mailto:{{ contact }}">{{ contact }}</a>.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>{{ SITE_NAME }} is for people aged 16 and over.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy in a way that matters, we'll say so on this page and, if you have an account, by email before it takes effect.</p>
+</article>
+{% endblock %}

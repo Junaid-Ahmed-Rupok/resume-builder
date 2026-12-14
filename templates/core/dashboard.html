@@ -1,0 +1,71 @@
+{% extends "layout.html" %}{% load ui i18n %}
+{% block title %}My documents · {{ SITE_NAME }}{% endblock %}
+{% block page_head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<div class="container-page py-10">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight">{% translate "My documents" %}</h1>
+      <p class="mt-1 text-sm text-ink-700">Signed in as {{ user.email }} · {% if premium %}Premium{% else %}{% translate "Free plan" %}{% endif %}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {% if can_add %}
+      <a href="{% url 'documents:editor' %}?new=1" class="btn-primary">{% icon "plus" "size-4" %}{% translate "New resume" %}</a>
+      <a href="{% url 'documents:editor' %}?type=academic&new=1" class="btn-ghost">{% icon "graduation-cap" "size-4" %}{% translate "New academic CV" %}</a>
+      {% else %}
+      <a href="/pricing/" class="btn-ghost">More documents with Premium</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if documents %}
+  <ul class="mt-8 space-y-4">
+    {% for d in documents %}
+    <li class="card p-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="eyebrow">{% if d.doc_type == "academic" %}{% translate "Academic CV" %}{% else %}Resume{% endif %}</p>
+          <h2 class="mt-1 truncate text-lg font-semibold"><a class="hover:underline" href="{% url 'documents:edit' d.pk %}">{{ d.title }}</a></h2>
+          <p class="mt-1 text-xs text-ink-700">Edited {{ d.updated|date:"j M Y, H:i" }}</p>
+        </div>
+        <div class="flex shrink-0 gap-2">
+          <a href="{% url 'documents:edit' d.pk %}" class="btn-primary btn-sm">{% icon "pencil" "size-4" %}{% translate "Open" %}</a>
+          <form method="post" action="{% url 'documents:delete' d.pk %}" onsubmit="return confirm('Delete “{{ d.title|escapejs }}”{% if d.versions.all %} and its tailored versions{% endif %}? This cannot be undone.')">{% csrf_token %}
+            <button class="btn-ghost btn-sm" aria-label="Delete {{ d.title }}">{% icon "trash-2" "size-4" %}</button>
+          </form>
+        </div>
+      </div>
+      {% with vs=d.versions.all %}{% if vs %}
+      <details class="mt-4 border-t border-ink-200 pt-3">
+        <summary class="cursor-pointer text-sm font-medium">{{ vs|length }} tailored version{{ vs|length|pluralize }}</summary>
+        <ul class="mt-2 divide-y divide-ink-200 text-sm">
+          {% for v in vs %}
+          <li class="flex items-center justify-between gap-3 py-2">
+            <a class="truncate hover:underline" href="{% url 'documents:edit' v.pk %}">{{ v.title }}</a>
+            <span class="shrink-0 text-xs text-ink-700">{{ v.updated|date:"j M Y" }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}{% endwith %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="mt-10 rounded-lg border border-dashed border-ink-300 p-10 text-center">
+    <p class="font-semibold">{% translate "Nothing saved yet" %}</p>
+    <p class="mt-1 text-sm text-ink-700">Build a resume or CV. If you started one before signing in, open the editor and press “Save to my account”.</p>
+    <div class="mt-4 flex justify-center gap-2">
+      <a href="{% url 'documents:editor' %}" class="btn-primary">{% translate "Build my resume" %}</a>
+      <a href="{% url 'documents:editor' %}?type=academic" class="btn-ghost">{% translate "Build my academic CV" %}</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="mt-10 grid gap-4 sm:grid-cols-3">
+    <a href="{% url 'jobs:list' %}" class="card p-5 hover:ring-primary-600">{% icon "kanban" "size-5 text-primary-700" %}<p class="mt-2 font-semibold">{% translate "Job tracker" %}</p><p class="text-sm text-ink-700">{{ job_count|n }} job{{ job_count|pluralize }}</p></a>
+    <a href="{% url 'jobs:letters' %}" class="card p-5 hover:ring-primary-600">{% icon "mail" "size-5 text-primary-700" %}<p class="mt-2 font-semibold">{% translate "Cover letters" %}</p><p class="text-sm text-ink-700">{{ letter_count|n }} letter{{ letter_count|pluralize }}</p></a>
+    <a href="{% url 'account_email' %}" class="card p-5 hover:ring-primary-600">{% icon "shield-check" "size-5 text-primary-700" %}<p class="mt-2 font-semibold">{% translate "Account" %}</p><p class="text-sm text-ink-700">Email, password, delete account</p></a>
+  </div>
+</div>
+{% endblock %}

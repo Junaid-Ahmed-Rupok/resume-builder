@@ -1,0 +1,63 @@
+{% load documents %}{# Academic CV: multi-page, serif, numbered publications grouped by type, own name in bold, running header with page x of y. #}
+<link rel="stylesheet" href="/static/css/resume-print.css">
+<style>
+@page { @top-right { content: element(cvRunning); } @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: "Doc Serif", serif; font-size: 8pt; color: #4B5563; } }
+@page :first { @top-right { content: none; } }
+.doc--academic { font-family: "Doc Serif", "Doc Serif Bangla", serif; font-size: 10pt; line-height: 1.4; }
+.doc--academic .running { position: running(cvRunning); font-size: 8pt; color: #4B5563; }
+.doc--academic .head { border-bottom: 1.2pt solid #0F766E; padding-bottom: 7pt; }
+.doc--academic .name { font-size: 21pt; font-weight: 700; }
+.doc--academic .headline { font-size: 11pt; margin-top: 1pt; }
+.doc--academic .contact { font-size: 8.8pt; color: #374151; margin-top: 3pt; }
+.doc--academic .section { margin-top: 11pt; }
+.doc--academic .sec-title { font-size: 11pt; font-weight: 700; color: #0F766E; border-bottom: 0.5pt solid #99F6E4; padding-bottom: 1.5pt; margin-bottom: 5pt; }
+.doc--academic .sub-title { font-size: 10pt; font-weight: 700; font-style: italic; margin-top: 6pt; margin-bottom: 2pt; break-after: avoid; }
+.doc--academic .entry { margin-top: 4pt; }
+.doc--academic table.line { width: 100%; border-collapse: collapse; }
+.doc--academic table.line td { padding: 0; vertical-align: baseline; }
+.doc--academic table.line td.r { text-align: right; white-space: nowrap; width: 22%; }
+.doc--academic .role { font-weight: 700; }
+.doc--academic ol.pubs { margin: 0; padding-left: 2.1em; }
+.doc--academic ol.pubs li { margin-top: 3pt; padding-left: 0.2em; }
+.doc--academic .me { font-weight: 700; }
+.doc--academic .pub i { font-style: italic; }
+.doc--academic .doi { color: #374151; font-size: 8.8pt; }
+</style>
+<article class="doc doc--academic" lang="{{ doc.lang|default:'en' }}">
+  <p class="running">{{ doc.basics.name }} · Curriculum Vitae</p>
+  <header class="head">
+    <h1 class="name">{{ doc.basics.name }}</h1>
+    {% if doc.basics.headline %}<p class="headline">{{ doc.basics.headline }}</p>{% endif %}
+    <p class="contact">{% include "documents/_basics.html" with b=doc.basics %}</p>
+  </header>
+  {% if doc.research_interests %}<section class="section"><h2 class="sec-title">{{ "Research Interests"|doclabel:doc.lang }}</h2><p>{{ doc.research_interests|join:"; " }}</p></section>{% endif %}
+  {% if doc.appointments %}<section class="section"><h2 class="sec-title">{{ "Academic Appointments"|doclabel:doc.lang }}</h2>
+    {% for a in doc.appointments %}<div class="entry"><table class="line"><tr><td><span class="role">{{ a.role }}</span>, {{ a.org }}</td><td class="r">{{ a.start|docdate:doc.lang }} – {{ a.end|docdate:doc.lang }}</td></tr></table></div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.education %}<section class="section"><h2 class="sec-title">{{ "Education"|doclabel:doc.lang }}</h2>
+    {% for e in doc.education %}<div class="entry"><table class="line"><tr><td><span class="role">{{ e.degree }}</span>, {{ e.school }}, {{ e.location }}</td><td class="r">{{ e.start|docdate:doc.lang }} – {{ e.end|docdate:doc.lang }}</td></tr></table>{% if e.details %}<p>{{ e.details }}</p>{% endif %}</div>{% endfor %}
+  </section>{% endif %}
+  {% if pubs_grouped %}<section class="section"><h2 class="sec-title">{{ "Publications"|doclabel:doc.lang }}</h2>
+    {% for group in pubs_grouped %}<h3 class="sub-title">{{ group.label|doclabel:doc.lang }}</h3>
+      <ol class="pubs" start="{{ group.start|docdate:doc.lang }}">{% for p in group.items %}<li class="pub">{{ p.html }}</li>{% endfor %}</ol>
+    {% endfor %}
+  </section>{% endif %}
+  {% if doc.presentations %}<section class="section"><h2 class="sec-title">{{ "Conferences and Presentations"|doclabel:doc.lang }}</h2>
+    {% for p in doc.presentations %}<div class="entry"><table class="line"><tr><td>{{ p.title }}, {{ p.where }}</td><td class="r">{{ p.year|docdate:doc.lang }}</td></tr></table></div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.grants %}<section class="section"><h2 class="sec-title">{{ "Grants and Funding"|doclabel:doc.lang }}</h2>
+    {% for g in doc.grants %}<div class="entry"><table class="line"><tr><td><span class="role">{{ g.title }}</span>, {{ g.funder }}. {{ g.role }}{% if g.amount %}, {{ g.amount }}{% endif %}</td><td class="r">{{ g.years|docdate:doc.lang }}</td></tr></table></div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.teaching %}<section class="section"><h2 class="sec-title">{{ "Teaching"|doclabel:doc.lang }}</h2>
+    {% for t in doc.teaching %}<div class="entry"><p><span class="role">{{ t.course }}</span>, {{ t.where }}. {{ t.terms }}</p></div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.awards %}<section class="section"><h2 class="sec-title">{{ "Awards and Honors"|doclabel:doc.lang }}</h2>
+    {% for a in doc.awards %}<div class="entry"><table class="line"><tr><td><span class="role">{{ a.title }}</span>, {{ a.where }}</td><td class="r">{{ a.year|docdate:doc.lang }}</td></tr></table></div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.service %}<section class="section"><h2 class="sec-title">{{ "Academic Service"|doclabel:doc.lang }}</h2><ul class="bullets">{% for s in doc.service %}<li>{{ s }}</li>{% endfor %}</ul></section>{% endif %}
+  {% if doc.skills %}<section class="section"><h2 class="sec-title">{{ "Skills"|doclabel:doc.lang }}</h2>{% for s in doc.skills %}<p><span class="role">{{ s.group }}:</span> {{ s.items|join:", " }}</p>{% endfor %}</section>{% endif %}
+  {% if doc.references %}<section class="section"><h2 class="sec-title">{{ "References"|doclabel:doc.lang }}</h2>
+    {% for r in doc.references %}<div class="entry"><p><span class="role">{{ r.name }}</span>, {{ r.title }}. {{ r.email }}</p></div>{% endfor %}
+  </section>{% endif %}
+  {% if show_footer %}<p class="made-with">Made with {{ site_name|default:"Seamline" }}</p>{% endif %}
+</article>

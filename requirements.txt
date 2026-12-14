@@ -1,0 +1,18 @@
+# Pinned to minor versions. Run `pip list --outdated` monthly and update deliberately.
+Django==5.2.*            # LTS (Long-Term Support) release, supported until April 2028
+psycopg[binary]==3.3.*   # PostgreSQL driver
+django-environ==0.14.*   # settings from environment variables / .env
+gunicorn==27.0.*         # production WSGI (Web Server Gateway Interface) server
+whitenoise==6.12.*       # serves compiled static files (CSS, fonts) efficiently
+huey==3.5.*              # background task queue (PDF generation), SQLite storage: no Redis needed
+weasyprint==70.*         # HTML/CSS -> PDF
+django-allauth==65.*     # email + Google login (wired up in Step 7)
+django-htmx==1.29.*      # HTMX helpers (live preview in Step 5)
+django-ratelimit==4.1.*  # rate limits for anonymous endpoints (Step 5)
+bibtexparser==1.4.*      # BibTeX import (Step 7); 1.x is the stable line
+requests==2.*            # ORCID public API (Step 7)
+python-docx==1.2.*      # Word (.docx) export for Premium
+django-storages[s3]==1.14.*  # Cloudflare R2 for files (S3-compatible)
+boto3==1.*               # R2 client for backups
+cryptography==46.*       # encrypts backups before upload
+sentry-sdk[django]==2.*  # error tracking (free plan), off until SENTRY_DSN is set

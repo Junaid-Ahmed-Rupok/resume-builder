@@ -1,0 +1,2 @@
+{% load documents %}{# Contact line shared by templates (kept tiny on purpose). #}
+<span>{{ b.email }}</span>{% if b.phone %}<span class="sep"> · </span><span>{{ b.phone }}</span>{% endif %}{% if b.location %}<span class="sep"> · </span><span>{{ b.location }}</span>{% endif %}{% for l in b.links %}<span class="sep"> · </span><a href="{{ l.url|safe_url }}">{{ l.label }}</a>{% endfor %}

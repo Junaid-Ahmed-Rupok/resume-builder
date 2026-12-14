@@ -1,0 +1,173 @@
+{% extends "layout.html" %}{% load static ui i18n %}
+{% block title %}{{ SITE_NAME }}: tailor your resume to any job, free to download{% endblock %}
+{% block page_head %}<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"4..","swap":true,"error":false},{"code":"...","swap":false,"error":true}],"includeIndicatorStyles":false}'>{% endblock %}
+{% block page_scripts %}<script defer src="{% static 'vendor/htmx-2.0.4.min.js' %}"></script>
+<script>
+  // "Try it on my resume": carry the pasted job post into the editor's Tailor panel.
+  function seamlineCarryJd() { try { sessionStorage.setItem("seamline.jd", document.getElementById("demo-jd").value); } catch (e) {} }
+</script>{% endblock %}
+{% block main %}
+<section x-data="{ mode: 'job' }" class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[34rem] bg-gradient-to-b from-primary-50 to-white" :class="mode === 'academic' ? 'from-accent-50' : 'from-primary-50'"></div>
+  <div class="container-page pt-10 pb-16 lg:pt-16">
+    {# Mode toggle: a real tab list, keyboard reachable, state shown by text and weight, not colour alone #}
+    <div class="flex justify-center lg:justify-start">
+      <div role="tablist" aria-label="What are you making?" class="inline-flex rounded-full border border-ink-200 bg-white p-1 shadow-soft">
+        <button role="tab" :aria-selected="mode === 'job'" @click="mode = 'job'" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors" :class="mode === 'job' ? 'bg-primary-600 text-white' : 'text-ink-700 hover:text-ink-900'">{% icon "briefcase" "size-4" %}{% translate "Job resume" %}</button>
+        <button role="tab" :aria-selected="mode === 'academic'" @click="mode = 'academic'" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors" :class="mode === 'academic' ? 'bg-accent-700 text-white' : 'text-ink-700 hover:text-ink-900'">{% icon "graduation-cap" "size-4" %}{% translate "Academic CV" %}</button>
+      </div>
+    </div>
+
+    <div class="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+      {# ----- Job copy ----- #}
+      <div x-show="mode === 'job'" class="animate-slide-in text-center lg:text-left">
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl text-balance">{% translate "Tailor your resume to any job in 60 seconds." %}</h1>
+        <p class="mt-5 text-lg text-ink-700 text-pretty">{% translate "Paste the job description. See which keywords you're missing. Accept only the edits that are true for you, and save a version for that job." %}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <a href="{% url 'documents:editor' %}" class="btn-primary text-base px-6">{% translate "Start free, no sign-up" %} {% icon "arrow-right" "size-4" %}</a>
+          <a href="/templates/" class="btn-ghost text-base px-6">{% translate "See templates" %}</a>
+        </div>
+        <ul class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-ink-700 lg:justify-start">
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "Free PDF download" %}</li>
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "No email wall" %}</li>
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}English and বাংলা</li>
+        </ul>
+      </div>
+      {# ----- Academic copy ----- #}
+      <div x-show="mode === 'academic'" x-cloak class="animate-slide-in text-center lg:text-left">
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl text-balance">{% translate "Your academic CV, from BibTeX to PDF in minutes." %}</h1>
+        <p class="mt-5 text-lg text-ink-700 text-pretty">{% translate "Import publications from a BibTeX file or your ORCID iD. Pick APA or IEEE. Your name is highlighted in every author list, and long CVs paginate cleanly." %}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <a href="{% url 'documents:editor' %}?type=academic" class="btn-accent text-base px-6">{% translate "Import my publications" %} {% icon "arrow-right" "size-4" %}</a>
+          <a href="/templates/" class="btn-ghost text-base px-6">{% translate "See a sample CV" %}</a>
+        </div>
+        <ul class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-ink-700 lg:justify-start">
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "BibTeX and ORCID import" %}</li>
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "APA 7 and IEEE" %}</li>
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "Tailor to a program or professor" %}</li>
+        </ul>
+      </div>
+
+      {# ----- Job demo: the real tailoring loop on the sample resume ----- #}
+      <div x-show="mode === 'job'" class="animate-slide-in">
+        <div class="card p-5 sm:p-6">
+          <form hx-post="{% url 'tailoring:demo' %}" hx-target="#demo-out" hx-swap="outerHTML" hx-disabled-elt="find button">{% csrf_token %}
+            <label for="demo-jd" class="label">{% translate "Paste a job post" %}</label>
+            <textarea id="demo-jd" name="jd" rows="4" maxlength="20000" class="input text-sm">{{ demo_jd }}</textarea>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <button class="btn-primary btn-sm">{% icon "sparkles" "size-4" %}{% translate "Check the sample resume" %}</button>
+              <a href="{% url 'documents:editor' %}" onclick="seamlineCarryJd()" class="btn-ghost btn-sm">{% translate "Try it on my resume" %} {% icon "arrow-right" "size-4" %}</a>
+            </div>
+          </form>
+          <div class="mt-5 border-t border-ink-200 pt-5">{% include "tailoring/_demo.html" with error=demo.error title=demo.title score=demo.score after=demo.after matched=demo.matched weak=demo.weak missing=demo.missing suggestions=demo.suggestions %}</div>
+        </div>
+        <p class="mt-3 text-center text-xs text-ink-700">This runs on a sample resume (Ayesha, a data analyst). Highlights are underlined, not just coloured.</p>
+      </div>
+
+      {# ----- Academic demo: paste BibTeX, see formatted references ----- #}
+      <div x-show="mode === 'academic'" x-cloak class="animate-slide-in">
+        <form class="card overflow-hidden" hx-post="{% url 'scholar:demo' %}" hx-target="#bib-out" hx-swap="outerHTML" hx-trigger="submit, change from:find input[name=style]">{% csrf_token %}
+          <input type="hidden" name="me" value="Jahan, N.">
+          <div class="grid sm:grid-cols-2">
+            <div class="bg-ink-900 p-5 text-ink-100">
+              <label for="demo-bib" class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-300">{% icon "clipboard-paste" "size-3.5" %}Paste BibTeX</label>
+              <textarea id="demo-bib" name="bibtex" rows="12" class="w-full resize-y rounded-md border border-ink-700 bg-ink-900 p-2 font-mono text-[12px] leading-relaxed text-ink-100">{{ demo_bibtex }}</textarea>
+              <button class="btn-accent btn-sm mt-3">{% translate "Format it" %}</button>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold uppercase tracking-wide text-ink-700">{% translate "On your CV" %}</p>
+                <fieldset class="inline-flex rounded-md border border-ink-200 p-0.5 text-xs font-semibold"><legend class="sr-only">Citation style</legend>
+                  <label class="cursor-pointer rounded px-2 py-1 has-[:checked]:bg-accent-700 has-[:checked]:text-white"><input type="radio" name="style" value="apa" checked class="sr-only">APA 7</label>
+                  <label class="cursor-pointer rounded px-2 py-1 has-[:checked]:bg-accent-700 has-[:checked]:text-white"><input type="radio" name="style" value="ieee" class="sr-only">IEEE</label>
+                </fieldset>
+              </div>
+              <div class="mt-4 font-serif">{% include "scholar/_demo.html" with refs=demo_refs %}</div>
+              <ul class="mt-5 space-y-2 text-sm text-ink-700">
+                <li class="flex items-center gap-2">{% icon "circle-check" "size-4 text-accent-700" %}Your name in bold, every entry</li>
+                <li class="flex items-center gap-2">{% icon "circle-check" "size-4 text-accent-700" %}Grouped: journal, conference, preprint</li>
+                <li class="flex items-center gap-2">{% icon "circle-check" "size-4 text-accent-700" %}“Page 2 of 4” headers, no split entries</li>
+              </ul>
+            </div>
+          </div>
+        </form>
+        <p class="mt-3 text-center text-xs text-ink-700">Google Scholar can export BibTeX too. We never copy from Scholar ourselves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ----- Honesty strip ----- #}
+<section class="border-y border-ink-200 bg-ink-50">
+  <div class="container-page grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="flex gap-3">{% icon "download" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">{% translate "Free download, really" %}</p><p class="mt-1 text-sm text-ink-700">Make and download your PDF without paying. No trial that ends at the download button.</p></div></div>
+    <div class="flex gap-3">{% icon "lock-open" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">{% translate "No email wall" %}</p><p class="mt-1 text-sm text-ink-700">Your draft stays in your browser. Make an account only if you want it saved online.</p></div></div>
+    <div class="flex gap-3">{% icon "shield-check" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">{% translate "Edits you can stand behind" %}</p><p class="mt-1 text-sm text-ink-700">{% translate "Suggestions reword what you wrote. They never invent skills or numbers." %}</p></div></div>
+    <div class="flex gap-3">{% icon "heart" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">{% translate "One small credit line" %}</p><p class="mt-1 text-sm text-ink-700">Free PDFs carry a tiny “Made with {{ SITE_NAME }}” line. Premium removes it.</p></div></div>
+  </div>
+</section>
+
+{# ----- How it works ----- #}
+<section class="container-page py-20">
+  <p class="eyebrow text-center">{% translate "How it works" %}</p>
+  <h2 class="mt-2 text-center text-3xl font-bold tracking-tight">{% translate "One resume, a version for every job" %}</h2>
+  <ol class="mt-12 grid gap-6 md:grid-cols-3">
+    <li class="card p-6"><span class="flex size-9 items-center justify-center rounded-full bg-primary-50 font-bold text-primary-800">1</span><p class="mt-4 font-semibold">{% translate "Write it once" %}</p><p class="mt-1 text-sm text-ink-700">Fill in your experience, or paste an old resume. The preview updates as you type.</p></li>
+    <li class="card p-6"><span class="flex size-9 items-center justify-center rounded-full bg-primary-50 font-bold text-primary-800">2</span><p class="mt-4 font-semibold">{% translate "Paste a job description" %}</p><p class="mt-1 text-sm text-ink-700">See matched, missing and weak keywords, then accept, edit or reject each suggested bullet.</p></li>
+    <li class="card p-6"><span class="flex size-9 items-center justify-center rounded-full bg-primary-50 font-bold text-primary-800">3</span><p class="mt-4 font-semibold">{% translate "Save the version, download" %}</p><p class="mt-1 text-sm text-ink-700">Each job gets its own named version, and the job tracker remembers which one you sent.</p></li>
+  </ol>
+</section>
+
+{# ----- Templates strip ----- #}
+<section class="bg-ink-50 py-20">
+  <div class="container-page">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div><p class="eyebrow">{% translate "Templates" %}</p><h2 class="mt-2 text-3xl font-bold tracking-tight">{% translate "Clean layouts that read well by people and by hiring software" %}</h2></div>
+      <a href="/templates/" class="btn-ghost">All templates {% icon "arrow-right" "size-4" %}</a>
+    </div>
+    <div class="mt-10 grid grid-cols-2 gap-5 md:grid-cols-5">
+      {% for t in templates %}
+      <figure class="group">
+        <div class="overflow-hidden rounded-md paper ring-1 ring-ink-200 transition-transform duration-200 group-hover:-translate-y-1"><img src="{% static t.img %}" alt="{{ t.name }} template preview" class="w-full" loading="lazy" width="909" height="1286"></div>
+        <figcaption class="mt-3 text-sm"><span class="font-semibold">{{ t.name }}</span><span class="block text-ink-700">{{ t.tag }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ----- Bangla ----- #}
+<section class="container-page py-20">
+  <div class="grid items-center gap-10 md:grid-cols-2">
+    <div lang="bn">
+      <p class="text-sm font-medium text-accent-700">বাংলায়ও</p>
+      <h2 class="mt-2 text-3xl font-bold leading-snug">বাংলা আর ইংরেজি, একই রিজিউমে</h2>
+      <p class="mt-4 text-ink-700 leading-relaxed">পুরো সাইট বাংলায় ব্যবহার করা যায়। বাংলাদেশি ফরম্যাটের টেমপ্লেটে ছবি আর ব্যক্তিগত তথ্যের অংশ রাখা বা বাদ দেওয়া আপনার ইচ্ছা।</p>
+      <p class="mt-4 text-sm text-ink-700" lang="en">Bangla interface, a Bangladesh-format template with an optional photo and personal details, and fonts that render যুক্তাক্ষর correctly in the PDF.</p>
+    </div>
+    <div class="overflow-hidden rounded-md paper ring-1 ring-ink-200 max-w-sm justify-self-center"><img src="{% static 'img/templates/bd-bn-A4.webp' %}" alt="Bangladesh-format CV with Bangla text" width="909" height="1286" loading="lazy"></div>
+  </div>
+</section>
+
+{# ----- Pricing teaser ----- #}
+<section class="bg-primary-900 text-white">
+  <div class="container-page flex flex-col items-center gap-6 py-16 text-center">
+    <h2 class="text-3xl font-bold tracking-tight">{% translate "Free to use. Premium is priced for where you live." %}</h2>
+    <p class="max-w-2xl text-primary-100">One Premium plan. Prices are lower in lower-income countries, and Bangladesh pricing (৳99 a month) is coming soon.</p>
+    <a href="/pricing/" class="btn bg-white text-primary-900 hover:bg-primary-50 px-6">{% translate "See pricing" %}</a>
+  </div>
+</section>
+
+{# ----- FAQ ----- #}
+<section class="container-page max-w-3xl py-20">
+  <h2 class="text-3xl font-bold tracking-tight text-center">{% translate "Questions" %}</h2>
+  <div class="mt-10 divide-y divide-ink-200 border-y border-ink-200">
+    {% for q, a in faq %}
+    <details class="group py-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{ q }}<span class="transition-transform group-open:rotate-180">{% icon "chevron-down" "size-5 text-ink-500" %}</span></summary>
+      <p class="mt-3 text-ink-700">{{ a }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

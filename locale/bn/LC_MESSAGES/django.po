@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Templates"
+msgstr "টেমপ্লেট"
+
+msgid "Academic CV"
+msgstr "একাডেমিক সিভি"
+
+msgid "Job tracker"
+msgstr "চাকরির ট্র্যাকার"
+
+msgid "Pricing"
+msgstr "মূল্য"
+
+msgid "Why us"
+msgstr "কেন আমরা"
+
+msgid "My documents"
+msgstr "আমার ডকুমেন্ট"
+
+msgid "Sign in"
+msgstr "সাইন ইন"
+
+msgid "Sign out"
+msgstr "সাইন আউট"
+
+msgid "Build my resume"
+msgstr "আমার রেজিউমি তৈরি করুন"
+
+msgid "Product"
+msgstr "পণ্য"
+
+msgid "Trust"
+msgstr "আস্থা"
+
+msgid "Privacy"
+msgstr "গোপনীয়তা"
+
+msgid "Terms"
+msgstr "শর্তাবলি"
+
+msgid "Resumes that fit the job, and academic CVs that build themselves. Free to download. Made in Dhaka."
+msgstr "চাকরির সাথে মানানসই রেজিউমি, আর নিজে থেকেই গড়ে ওঠা একাডেমিক সিভি। ডাউনলোড ফ্রি। ঢাকায় তৈরি।"
+
+msgid "Job resume"
+msgstr "চাকরির রেজিউমি"
+
+msgid "Tailor your resume to any job in 60 seconds."
+msgstr "৬০ সেকেন্ডে যেকোনো চাকরির জন্য আপনার রেজিউমি মানিয়ে নিন।"
+
+msgid "Paste the job description. See which keywords you're missing. Accept only the edits that are true for you, and save a version for that job."
+msgstr "চাকরির বিজ্ঞপ্তি পেস্ট করুন। কোন কিওয়ার্ড বাদ পড়েছে দেখুন। শুধু আপনার ক্ষেত্রে সত্য এমন পরিবর্তনগুলোই নিন, আর সেই চাকরির জন্য একটি সংস্করণ সেভ করুন।"
+
+msgid "Start free, no sign-up"
+msgstr "ফ্রিতে শুরু করুন, সাইন-আপ লাগবে না"
+
+msgid "See templates"
+msgstr "টেমপ্লেট দেখুন"
+
+msgid "Free PDF download"
+msgstr "ফ্রি পিডিএফ ডাউনলোড"
+
+msgid "No email wall"
+msgstr "ইমেইল দিতে হবে না"
+
+msgid "Your academic CV, from BibTeX to PDF in minutes."
+msgstr "BibTeX থেকে পিডিএফ, কয়েক মিনিটে আপনার একাডেমিক সিভি।"
+
+msgid "Import publications from a BibTeX file or your ORCID iD. Pick APA or IEEE. Your name is highlighted in every author list, and long CVs paginate cleanly."
+msgstr "BibTeX ফাইল বা ORCID iD থেকে প্রকাশনা আনুন। APA বা IEEE বেছে নিন। প্রতিটি লেখক তালিকায় আপনার নাম হাইলাইট থাকে, আর লম্বা সিভিও পরিষ্কারভাবে পৃষ্ঠায় ভাগ হয়।"
+
+msgid "Import my publications"
+msgstr "আমার প্রকাশনা আনুন"
+
+msgid "See a sample CV"
+msgstr "একটি নমুনা সিভি দেখুন"
+
+msgid "BibTeX and ORCID import"
+msgstr "BibTeX ও ORCID থেকে আনা"
+
+msgid "APA 7 and IEEE"
+msgstr "APA 7 ও IEEE"
+
+msgid "Tailor to a program or professor"
+msgstr "প্রোগ্রাম বা অধ্যাপকের সাথে মিলিয়ে নিন"
+
+msgid "Paste a job post"
+msgstr "চাকরির বিজ্ঞপ্তি পেস্ট করুন"
+
+msgid "Check the sample resume"
+msgstr "নমুনা রেজিউমি যাচাই করুন"
+
+msgid "Try it on my resume"
+msgstr "আমার রেজিউমিতে চেষ্টা করুন"
+
+msgid "Format it"
+msgstr "সাজিয়ে দেখান"
+
+msgid "On your CV"
+msgstr "আপনার সিভিতে"
+
+msgid "Free download, really"
+msgstr "সত্যিই ফ্রি ডাউনলোড"
+
+msgid "Edits you can stand behind"
+msgstr "যে পরিবর্তনের দায় আপনি নিতে পারেন"
+
+msgid "Suggestions reword what you wrote. They never invent skills or numbers."
+msgstr "পরামর্শগুলো আপনার লেখাই নতুন করে বলে। কোনো দক্ষতা বা সংখ্যা বানিয়ে দেয় না।"
+
+msgid "One small credit line"
+msgstr "ছোট্ট একটি কৃতজ্ঞতা লাইন"
+
+msgid "How it works"
+msgstr "যেভাবে কাজ করে"
+
+msgid "One resume, a version for every job"
+msgstr "একটি রেজিউমি, প্রতিটি চাকরির জন্য আলাদা সংস্করণ"
+
+msgid "Write it once"
+msgstr "একবার লিখুন"
+
+msgid "Paste a job description"
+msgstr "চাকরির বিজ্ঞপ্তি পেস্ট করুন"
+
+msgid "Save the version, download"
+msgstr "সংস্করণ সেভ করুন, ডাউনলোড করুন"
+
+msgid "Clean layouts that read well by people and by hiring software"
+msgstr "পরিষ্কার লেআউট, যা মানুষ ও নিয়োগ সফটওয়্যার দুজনেই সহজে পড়ে"
+
+msgid "Free to use. Premium is priced for where you live."
+msgstr "ব্যবহার ফ্রি। প্রিমিয়ামের দাম আপনার দেশ অনুযায়ী।"
+
+msgid "See pricing"
+msgstr "মূল্য দেখুন"
+
+msgid "Questions"
+msgstr "প্রশ্ন"
+
+msgid "New resume"
+msgstr "নতুন রেজিউমি"
+
+msgid "New academic CV"
+msgstr "নতুন একাডেমিক সিভি"
+
+msgid "Open"
+msgstr "খুলুন"
+
+msgid "Nothing saved yet"
+msgstr "এখনও কিছু সেভ করা হয়নি"
+
+msgid "Cover letters"
+msgstr "কভার লেটার"
+
+msgid "Account"
+msgstr "অ্যাকাউন্ট"
+
+msgid "Free plan"
+msgstr "ফ্রি প্ল্যান"
+
+msgid "Build my academic CV"
+msgstr "আমার একাডেমিক সিভি তৈরি করুন"

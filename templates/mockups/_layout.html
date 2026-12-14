@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load static ui %}
+{% block head %}<script defer src="{% static 'vendor/alpine-3.14.9.min.js' %}"></script>
+<meta name="claude:search" content="Seamline resume and CV builder design mockups">{% endblock %}
+{% block body %}
+<div class="bg-ink-900 text-ink-100 text-xs">
+  <div class="container-page flex items-center justify-between gap-3 py-1.5">
+    <p><span class="font-semibold text-white">Design mockup</span> · Seamline is a working name · Sample people and data are made up</p>
+    <a href="index.html" class="underline underline-offset-2 hover:text-white">All mockups</a>
+  </div>
+</div>
+{% block chrome %}
+<header class="border-b border-ink-200 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75 sticky top-0 z-30" x-data="{ open: false }">
+  <nav class="container-page flex h-16 items-center justify-between gap-4" aria-label="Main">
+    <a href="landing.html" class="flex items-center gap-2 font-bold text-lg tracking-tight">{% include "partials/logo.html" with cls="size-8" %}<span>Seamline</span></a>
+    <ul class="hidden md:flex items-center gap-1 text-sm font-medium text-ink-700">
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'templates' %}text-primary-700{% endif %}" href="templates.html">Templates</a></li>
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'academic' %}text-primary-700{% endif %}" href="academic-editor.html">Academic CV</a></li>
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'tracker' %}text-primary-700{% endif %}" href="tracker.html">Job tracker</a></li>
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'pricing' %}text-primary-700{% endif %}" href="pricing.html">Pricing</a></li>
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'why' %}text-primary-700{% endif %}" href="why.html">Why us</a></li>
+    </ul>
+    <div class="hidden md:flex items-center gap-2">
+      <a href="#" class="btn btn-sm text-ink-700 hover:bg-ink-50" lang="bn" title="বাংলায় দেখুন">{% icon "languages" "size-4" %}বাংলা</a>
+      <a href="#" class="btn btn-sm text-ink-700 hover:bg-ink-50">Sign in</a>
+      <a href="editor.html" class="btn-primary btn-sm">Build my resume</a>
+    </div>
+    <button class="md:hidden btn btn-sm text-ink-700" @click="open = !open" :aria-expanded="open" aria-controls="mnav">{% icon "menu" "size-5" label="Menu" %}</button>
+  </nav>
+  <div id="mnav" class="md:hidden border-t border-ink-200" x-show="open" x-cloak>
+    <ul class="container-page py-2 text-sm font-medium">
+      <li><a class="block py-2" href="templates.html">Templates</a></li><li><a class="block py-2" href="academic-editor.html">Academic CV</a></li>
+      <li><a class="block py-2" href="tracker.html">Job tracker</a></li><li><a class="block py-2" href="pricing.html">Pricing</a></li>
+      <li><a class="block py-2" href="why.html">Why us</a></li><li><a class="block py-2" lang="bn" href="#">বাংলা</a></li>
+    </ul>
+  </div>
+</header>
+{% endblock %}
+<main id="main">{% block main %}{% endblock %}</main>
+{% block footer %}
+<footer class="mt-24 border-t border-ink-200 bg-ink-50">
+  <div class="container-page grid gap-8 py-12 sm:grid-cols-4 text-sm">
+    <div class="sm:col-span-2">
+      <a href="landing.html" class="flex items-center gap-2 font-bold">{% include "partials/logo.html" with cls="size-7" %}Seamline</a>
+      <p class="mt-3 max-w-sm text-ink-700">Resumes that fit the job, and academic CVs that build themselves. Free to download. Made in Dhaka.</p>
+    </div>
+    <div><p class="font-semibold">Product</p><ul class="mt-3 space-y-2 text-ink-700"><li><a href="templates.html" class="hover:text-ink-900">Templates</a></li><li><a href="academic-editor.html" class="hover:text-ink-900">Academic CV</a></li><li><a href="pricing.html" class="hover:text-ink-900">Pricing</a></li></ul></div>
+    <div><p class="font-semibold">Trust</p><ul class="mt-3 space-y-2 text-ink-700"><li><a href="why.html" class="hover:text-ink-900">Why us</a></li><li><a href="#" class="hover:text-ink-900">Privacy</a></li><li><a href="#" class="hover:text-ink-900">Terms</a></li></ul></div>
+  </div>
+</footer>
+{% endblock %}
+{% endblock %}

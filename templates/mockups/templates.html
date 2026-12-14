@@ -1,0 +1,23 @@
+{% extends "mockups/_layout.html" %}{% load static ui %}
+{% block title %}Templates · Seamline{% endblock %}
+{% block main %}
+<div class="container-page py-12" x-data="{ f: 'all' }">
+  <h1 class="text-3xl font-bold tracking-tight">Templates</h1>
+  <p class="mt-2 max-w-2xl text-ink-700">Every template is free, prints the same as the preview, and handles English and বাংলা in one document. These previews are real PDFs from our acceptance test.</p>
+  <div role="radiogroup" aria-label="Filter templates" class="mt-6 flex flex-wrap gap-2 text-sm font-medium">
+    {% for key, label in filters %}<button role="radio" :aria-checked="f==='{{ key }}'" @click="f='{{ key }}'" class="rounded-full border px-3 py-1.5" :class="f==='{{ key }}' ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-300 text-ink-700 hover:bg-ink-50'">{{ label }}</button>{% endfor %}
+  </div>
+  <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    {% for t in templates %}
+    <article x-show="f==='all' || '{{ t.kinds }}'.includes(f)" class="group">
+      <div class="overflow-hidden rounded-md paper ring-1 ring-ink-200 transition-transform duration-200 group-hover:-translate-y-1"><img src="{% static t.img %}" alt="{{ t.name }} template, sample page" width="909" height="1286" loading="lazy"></div>
+      <div class="mt-4 flex items-start justify-between gap-3">
+        <div><h2 class="font-semibold">{{ t.name }}</h2><p class="text-sm text-ink-700">{{ t.desc }}</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">{% for b in t.badges %}<span class="chip bg-ink-100 text-ink-700">{{ b }}</span>{% endfor %}</div></div>
+        <a href="{% if t.academic %}academic-editor.html{% else %}editor.html{% endif %}" class="btn-ghost btn-sm shrink-0">Use</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

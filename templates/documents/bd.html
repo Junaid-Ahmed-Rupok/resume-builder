@@ -1,0 +1,45 @@
+{% load documents %}{# Bangladesh convention: optional photo, personal details, Bangla-friendly line height. #}
+<link rel="stylesheet" href="/static/css/resume-print.css">
+<style>
+.doc--bd { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 10pt; line-height: 1.55; }
+.doc--bd .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12pt; border-bottom: 1.5pt solid #0F766E; padding-bottom: 8pt; }
+.doc--bd .name { font-size: 20pt; font-weight: 700; line-height: 1.15; }
+.doc--bd .name-bn { font-size: 13pt; font-weight: 700; color: #0F766E; }
+.doc--bd .contact { font-size: 8.8pt; color: #374151; margin-top: 3pt; }
+.doc--bd .photo { width: 30mm; height: 36mm; border: 0.8pt solid #9CA3AF; flex: none; display: flex; align-items: center; justify-content: center; color: #6B7280; font-size: 8pt; text-align: center; }
+.doc--bd .photo img { width: 100%; height: 100%; object-fit: cover; }
+.doc--bd .section { margin-top: 10pt; }
+.doc--bd .sec-title { font-size: 10.5pt; font-weight: 700; color: #ffffff; background: #0F766E; padding: 2pt 6pt; margin-bottom: 5pt; }
+.doc--bd .entry { margin-top: 5pt; }
+.doc--bd table.kv { width: 100%; border-collapse: collapse; }
+.doc--bd table.kv td { padding: 1.5pt 0; vertical-align: top; }
+.doc--bd table.kv td.k { width: 30%; font-weight: 600; }
+.doc--bd table.kv td.c { width: 3%; }
+.doc--bd .role { font-weight: 700; }
+.doc--bd .dates { color: #4B5563; font-size: 8.8pt; }
+</style>
+<article class="doc doc--bd" lang="{{ doc.lang|default:'bn' }}">
+  <header class="head">
+    <div>
+      <h1 class="name">{{ doc.basics.name }}</h1>
+      {% if doc.basics.name_bn %}<p class="name-bn" lang="bn">{{ doc.basics.name_bn }}</p>{% endif %}
+      <p class="contact">{% include "documents/_basics.html" with b=doc.basics %}</p>
+    </div>
+    {% if doc.basics.photo %}<div class="photo"><img src="{{ doc.basics.photo }}" alt=""></div>{% elif show_photo_box %}<div class="photo">Photo<br>(optional)</div>{% endif %}
+  </header>
+  {% if doc.basics.summary %}<section class="section"><h2 class="sec-title">{{ "Career Objective"|doclabel:doc.lang }}</h2><p>{{ doc.basics.summary }}</p></section>{% endif %}
+  {% if doc.experience %}<section class="section"><h2 class="sec-title">{{ "Employment History"|doclabel:doc.lang }}</h2>
+    {% for e in doc.experience %}<div class="entry"><p><span class="role">{{ e.role }}</span>, {{ e.company }}, {{ e.location }} <span class="dates">({{ e.start|docdate:doc.lang }} – {{ e.end|docdate:doc.lang }})</span></p>
+      <ul class="bullets">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul></div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.education %}<section class="section"><h2 class="sec-title">{{ "Academic Qualification"|doclabel:doc.lang }}</h2>
+    <table class="kv">{% for e in doc.education %}<tr class="entry"><td class="k">{{ e.degree }}</td><td>{{ e.school }} ({{ e.end|docdate:doc.lang }}){% if e.details %}, {{ e.details }}{% endif %}</td></tr>{% endfor %}</table>
+  </section>{% endif %}
+  {% if doc.skills %}<section class="section"><h2 class="sec-title">{{ "Skills"|doclabel:doc.lang }}</h2>
+    <table class="kv">{% for s in doc.skills %}<tr><td class="k">{{ s.group }}</td><td>{{ s.items|join:", " }}</td></tr>{% endfor %}{% if doc.languages %}<tr><td class="k">{{ "Languages"|doclabel:doc.lang }}</td><td>{{ doc.languages|join:", " }}</td></tr>{% endif %}</table>
+  </section>{% endif %}
+  {% if doc.personal %}<section class="section"><h2 class="sec-title">{{ "Personal Details"|doclabel:doc.lang }}</h2>
+    <table class="kv">{% for k, v in doc.personal %}<tr><td class="k">{{ k }}</td><td class="c">:</td><td>{{ v }}</td></tr>{% endfor %}</table>
+  </section>{% endif %}
+  {% if show_footer %}<p class="made-with">Made with {{ site_name|default:"Seamline" }}</p>{% endif %}
+</article>

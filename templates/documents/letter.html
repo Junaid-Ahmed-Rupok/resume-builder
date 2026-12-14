@@ -1,0 +1,24 @@
+{# Cover letter: one page, same fonts as the resumes. #}
+<link rel="stylesheet" href="/static/css/resume-print.css">
+<style>
+.doc--letter { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 10.5pt; line-height: 1.55; }
+.doc--letter .name { font-size: 18pt; font-weight: 700; color: #312E81; }
+.doc--letter .contact { font-size: 9pt; color: #374151; margin-top: 3pt; padding-bottom: 8pt; border-bottom: 1.5pt solid #4338CA; }
+.doc--letter .date { margin-top: 18pt; }
+.doc--letter .to { margin-top: 12pt; white-space: pre-line; }
+.doc--letter .greeting { margin-top: 16pt; }
+.doc--letter .body p { margin-top: 9pt; }
+.doc--letter .closing { margin-top: 16pt; }
+.doc--letter .signature { margin-top: 4pt; font-weight: 600; }
+</style>
+<article class="doc doc--letter">
+  <header><h1 class="name">{{ doc.basics.name }}</h1>
+    <p class="contact">{% include "documents/_basics.html" with b=doc.basics %}</p></header>
+  <p class="date">{{ doc.letter.date }}</p>
+  {% if doc.letter.recipient %}<p class="to">{{ doc.letter.recipient }}</p>{% endif %}
+  <p class="greeting">{{ doc.letter.greeting }}</p>
+  <div class="body">{% for p in doc.letter.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+  <p class="closing">{{ doc.letter.closing }}</p>
+  <p class="signature">{{ doc.basics.name }}</p>
+  {% if show_footer %}<p class="made-with">Made with {{ site_name|default:"Seamline" }}</p>{% endif %}
+</article>

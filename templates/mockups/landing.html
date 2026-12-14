@@ -1,0 +1,199 @@
+{% extends "mockups/_layout.html" %}{% load static ui %}
+{% block title %}Seamline: tailor your resume to any job{% endblock %}
+{% block main %}
+<section x-data="{ mode: 'job' }" class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[34rem] bg-gradient-to-b from-primary-50 to-white" :class="mode === 'academic' ? 'from-accent-50' : 'from-primary-50'"></div>
+  <div class="container-page pt-10 pb-16 lg:pt-16">
+    {# Mode toggle: a real tab list, keyboard reachable, state shown by text and weight, not colour alone #}
+    <div class="flex justify-center lg:justify-start">
+      <div role="tablist" aria-label="What are you making?" class="inline-flex rounded-full border border-ink-200 bg-white p-1 shadow-soft">
+        <button role="tab" :aria-selected="mode === 'job'" @click="mode = 'job'" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors" :class="mode === 'job' ? 'bg-primary-600 text-white' : 'text-ink-700 hover:text-ink-900'">{% icon "briefcase" "size-4" %}Job resume</button>
+        <button role="tab" :aria-selected="mode === 'academic'" @click="mode = 'academic'" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors" :class="mode === 'academic' ? 'bg-accent-700 text-white' : 'text-ink-700 hover:text-ink-900'">{% icon "graduation-cap" "size-4" %}Academic CV</button>
+      </div>
+    </div>
+
+    <div class="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+      {# ----- Job copy ----- #}
+      <div x-show="mode === 'job'" class="animate-slide-in text-center lg:text-left">
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl text-balance">Tailor your resume to any job in 60 seconds.</h1>
+        <p class="mt-5 text-lg text-ink-700 text-pretty">Paste the job description. See which keywords you're missing. Accept only the edits that are true for you, and save a version for that job.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <a href="editor.html" class="btn-primary text-base px-6">Start free, no sign-up {% icon "arrow-right" "size-4" %}</a>
+          <a href="templates.html" class="btn-ghost text-base px-6">See templates</a>
+        </div>
+        <ul class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-ink-700 lg:justify-start">
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}Free PDF download</li>
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}No email wall</li>
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}English and বাংলা</li>
+        </ul>
+      </div>
+      {# ----- Academic copy ----- #}
+      <div x-show="mode === 'academic'" x-cloak class="animate-slide-in text-center lg:text-left">
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl text-balance">Your academic CV, from BibTeX to PDF in minutes.</h1>
+        <p class="mt-5 text-lg text-ink-700 text-pretty">Import publications from a BibTeX file or your ORCID iD. Pick APA or IEEE. Your name is highlighted in every author list, and long CVs paginate cleanly.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <a href="academic-editor.html" class="btn-accent text-base px-6">Import my publications {% icon "arrow-right" "size-4" %}</a>
+          <a href="templates.html" class="btn-ghost text-base px-6">See a sample CV</a>
+        </div>
+        <ul class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-ink-700 lg:justify-start">
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}BibTeX and ORCID import</li>
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}APA 7 and IEEE</li>
+          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}Tailor to a program or professor</li>
+        </ul>
+      </div>
+
+      {# ----- Job demo: the tailoring loop, before and after ----- #}
+      <div x-show="mode === 'job'" class="animate-slide-in" x-data="{ after: false }">
+        <div class="card p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-sm font-semibold">Senior Data Analyst · Northwind Retail</p>
+            <div class="flex items-center gap-2 text-sm" aria-live="polite">
+              <span class="text-ink-700">Match</span>
+              <span class="rounded-md bg-ink-100 px-2 py-0.5 font-bold tabular-nums" x-text="after ? '86' : '58'">58</span>
+              <span class="text-ink-700">/ 100</span>
+            </div>
+          </div>
+          <div class="mt-3 h-2 rounded-full bg-ink-100" role="progressbar" aria-label="Keyword match" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="after ? 86 : 58">
+            <div class="h-2 rounded-full bg-primary-600 transition-[width] duration-500" :style="after ? 'width:86%' : 'width:58%'" style="width:58%"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="chip-match">{% icon "circle-check" "size-3.5" %}SQL</span>
+            <span class="chip-match">{% icon "circle-check" "size-3.5" %}Power BI</span>
+            <span :class="after ? 'chip-match' : 'chip-miss'" class="chip-miss"><template x-if="after"><span class="inline-flex">{% icon "circle-check" "size-3.5" %}</span></template><template x-if="!after"><span class="inline-flex">{% icon "x" "size-3.5" %}</span></template>stakeholder reporting</span>
+            <span :class="after ? 'chip-match' : 'chip-weak'" class="chip-weak"><template x-if="after"><span class="inline-flex">{% icon "circle-check" "size-3.5" %}</span></template><template x-if="!after"><span class="inline-flex">{% icon "circle-alert" "size-3.5" %}</span></template>A/B testing</span>
+            <span class="chip-miss">{% icon "x" "size-3.5" %}dbt</span>
+          </div>
+          <div class="mt-5 rounded-md border border-ink-200 bg-ink-50 p-4 text-sm leading-relaxed">
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-700">Suggested edit · bullet 1</p>
+            <p x-show="!after">Built a Power BI <span class="kw">sales dashboard</span> used by 40 regional managers, replacing 6 weekly Excel reports.</p>
+            <p x-show="after" x-cloak>Built a Power BI sales dashboard <span class="diff-del" aria-label="removed text">used by</span> <span class="diff-add" aria-label="added text">for stakeholder reporting to</span> 40 regional managers, replacing 6 weekly Excel reports.</p>
+            <p class="mt-2 flex items-start gap-1.5 text-xs text-ink-700">{% icon "info" "size-3.5 mt-0.5 shrink-0" %}Add this only if it's true for you.</p>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button class="btn-primary btn-sm" @click="after = true" x-show="!after">{% icon "check" "size-4" %}Accept</button>
+            <button class="btn-ghost btn-sm" x-show="!after">{% icon "pencil" "size-4" %}Edit</button>
+            <button class="btn-ghost btn-sm" x-show="!after">{% icon "x" "size-4" %}Reject</button>
+            <button class="btn-ghost btn-sm" x-show="after" x-cloak @click="after = false">{% icon "rotate-ccw" "size-4" %}Show the original</button>
+            <span x-show="after" x-cloak class="chip bg-primary-50 text-primary-800 animate-pop">{% icon "save" "size-3.5" %}Saved as “Northwind, Senior Data Analyst”</span>
+          </div>
+        </div>
+        <p class="mt-3 text-center text-xs text-ink-700">Try it: press Accept. Highlights are underlined or struck through, not just coloured.</p>
+      </div>
+
+      {# ----- Academic demo: BibTeX in, formatted reference out ----- #}
+      <div x-show="mode === 'academic'" x-cloak class="animate-slide-in" x-data="{ style: 'apa' }">
+        <div class="card overflow-hidden">
+          <div class="grid sm:grid-cols-2">
+            <div class="bg-ink-900 p-5 text-ink-100">
+              <p class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-300">{% icon "clipboard-paste" "size-3.5" %}Pasted BibTeX</p>
+<pre class="overflow-x-auto font-mono text-[12px] leading-relaxed"><code>@article{jahan2026amortized,
+  author  = {Jahan, Nusrat and
+             Chowdhury, Tanvir},
+  title   = {Amortized invariant
+             learning for fair
+             clinical risk prediction},
+  journal = {Journal of Machine
+             Learning Research},
+  volume  = {10},
+  pages   = {100--112},
+  year    = {2026},
+  doi     = {10.1234/example.2026.000}
+}</code></pre>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold uppercase tracking-wide text-ink-700">On your CV</p>
+                <div role="radiogroup" aria-label="Citation style" class="inline-flex rounded-md border border-ink-200 p-0.5 text-xs font-semibold">
+                  <button role="radio" :aria-checked="style==='apa'" @click="style='apa'" class="rounded px-2 py-1" :class="style==='apa' ? 'bg-accent-700 text-white' : 'text-ink-700'">APA 7</button>
+                  <button role="radio" :aria-checked="style==='ieee'" @click="style='ieee'" class="rounded px-2 py-1" :class="style==='ieee' ? 'bg-accent-700 text-white' : 'text-ink-700'">IEEE</button>
+                </div>
+              </div>
+              <p class="mt-4 font-serif text-sm leading-relaxed" x-show="style==='apa'"><strong>Jahan, N.</strong>, &amp; Chowdhury, T. (2026). Amortized invariant learning for fair clinical risk prediction. <em>Journal of Machine Learning Research</em>, <em>10</em>, 100–112. https://doi.org/10.1234/example.2026.000</p>
+              <p class="mt-4 font-serif text-sm leading-relaxed" x-show="style==='ieee'" x-cloak>[1] <strong>N. Jahan</strong> and T. Chowdhury, “Amortized invariant learning for fair clinical risk prediction,” <em>J. Mach. Learn. Res.</em>, vol. 10, pp. 100–112, 2026, doi: 10.1234/example.2026.000.</p>
+              <ul class="mt-5 space-y-2 text-sm text-ink-700">
+                <li class="flex items-center gap-2">{% icon "circle-check" "size-4 text-accent-700" %}Your name in bold, every entry</li>
+                <li class="flex items-center gap-2">{% icon "circle-check" "size-4 text-accent-700" %}Grouped: journal, conference, preprint</li>
+                <li class="flex items-center gap-2">{% icon "circle-check" "size-4 text-accent-700" %}“Page 2 of 4” headers, no split entries</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ----- Honesty strip ----- #}
+<section class="border-y border-ink-200 bg-ink-50">
+  <div class="container-page grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="flex gap-3">{% icon "download" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">Free download, really</p><p class="mt-1 text-sm text-ink-700">Make and download your PDF without paying. No trial that ends at the download button.</p></div></div>
+    <div class="flex gap-3">{% icon "lock-open" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">No email wall</p><p class="mt-1 text-sm text-ink-700">Your draft stays in your browser. Make an account only if you want it saved online.</p></div></div>
+    <div class="flex gap-3">{% icon "shield-check" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">Edits you can stand behind</p><p class="mt-1 text-sm text-ink-700">Suggestions reword what you wrote. They never invent skills or numbers.</p></div></div>
+    <div class="flex gap-3">{% icon "heart" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">One small credit line</p><p class="mt-1 text-sm text-ink-700">Free PDFs carry a tiny “Made with Seamline” line. Premium removes it.</p></div></div>
+  </div>
+</section>
+
+{# ----- How it works ----- #}
+<section class="container-page py-20">
+  <p class="eyebrow text-center">How it works</p>
+  <h2 class="mt-2 text-center text-3xl font-bold tracking-tight">One resume, a version for every job</h2>
+  <ol class="mt-12 grid gap-6 md:grid-cols-3">
+    <li class="card p-6"><span class="flex size-9 items-center justify-center rounded-full bg-primary-50 font-bold text-primary-800">1</span><p class="mt-4 font-semibold">Write it once</p><p class="mt-1 text-sm text-ink-700">Fill in your experience, or paste an old resume. The preview updates as you type.</p></li>
+    <li class="card p-6"><span class="flex size-9 items-center justify-center rounded-full bg-primary-50 font-bold text-primary-800">2</span><p class="mt-4 font-semibold">Paste a job description</p><p class="mt-1 text-sm text-ink-700">See matched, missing and weak keywords, then accept, edit or reject each suggested bullet.</p></li>
+    <li class="card p-6"><span class="flex size-9 items-center justify-center rounded-full bg-primary-50 font-bold text-primary-800">3</span><p class="mt-4 font-semibold">Save the version, download</p><p class="mt-1 text-sm text-ink-700">Each job gets its own named version, and the job tracker remembers which one you sent.</p></li>
+  </ol>
+</section>
+
+{# ----- Templates strip ----- #}
+<section class="bg-ink-50 py-20">
+  <div class="container-page">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div><p class="eyebrow">Templates</p><h2 class="mt-2 text-3xl font-bold tracking-tight">Clean layouts that read well by people and by hiring software</h2></div>
+      <a href="templates.html" class="btn-ghost">All templates {% icon "arrow-right" "size-4" %}</a>
+    </div>
+    <div class="mt-10 grid grid-cols-2 gap-5 md:grid-cols-5">
+      {% for t in templates %}
+      <figure class="group">
+        <div class="overflow-hidden rounded-md paper ring-1 ring-ink-200 transition-transform duration-200 group-hover:-translate-y-1"><img src="{% static t.img %}" alt="{{ t.name }} template preview" class="w-full" loading="lazy" width="909" height="1286"></div>
+        <figcaption class="mt-3 text-sm"><span class="font-semibold">{{ t.name }}</span><span class="block text-ink-700">{{ t.tag }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ----- Bangla ----- #}
+<section class="container-page py-20">
+  <div class="grid items-center gap-10 md:grid-cols-2">
+    <div lang="bn">
+      <p class="text-sm font-medium text-accent-700">বাংলায়ও</p>
+      <h2 class="mt-2 text-3xl font-bold leading-snug">বাংলা আর ইংরেজি, একই রিজিউমে</h2>
+      <p class="mt-4 text-ink-700 leading-relaxed">পুরো সাইট বাংলায় ব্যবহার করা যায়। বাংলাদেশি ফরম্যাটের টেমপ্লেটে ছবি আর ব্যক্তিগত তথ্যের অংশ রাখা বা বাদ দেওয়া আপনার ইচ্ছা।</p>
+      <p class="mt-4 text-sm text-ink-700" lang="en">Bangla interface, a Bangladesh-format template with an optional photo and personal details, and fonts that render যুক্তাক্ষর correctly in the PDF.</p>
+    </div>
+    <div class="overflow-hidden rounded-md paper ring-1 ring-ink-200 max-w-sm justify-self-center"><img src="{% static 'img/templates/bd-bn-A4.webp' %}" alt="Bangladesh-format CV with Bangla text" width="909" height="1286" loading="lazy"></div>
+  </div>
+</section>
+
+{# ----- Pricing teaser ----- #}
+<section class="bg-primary-900 text-white">
+  <div class="container-page flex flex-col items-center gap-6 py-16 text-center">
+    <h2 class="text-3xl font-bold tracking-tight">Free to use. Premium is priced for where you live.</h2>
+    <p class="max-w-2xl text-primary-100">One Premium plan. Prices are lower in lower-income countries, and Bangladesh pricing (৳99 a month) is coming soon.</p>
+    <a href="pricing.html" class="btn bg-white text-primary-900 hover:bg-primary-50 px-6">See pricing</a>
+  </div>
+</section>
+
+{# ----- FAQ ----- #}
+<section class="container-page max-w-3xl py-20">
+  <h2 class="text-3xl font-bold tracking-tight text-center">Questions</h2>
+  <div class="mt-10 divide-y divide-ink-200 border-y border-ink-200">
+    {% for q, a in faq %}
+    <details class="group py-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{{ q }}<span class="transition-transform group-open:rotate-180">{% icon "chevron-down" "size-5 text-ink-500" %}</span></summary>
+      <p class="mt-3 text-ink-700">{{ a }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

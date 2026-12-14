@@ -1,0 +1,15 @@
+{% extends "core/tools/_base.html" %}{% load ui %}
+{% block title %}Resume match checker: free resume vs job post score · {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Paste your resume and a job description to see a match score and the keywords you're missing. Free, no sign-up, nothing stored.{% endblock %}
+{% block tool %}
+<h1 class="mt-8 text-3xl font-bold tracking-tight">Resume match checker</h1>
+<p class="mt-2 max-w-2xl text-ink-700">See how well your resume covers a job post, and which skills or tools it doesn't mention yet.</p>
+<form method="post" class="mt-8 grid gap-6 lg:grid-cols-2" hx-post="{% url 'tool_match' %}" hx-target="#match-result" hx-swap="outerHTML" hx-disabled-elt="find button">{% csrf_token %}
+  <div><label for="resume" class="label">Your resume (plain text)</label>
+    <textarea id="resume" name="resume" rows="14" maxlength="20000" class="input text-sm" placeholder="Paste your resume here">{{ resume }}</textarea></div>
+  <div><label for="jd" class="label">The job post</label>
+    <textarea id="jd" name="jd" rows="14" maxlength="20000" class="input text-sm" placeholder="Paste the job description here">{{ jd }}</textarea></div>
+  <div class="lg:col-span-2"><button class="btn-primary">{% icon "scale" "size-4" %}Check my match</button></div>
+</form>
+<div class="mt-8">{% include "core/tools/_match_result.html" %}</div>
+{% endblock %}

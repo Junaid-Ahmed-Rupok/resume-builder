@@ -1,0 +1,40 @@
+{% load documents %}{# Classic: centred serif header, small caps headings, conservative. #}
+<link rel="stylesheet" href="/static/css/resume-print.css">
+<style>
+.doc--classic { font-family: "Doc Serif", "Doc Serif Bangla", serif; font-size: 10.3pt; }
+.doc--classic .head { text-align: center; margin-bottom: 8pt; }
+.doc--classic .name { font-size: 20pt; font-weight: 700; letter-spacing: 0.02em; }
+.doc--classic .headline { font-style: italic; margin-top: 1pt; }
+.doc--classic .contact { font-size: 9pt; margin-top: 3pt; }
+.doc--classic .section { margin-top: 9pt; }
+.doc--classic .sec-title { font-size: 10.5pt; font-weight: 700; font-variant: small-caps; letter-spacing: 0.05em; border-bottom: 0.8pt solid #111827; padding-bottom: 1pt; margin-bottom: 4pt; }
+.doc--classic .entry { margin-top: 5pt; }
+.doc--classic table.line { width: 100%; border-collapse: collapse; }
+.doc--classic table.line td { padding: 0; vertical-align: baseline; }
+.doc--classic table.line td.r { text-align: right; white-space: nowrap; font-style: italic; }
+.doc--classic .role { font-weight: 700; }
+</style>
+<article class="doc doc--classic" lang="{{ doc.lang|default:'en' }}">
+  <header class="head">
+    <h1 class="name">{{ doc.basics.name }}</h1>
+    {% if doc.basics.headline %}<p class="headline">{{ doc.basics.headline }}</p>{% endif %}
+    <p class="contact">{% include "documents/_basics.html" with b=doc.basics %}</p>
+  </header>
+  {% if doc.basics.summary %}<section class="section"><h2 class="sec-title">{{ "Profile"|doclabel:doc.lang }}</h2><p>{{ doc.basics.summary }}</p></section>{% endif %}
+  {% if doc.experience %}<section class="section"><h2 class="sec-title">{{ "Professional Experience"|doclabel:doc.lang }}</h2>
+    {% for e in doc.experience %}<div class="entry">
+      <table class="line"><tr><td><span class="role">{{ e.company }}</span>, {{ e.location }}</td><td class="r">{{ e.start|docdate:doc.lang }} – {{ e.end|docdate:doc.lang }}</td></tr><tr><td colspan="2"><em>{{ e.role }}</em></td></tr></table>
+      <ul class="bullets">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+    </div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.education %}<section class="section"><h2 class="sec-title">{{ "Education"|doclabel:doc.lang }}</h2>
+    {% for e in doc.education %}<div class="entry"><table class="line"><tr><td><span class="role">{{ e.school }}</span>, {{ e.location }}</td><td class="r">{{ e.start|docdate:doc.lang }} – {{ e.end|docdate:doc.lang }}</td></tr><tr><td colspan="2"><em>{{ e.degree }}</em>{% if e.details %}; {{ e.details }}{% endif %}</td></tr></table></div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.projects %}<section class="section"><h2 class="sec-title">{{ "Projects"|doclabel:doc.lang }}</h2>
+    {% for p in doc.projects %}<div class="entry"><p><span class="role">{{ p.name }}</span> ({{ p.link }})</p><ul class="bullets">{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul></div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.skills %}<section class="section"><h2 class="sec-title">{{ "Skills"|doclabel:doc.lang }}</h2>
+    {% for s in doc.skills %}<p><span class="role">{{ s.group }}:</span> {{ s.items|join:", " }}</p>{% endfor %}{% if doc.languages %}<p><span class="role">{{ "Languages"|doclabel:doc.lang }}:</span> {{ doc.languages|join:", " }}</p>{% endif %}
+  </section>{% endif %}
+  {% if show_footer %}<p class="made-with">Made with {{ site_name|default:"Seamline" }}</p>{% endif %}
+</article>

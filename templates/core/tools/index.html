@@ -1,0 +1,12 @@
+{% extends "core/tools/_base.html" %}{% load ui %}
+{% block title %}Free resume and CV tools · {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Free tools: check how well your resume matches a job, find a job post's keywords, and turn BibTeX into APA or IEEE references.{% endblock %}
+{% block tool %}
+<h1 class="mt-8 text-3xl font-bold tracking-tight">Free tools</h1>
+<p class="mt-2 max-w-2xl text-ink-700">Quick checks you can use without building a resume here.</p>
+<div class="mt-8 grid gap-6 md:grid-cols-3">
+  <a href="{% url 'tool_match' %}" class="card p-6 hover:ring-primary-600">{% icon "scale" "size-6 text-primary-700" %}<h2 class="mt-3 font-semibold">Resume match checker</h2><p class="mt-1 text-sm text-ink-700">Paste your resume and a job post. See your match score and the keywords you're missing.</p></a>
+  <a href="{% url 'tool_keywords' %}" class="card p-6 hover:ring-primary-600">{% icon "sparkles" "size-6 text-primary-700" %}<h2 class="mt-3 font-semibold">Job keyword finder</h2><p class="mt-1 text-sm text-ink-700">Paste a job post. See its skills and tools, which are required and which are nice to have.</p></a>
+  <a href="{% url 'tool_bibtex' %}" class="card p-6 hover:ring-accent-700">{% icon "graduation-cap" "size-6 text-accent-700" %}<h2 class="mt-3 font-semibold">BibTeX to APA and IEEE</h2><p class="mt-1 text-sm text-ink-700">Paste BibTeX from Google Scholar or Zotero. Get a formatted reference list with your name in bold.</p></a>
+</div>
+{% endblock %}

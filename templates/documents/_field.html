@@ -1,0 +1,102 @@
+{% load ui %}{# One editor field. Django vars: obj = JS expression for the object holding the field, idp = JS id prefix. Alpine var: f. #}
+<div :class="f.wide && 'sm:col-span-2'">
+  <template x-if="['text','email','url'].includes(f.type)">
+    <div>
+      <label class="label" :for="fid({{ idp }}, f.key)" x-text="f.label"></label>
+      <input class="input" :id="fid({{ idp }}, f.key)" :type="f.type === 'email' ? 'email' : (f.type === 'url' ? 'url' : 'text')"
+             :maxlength="f.max" :placeholder="f.placeholder" x-model="{{ obj }}[f.key]"
+             @beforeinput="snapshot(false)" @input="changed()" :aria-describedby="f.tip ? fid({{ idp }}, f.key, 'tip') : null"
+             :lang="f.key === 'name_bn' ? 'bn' : null">
+      <p x-show="f.tip" class="mt-1 text-xs text-ink-700" :id="fid({{ idp }}, f.key, 'tip')" x-text="f.tip"></p>
+    </div>
+  </template>
+  <template x-if="f.type === 'textarea'">
+    <div>
+      <label class="label" :for="fid({{ idp }}, f.key)" x-text="f.label"></label>
+      <textarea class="input" rows="4" :id="fid({{ idp }}, f.key)" :maxlength="f.max" :placeholder="f.placeholder"
+                x-model="{{ obj }}[f.key]" @beforeinput="snapshot(false)" @input="changed()"
+                :aria-describedby="f.tip ? fid({{ idp }}, f.key, 'tip') : null"></textarea>
+      <p x-show="f.tip" class="mt-1 text-xs text-ink-700" :id="fid({{ idp }}, f.key, 'tip')" x-text="f.tip"></p>
+    </div>
+  </template>
+  <template x-if="f.type === 'select'">
+    <div>
+      <label class="label" :for="fid({{ idp }}, f.key)" x-text="f.label"></label>
+      <select class="input" :id="fid({{ idp }}, f.key)" x-model="{{ obj }}[f.key]" @change="changed()">
+        <template x-for="o in f.options" :key="o[0]"><option :value="o[0]" x-text="o[1]" :selected="{{ obj }}[f.key] === o[0]"></option></template>
+      </select>
+    </div>
+  </template>
+  <template x-if="f.type === 'csv'">
+    <div>
+      <label class="label" :for="fid({{ idp }}, f.key)" x-text="f.label"></label>
+      <input class="input" :id="fid({{ idp }}, f.key)" :placeholder="f.placeholder" x-init="$el.value = csvText({{ obj }}[f.key])"
+             @beforeinput="snapshot(false)" @input="setCsv({{ obj }}, f.key, $event.target.value)"
+             :aria-describedby="fid({{ idp }}, f.key, 'tip')">
+      <p class="mt-1 text-xs text-ink-700" :id="fid({{ idp }}, f.key, 'tip')" x-text="f.tip || 'Separate with commas.'"></p>
+    </div>
+  </template>
+  <template x-if="f.type === 'authors'">
+    <div>
+      <label class="label" :for="fid({{ idp }}, f.key)" x-text="f.label"></label>
+      <textarea class="input font-mono text-sm" rows="3" :id="fid({{ idp }}, f.key)" x-init="$el.value = linesText({{ obj }}[f.key])"
+                @beforeinput="snapshot(false)" @input="setLines({{ obj }}, f.key, $event.target.value)"
+                :aria-describedby="fid({{ idp }}, f.key, 'tip')"></textarea>
+      <p class="mt-1 text-xs text-ink-700" :id="fid({{ idp }}, f.key, 'tip')" x-text="f.tip"></p>
+    </div>
+  </template>
+  <template x-if="f.type === 'lines'">
+    <fieldset>
+      <legend class="label" x-text="f.label"></legend>
+      <p x-show="f.tip" class="-mt-0.5 mb-2 text-xs text-ink-700" x-text="f.tip"></p>
+      <ul class="space-y-2" @dragover="dragOver($event, {{ obj }}[f.key])">
+        <template x-for="(line, j) in {{ obj }}[f.key]" :key="rev + '-' + j">
+          <li class="flex items-start gap-1.5" draggable="true" @dragstart="dragStart($event, {{ obj }}[f.key], j)"
+              @drop="dropOn($event, {{ obj }}[f.key], j)">
+            <span class="mt-2.5 cursor-grab text-ink-500" title="Drag to reorder">{% icon "grip-vertical" "size-4" %}</span>
+            <label class="sr-only" :for="fid({{ idp }}, f.key, j)" x-text="f.label + ' ' + (j + 1)"></label>
+            <textarea class="input min-h-11 text-sm" rows="2" :id="fid({{ idp }}, f.key, j)" :placeholder="f.placeholder"
+                      x-model="{{ obj }}[f.key][j]" @beforeinput="snapshot(false)" @input="changed()"></textarea>
+            <div class="flex shrink-0 flex-col">
+              <button type="button" class="rounded p-1 text-ink-700 hover:bg-ink-100 disabled:opacity-30" :disabled="j === 0"
+                      @click="moveItem({{ obj }}[f.key], j, j - 1)" :aria-label="'Move line ' + (j + 1) + ' up'">{% icon "arrow-left" "size-4 rotate-90" %}</button>
+              <button type="button" class="rounded p-1 text-ink-700 hover:bg-ink-100 disabled:opacity-30" :disabled="j === {{ obj }}[f.key].length - 1"
+                      @click="moveItem({{ obj }}[f.key], j, j + 1)" :aria-label="'Move line ' + (j + 1) + ' down'">{% icon "arrow-right" "size-4 rotate-90" %}</button>
+            </div>
+            <button type="button" class="mt-1.5 rounded p-1 text-ink-700 hover:bg-red-50 hover:text-miss-fg"
+                    @click="removeLine({{ obj }}, f.key, j)" :aria-label="'Remove line ' + (j + 1)">{% icon "trash-2" "size-4" %}</button>
+          </li>
+        </template>
+      </ul>
+      <button type="button" class="btn-ghost btn-sm mt-2" @click="addLine({{ obj }}, f.key)">{% icon "plus" "size-4" %}<span x-text="'Add ' + (f.key === 'bullets' ? 'bullet' : 'line')"></span></button>
+    </fieldset>
+  </template>
+  <template x-if="f.type === 'pairs'">
+    <fieldset>
+      <legend class="label" x-text="f.label"></legend>
+      <p x-show="f.tip" class="-mt-0.5 mb-2 text-xs text-ink-700" x-text="f.tip"></p>
+      <template x-for="(pair, j) in {{ obj }}[f.key]" :key="rev + '-' + j">
+        <div class="mb-2 grid grid-cols-[1fr_1.4fr_auto] gap-2">
+          <input class="input text-sm" :aria-label="'Label ' + (j + 1)" placeholder="Father's name" x-model="pair[0]" @beforeinput="snapshot(false)" @input="changed()">
+          <input class="input text-sm" :aria-label="'Value ' + (j + 1)" x-model="pair[1]" @beforeinput="snapshot(false)" @input="changed()">
+          <button type="button" class="rounded p-2 text-ink-700 hover:bg-red-50" @click="removeLine({{ obj }}, f.key, j)" :aria-label="'Remove row ' + (j + 1)">{% icon "trash-2" "size-4" %}</button>
+        </div>
+      </template>
+      <button type="button" class="btn-ghost btn-sm" @click="addPair(f.key)">{% icon "plus" "size-4" %}Add a row</button>
+    </fieldset>
+  </template>
+  <template x-if="f.type === 'links'">
+    <fieldset>
+      <legend class="label" x-text="f.label"></legend>
+      <p x-show="f.tip" class="-mt-0.5 mb-2 text-xs text-ink-700" x-text="f.tip"></p>
+      <template x-for="(link, j) in {{ obj }}[f.key]" :key="rev + '-' + j">
+        <div class="mb-2 grid grid-cols-[1fr_1.4fr_auto] gap-2">
+          <input class="input text-sm" :aria-label="'Link ' + (j + 1) + ' text'" placeholder="linkedin.com/in/you" x-model="link.label" @beforeinput="snapshot(false)" @input="changed()">
+          <input class="input text-sm" type="url" :aria-label="'Link ' + (j + 1) + ' address'" placeholder="https://…" x-model="link.url" @beforeinput="snapshot(false)" @input="changed()">
+          <button type="button" class="rounded p-2 text-ink-700 hover:bg-red-50" @click="removeLine({{ obj }}, f.key, j)" :aria-label="'Remove link ' + (j + 1)">{% icon "trash-2" "size-4" %}</button>
+        </div>
+      </template>
+      <button type="button" class="btn-ghost btn-sm" @click="addLink()">{% icon "plus" "size-4" %}Add a link</button>
+    </fieldset>
+  </template>
+</div>

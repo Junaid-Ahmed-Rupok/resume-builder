@@ -1,0 +1,16 @@
+{% load ui %}<div id="kw-result" role="status" aria-live="polite">
+{% if error %}<p class="flex items-start gap-2 text-sm text-miss-fg">{% icon "circle-alert" "size-4 mt-0.5 shrink-0" %}{{ error }}</p>
+{% elif groups %}
+  <div class="card p-6">
+    {% if title %}<p class="font-semibold">{{ title }}</p>{% endif %}
+    <div class="mt-4 grid gap-5 sm:grid-cols-2">
+      {% for name, items in groups.items %}
+      <div><h2 class="text-sm font-semibold">{{ name }}</h2>
+        <ul class="mt-2 flex flex-wrap gap-1.5">{% for k in items %}<li class="chip {% if k.importance == 'required' %}bg-primary-50 text-primary-800{% else %}bg-ink-100 text-ink-700{% endif %}">{{ k.label }}{% if k.importance == "required" %} · required{% elif k.importance == "preferred" %} · nice to have{% endif %}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+    <a href="{% url 'tool_match' %}" class="btn-ghost btn-sm mt-5">Check my resume against these</a>
+  </div>
+{% endif %}
+</div>

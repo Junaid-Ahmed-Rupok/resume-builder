@@ -1,0 +1,17 @@
+Machine Learning Engineer, NLP
+Banglalink Digital is hiring an ML engineer to build Bangla language models for customer support.
+
+What you'll do
+- Train and fine-tune NLP models (transformers, large language models) in PyTorch.
+- Build data pipelines with Apache Spark and Airflow.
+- Deploy models with Docker and Kubernetes on AWS (MLOps).
+- Run experiments, track metrics and do A/B testing of model versions.
+
+Requirements
+- MSc or Ph.D. in Computer Science or a related field, or equivalent experience.
+- Strong Python and SQL.
+- Solid grasp of statistics, deep learning and machine learning fundamentals.
+
+Nice to have
+- Publications at ACL, EMNLP or similar venues.
+- Experience with computer vision.

@@ -1,0 +1,23 @@
+Data Analyst at Northwind Retail
+
+About Northwind
+Northwind Retail is one of Bangladesh's fastest-growing retail chains, with an R&D lab in Dhaka.
+
+Responsibilities
+- Build and maintain dashboards in Power BI for regional managers and other stakeholders.
+- Write SQL queries against our PostgreSQL warehouse and clean messy sales data.
+- Run A/B testing on promotions and explain results to non-technical teams.
+- Support the go-to-market team with weekly KPI reporting.
+
+Requirements
+- Bachelor's degree in Statistics, Economics, Computer Science or a related field.
+- 2+ years of experience in data analysis.
+- Strong SQL and Python (pandas) skills.
+- Advanced Excel (pivot tables, VLOOKUP).
+- Excellent written and verbal communication.
+
+Nice to have
+- Experience with Tableau, dbt, R, or Airflow.
+
+What we offer
+- Health insurance, a learning budget and a hybrid schedule.

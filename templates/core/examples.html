@@ -1,0 +1,18 @@
+{% extends "layout.html" %}{% load ui %}
+{% block title %}Resume and CV examples · {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Ten resume and CV examples, from software engineer to Ph.D. application, with tips and the keywords employers look for.{% endblock %}
+{% block main %}
+<div class="container-page py-12">
+  <h1 class="text-3xl font-bold tracking-tight">Resume and CV examples</h1>
+  <p class="mt-2 max-w-2xl text-ink-700">Real-looking examples with made-up people. Open one, read why it works, and start from it in the editor.</p>
+  <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for e in examples %}
+    <li><a href="{% url 'example' e.slug %}" class="card block h-full p-5 hover:ring-primary-600">
+      <p class="eyebrow">{% if e.doc.doc_type == "academic" %}Academic CV{% else %}Resume{% endif %}</p>
+      <h2 class="mt-1 font-semibold">{{ e.title }}</h2>
+      <p class="mt-1 text-sm text-ink-700">{{ e.intro|truncatewords:22 }}</p>
+    </a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

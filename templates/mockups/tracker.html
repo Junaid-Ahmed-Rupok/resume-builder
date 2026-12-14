@@ -1,0 +1,30 @@
+{% extends "mockups/_layout.html" %}{% load static ui %}
+{% block title %}Job tracker · Seamline{% endblock %}
+{% block main %}
+<div class="container-page py-10">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div><h1 class="text-2xl font-bold tracking-tight">Job tracker</h1><p class="mt-1 text-ink-700">Every job you tailored for, with the exact version you sent.</p></div>
+    <button class="btn-primary">{% icon "plus" "size-4" %}Add a job</button>
+  </div>
+  <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+    {% for col in columns %}
+    <section aria-labelledby="col-{{ forloop.counter }}" class="rounded-lg bg-ink-50 p-3">
+      <h2 id="col-{{ forloop.counter }}" class="flex items-center justify-between px-1 text-sm font-semibold">{{ col.name }}<span class="rounded-full bg-white px-2 text-xs text-ink-700 ring-1 ring-ink-200">{{ col.jobs|length }}</span></h2>
+      <ul class="mt-3 space-y-3">
+        {% for j in col.jobs %}
+        <li class="card p-3 text-sm">
+          <p class="font-semibold">{{ j.role }}</p>
+          <p class="text-ink-700">{{ j.org }}</p>
+          <p class="mt-2 flex items-center gap-1.5 text-xs text-ink-700">{% icon "file-text" "size-3.5" %}{{ j.version }}</p>
+          <p class="mt-1 flex items-center gap-1.5 text-xs text-ink-700">{% icon "calendar" "size-3.5" %}{{ j.date }}</p>
+          {% if j.next %}<p class="mt-2 rounded-md bg-primary-50 px-2 py-1 text-xs font-medium text-primary-800">Next: {{ j.next }}</p>{% endif %}
+        </li>
+        {% empty %}<li class="rounded-md border border-dashed border-ink-300 p-4 text-center text-xs text-ink-700">Nothing here yet</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  <p class="mt-6 text-sm text-ink-700">On phones the columns stack into one list, with a status menu on each job instead of dragging.</p>
+</div>
+{% endblock %}

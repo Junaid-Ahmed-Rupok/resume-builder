@@ -1,0 +1,37 @@
+{% load ui %}{# Publication import box, shown on the Publications step of the academic editor. #}
+<template x-if="current.key === 'publications'">
+  <details class="card p-4 text-sm" :open="!doc.publications.length">
+    <summary class="cursor-pointer font-semibold">{% icon "upload" "size-4 inline text-primary-700" %} Import publications (BibTeX or ORCID)</summary>
+    <template x-if="!canImport">
+      <div class="mt-3 rounded-md bg-ink-50 p-3">
+        <p>Importing is part of Premium. You can still type your publications below; we format them in <span x-text="doc.cite_style === 'ieee' ? 'IEEE' : 'APA 7'"></span> for you.</p>
+        <a href="/pricing/" class="btn-ghost btn-sm mt-2">See Premium</a>
+      </div>
+    </template>
+    <template x-if="canImport">
+      <div class="mt-3 space-y-4">
+        <div>
+          <label class="label" for="bibtex-in">Paste BibTeX</label>
+          <textarea id="bibtex-in" rows="5" class="input font-mono text-xs" x-model="imports.bibtex" placeholder="@article{key, author = {Jahan, Nusrat and ...}, title = {...}, ...}"></textarea>
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <button type="button" class="btn-primary btn-sm" @click="importBibtex()" :disabled="imports.busy">Import</button>
+            <label class="btn-ghost btn-sm cursor-pointer">{% icon "file-text" "size-4" %}Choose a .bib file
+              <input type="file" accept=".bib,.txt,text/plain" class="sr-only" @change="importBibtex($event.target.files[0]); $event.target.value = ''"></label>
+          </div>
+          <p class="mt-2 text-xs text-ink-700">Google Scholar: open your profile, tick your papers, choose Export, then BibTeX, and paste the result here. We don't copy anything from Scholar ourselves.</p>
+        </div>
+        <div>
+          <label class="label" for="orcid-in">Or import from ORCID</label>
+          <div class="flex gap-2"><input id="orcid-in" class="input text-sm" x-model="imports.orcid" placeholder="0000-0002-1825-0097" autocomplete="off">
+            <button type="button" class="btn-ghost btn-sm shrink-0" @click="importOrcid()" :disabled="imports.busy">Import</button></div>
+          <p class="mt-1 text-xs text-ink-700">Public works only. No ORCID sign-in needed.</p>
+        </div>
+        <p x-show="imports.busy" class="text-xs text-ink-700">Importing…</p>
+        <p x-show="imports.error" class="flex items-start gap-1.5 text-miss-fg" role="alert">{% icon "circle-alert" "size-4 mt-0.5 shrink-0" %}<span x-text="imports.error"></span></p>
+        <p x-show="imports.message" class="flex items-start gap-1.5 text-match-fg" role="status">{% icon "circle-check" "size-4 mt-0.5 shrink-0" %}<span x-text="imports.message"></span></p>
+        <ul x-show="imports.warnings.length" class="space-y-1 text-xs text-weak-fg"><template x-for="w in imports.warnings.slice(0, 5)" :key="w"><li x-text="w"></li></template></ul>
+      </div>
+    </template>
+    <p class="mt-3 text-xs text-ink-700">Set the name you publish under in Contact, so it's bold in every author list.</p>
+  </details>
+</template>

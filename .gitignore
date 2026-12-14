@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# build output
+static/css/app.css
+staticfiles/
+media/
+data/
+*.sqlite3
+# tools (downloaded binaries, not committed)
+tools/tailwindcss*
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+# acceptance test output
+acceptance/out/
+
+# generated mockup pages
+mockups/dist/

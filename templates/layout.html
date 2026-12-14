@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% load static ui i18n %}
+{% block head %}{% block page_head %}{% endblock %}{% endblock %}
+{% block scripts %}{% block page_scripts %}{% endblock %}<script defer src="{% static 'vendor/alpine-3.14.9.min.js' %}"></script>{% endblock %}
+{% block body %}
+{% block chrome %}
+<header class="border-b border-ink-200 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75 sticky top-0 z-30" x-data="{ open: false }">
+  <nav class="container-page flex h-16 items-center justify-between gap-4" aria-label="Main">
+    <a href="{% url 'home' %}" class="flex items-center gap-2 font-bold text-lg tracking-tight">{% include "partials/logo.html" with cls="size-8" %}<span>{{ SITE_NAME }}</span></a>
+    <ul class="hidden md:flex items-center gap-1 text-sm font-medium text-ink-700">
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'templates' %}text-primary-700{% endif %}" href="/templates/">{% translate "Templates" %}</a></li>
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'academic' %}text-primary-700{% endif %}" href="{% url 'documents:editor' %}?type=academic">{% translate "Academic CV" %}</a></li>
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'tracker' %}text-primary-700{% endif %}" href="{% url 'jobs:list' %}">{% translate "Job tracker" %}</a></li>
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'pricing' %}text-primary-700{% endif %}" href="/pricing/">{% translate "Pricing" %}</a></li>
+      <li><a class="rounded-md px-3 py-2 hover:bg-ink-50 hover:text-ink-900 {% if active == 'why' %}text-primary-700{% endif %}" href="/why-us/">{% translate "Why us" %}</a></li>
+    </ul>
+    <div class="hidden md:flex items-center gap-2">
+      {% get_current_language as LANG %}
+      <form method="post" action="{% url 'set_language' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANG == "bn" %}<button name="language" value="en" class="btn btn-sm text-ink-700 hover:bg-ink-50" lang="en" title="View in English">{% icon "languages" "size-4" %}English</button>
+        {% else %}<button name="language" value="bn" class="btn btn-sm text-ink-700 hover:bg-ink-50" lang="bn" title="বাংলায় দেখুন">{% icon "languages" "size-4" %}বাংলা</button>{% endif %}
+      </form>
+      {% if user.is_authenticated %}<a href="/dashboard/" class="btn btn-sm text-ink-700 hover:bg-ink-50">{% translate "My documents" %}</a>{% else %}<a href="/accounts/login/" class="btn btn-sm text-ink-700 hover:bg-ink-50">{% translate "Sign in" %}</a>{% endif %}
+      <a href="{% url 'documents:editor' %}" class="btn-primary btn-sm">{% translate "Build my resume" %}</a>
+    </div>
+    <button class="md:hidden btn btn-sm text-ink-700" @click="open = !open" :aria-expanded="open" aria-controls="mnav">{% icon "menu" "size-5" label="Menu" %}</button>
+  </nav>
+  <div id="mnav" class="md:hidden border-t border-ink-200" x-show="open" x-cloak>
+    <ul class="container-page py-2 text-sm font-medium">
+      <li><a class="block py-2" href="/templates/">{% translate "Templates" %}</a></li><li><a class="block py-2" href="{% url 'documents:editor' %}?type=academic">{% translate "Academic CV" %}</a></li>
+      <li><a class="block py-2" href="{% url 'jobs:list' %}">{% translate "Job tracker" %}</a></li><li><a class="block py-2" href="/pricing/">{% translate "Pricing" %}</a></li>
+      <li><a class="block py-2" href="/why-us/">{% translate "Why us" %}</a></li><li><form method="post" action="{% url 'set_language' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">{% if LANG == "bn" %}<button class="block py-2" name="language" value="en" lang="en">English</button>{% else %}<button class="block py-2" name="language" value="bn" lang="bn">বাংলা</button>{% endif %}</form></li>
+    </ul>
+  </div>
+</header>
+{% endblock %}
+{% if messages %}<div class="container-page mt-4 space-y-2">{% for m in messages %}<p role="status" class="rounded-md px-3 py-2 text-sm {% if m.level_tag == 'error' %}bg-miss-bg text-miss-fg{% else %}bg-match-bg text-match-fg{% endif %}">{{ m }}</p>{% endfor %}</div>{% endif %}
+<main id="main">{% block main %}{% endblock %}</main>
+{% block footer %}
+<footer class="mt-24 border-t border-ink-200 bg-ink-50">
+  <div class="container-page grid gap-8 py-12 sm:grid-cols-4 text-sm">
+    <div class="sm:col-span-2">
+      <a href="{% url 'home' %}" class="flex items-center gap-2 font-bold">{% include "partials/logo.html" with cls="size-7" %}{{ SITE_NAME }}</a>
+      <p class="mt-3 max-w-sm text-ink-700">{% translate "Resumes that fit the job, and academic CVs that build themselves. Free to download. Made in Dhaka." %}</p>
+    </div>
+    <div><p class="font-semibold">{% translate "Product" %}</p><ul class="mt-3 space-y-2 text-ink-700"><li><a href="{% url 'templates' %}" class="hover:text-ink-900">{% translate "Templates" %}</a></li><li><a href="{% url 'documents:editor' %}?type=academic" class="hover:text-ink-900">{% translate "Academic CV" %}</a></li><li><a href="{% url 'pricing' %}" class="hover:text-ink-900">{% translate "Pricing" %}</a></li><li><a href="{% url 'examples' %}" class="hover:text-ink-900">{% translate "Resume examples" %}</a></li><li><a href="{% url 'tools' %}" class="hover:text-ink-900">{% translate "Free tools" %}</a></li></ul></div>
+    <div><p class="font-semibold">{% translate "Trust" %}</p><ul class="mt-3 space-y-2 text-ink-700"><li><a href="{% url 'why' %}" class="hover:text-ink-900">{% translate "Why us" %}</a></li><li><a href="{% url 'privacy' %}" class="hover:text-ink-900">{% translate "Privacy" %}</a></li><li><a href="{% url 'terms' %}" class="hover:text-ink-900">{% translate "Terms" %}</a></li></ul></div>
+  </div>
+</footer>
+{% endblock %}
+{% endblock %}

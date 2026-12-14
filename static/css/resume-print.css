@@ -1,0 +1,40 @@
+/* resume-print.css: shared by every document template, in the live preview AND
+   in WeasyPrint. Only CSS that WeasyPrint supports: blocks, tables, simple flex,
+   @page margin boxes, break-* properties. No grid, no transforms, no JS. */
+
+@font-face { font-family: "Doc Sans"; font-weight: 400; src: url("/static/fonts/print/Inter-Regular.otf"); }
+@font-face { font-family: "Doc Sans"; font-weight: 400; font-style: italic; src: url("/static/fonts/print/Inter-Italic.otf"); }
+@font-face { font-family: "Doc Sans"; font-weight: 500; src: url("/static/fonts/print/Inter-Medium.otf"); }
+@font-face { font-family: "Doc Sans"; font-weight: 600; src: url("/static/fonts/print/Inter-SemiBold.otf"); }
+@font-face { font-family: "Doc Sans"; font-weight: 700; src: url("/static/fonts/print/Inter-Bold.otf"); }
+@font-face { font-family: "Doc Bangla"; font-weight: 400; src: url("/static/fonts/print/NotoSansBengali-Regular.ttf"); }
+@font-face { font-family: "Doc Bangla"; font-weight: 500; src: url("/static/fonts/print/NotoSansBengali-Bold.ttf"); }
+@font-face { font-family: "Doc Bangla"; font-weight: 700; src: url("/static/fonts/print/NotoSansBengali-Bold.ttf"); }
+@font-face { font-family: "Doc Serif"; font-weight: 400; src: url("/static/fonts/print/NotoSerif-Regular.ttf"); }
+@font-face { font-family: "Doc Serif"; font-weight: 400; font-style: italic; src: url("/static/fonts/print/NotoSerif-Italic.ttf"); }
+@font-face { font-family: "Doc Serif"; font-weight: 600; src: url("/static/fonts/print/NotoSerif-Bold.ttf"); }
+@font-face { font-family: "Doc Serif"; font-weight: 700; src: url("/static/fonts/print/NotoSerif-Bold.ttf"); }
+@font-face { font-family: "Doc Serif Bangla"; font-weight: 400; src: url("/static/fonts/print/NotoSerifBengali-Regular.ttf"); }
+@font-face { font-family: "Doc Serif Bangla"; font-weight: 600; src: url("/static/fonts/print/NotoSerifBengali-Bold.ttf"); }
+@font-face { font-family: "Doc Serif Bangla"; font-weight: 700; src: url("/static/fonts/print/NotoSerifBengali-Bold.ttf"); }
+
+@page { size: A4; margin: 15mm 16mm 16mm 16mm; }
+@page :first { margin-top: 13mm; }
+
+.doc { color: #111827; font-size: 10pt; line-height: 1.42; }
+.doc * { box-sizing: border-box; }
+.doc h1, .doc h2, .doc h3, .doc p, .doc ul { margin: 0; padding: 0; }
+.doc a { color: inherit; text-decoration: none; }
+.doc ul { list-style: none; }
+.doc .bullets li { position: relative; padding-left: 0.95em; margin-top: 0.18em; }
+.doc .bullets li::before { content: "•"; position: absolute; left: 0.1em; }
+
+/* Page-break rules (required by the acceptance test) */
+.doc .entry, .doc .bullets li, .doc .pub, .doc tr { break-inside: avoid; }
+.doc .sec-title { break-after: avoid; }
+.doc .section { break-inside: auto; }
+.doc .keep-with-next { break-after: avoid; }
+
+/* Free-plan footer line, shown only when the template sets it */
+@page { @bottom-center { content: element(madeWith); font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 7.5pt; color: #6B7280; } }
+.doc .made-with { position: running(madeWith); }

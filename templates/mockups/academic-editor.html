@@ -1,0 +1,110 @@
+{% extends "mockups/_layout.html" %}{% load static ui %}
+{% block title %}Academic CV editor · Seamline{% endblock %}
+{% block chrome %}
+<header class="sticky top-0 z-30 border-b border-ink-200 bg-white">
+  <div class="flex h-14 items-center gap-3 px-4">
+    <a href="landing.html" class="shrink-0">{% include "partials/logo.html" with cls="size-7" %}<span class="sr-only">Seamline home</span></a>
+    <div class="min-w-0"><p class="truncate text-sm font-semibold">Nusrat Jahan · Academic CV</p><p class="flex items-center gap-1 text-xs text-ink-700">{% icon "check" "size-3.5 text-accent-700" %}Saved in this browser</p></div>
+    <span class="ml-3 hidden sm:inline-flex chip bg-accent-50 text-accent-800">{% icon "graduation-cap" "size-3.5" %}Academic</span>
+    <div class="ml-auto flex items-center gap-2">
+      <label class="hidden md:flex items-center gap-2 text-sm"><span class="text-ink-700">Style</span><select class="rounded-md border border-ink-500 px-2 py-1.5 text-sm"><option>APA 7</option><option>IEEE</option></select></label>
+      <button class="btn-accent btn-sm">{% icon "download" "size-4" %}Download PDF</button>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block main %}
+<div class="grid min-h-[calc(100vh-5.5rem)] lg:grid-cols-[minmax(360px,460px)_1fr_minmax(300px,340px)]">
+  <section aria-label="Publications" class="border-r border-ink-200" x-data="{ src: 'bibtex', imported: true }">
+    <nav aria-label="Sections" class="flex gap-1 overflow-x-auto border-b border-ink-200 px-3 py-2 text-sm font-medium">
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">Profile</a>
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">Appointments</a>
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">Education</a>
+      <a href="#" aria-current="true" class="rounded-md bg-accent-50 px-2.5 py-1.5 text-accent-800">Publications</a>
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">Grants</a>
+      <a href="#" class="rounded-md px-2.5 py-1.5 text-ink-700 hover:bg-ink-50">Teaching</a>
+    </nav>
+    <div class="space-y-5 p-4">
+      <div class="card p-4">
+        <h2 class="flex items-center gap-2 font-semibold">{% icon "upload" "size-5 text-accent-700" %}Import publications</h2>
+        <div role="tablist" aria-label="Import from" class="mt-3 grid grid-cols-3 rounded-md bg-ink-100 p-1 text-sm font-medium">
+          <button role="tab" :aria-selected="src==='bibtex'" @click="src='bibtex'" class="rounded px-2 py-1.5" :class="src==='bibtex' ? 'bg-white shadow-sm font-semibold' : 'text-ink-700'">BibTeX</button>
+          <button role="tab" :aria-selected="src==='orcid'" @click="src='orcid'" class="rounded px-2 py-1.5" :class="src==='orcid' ? 'bg-white shadow-sm font-semibold' : 'text-ink-700'">ORCID</button>
+          <button role="tab" :aria-selected="src==='scholar'" @click="src='scholar'" class="rounded px-2 py-1.5" :class="src==='scholar' ? 'bg-white shadow-sm font-semibold' : 'text-ink-700'">Google Scholar</button>
+        </div>
+        <div x-show="src==='bibtex'" class="mt-4">
+          <div class="flex flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-ink-300 p-5 text-center text-sm">
+            {% icon "file-text" "size-6 text-ink-500" %}
+            <p><button class="font-semibold text-accent-800 underline">Choose a .bib file</button> or paste BibTeX below</p>
+            <p class="text-xs text-ink-700">Up to 500 KB</p>
+          </div>
+        </div>
+        <div x-show="src==='orcid'" x-cloak class="mt-4">
+          <label class="label" for="orcid">Your ORCID iD</label>
+          <div class="flex gap-2"><input id="orcid" class="input" placeholder="0000-0000-0000-0000"><button class="btn-accent btn-sm shrink-0">Fetch works</button></div>
+          <p class="mt-2 text-xs text-ink-700">Reads your public ORCID record only. No sign-in needed.</p>
+        </div>
+        <div x-show="src==='scholar'" x-cloak class="mt-4 text-sm">
+          <p class="text-ink-700">Google Scholar has no public API, so we don't read it directly. Export your list as BibTeX instead, it takes a minute:</p>
+          <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-ink-700">
+            <li>Open your Scholar profile and tick the box above your articles to select all.</li>
+            <li>Choose <strong>Export</strong>, then <strong>BibTeX</strong>, and save the file.</li>
+            <li>Come back and use the <button class="font-semibold text-accent-800 underline" @click="src='bibtex'">BibTeX</button> tab.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card p-4" x-show="imported">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">Import result</h3><span class="chip bg-accent-50 text-accent-800">{% icon "circle-check" "size-3.5" %}34 added</span></div>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li class="flex items-start gap-2">{% icon "circle-check" "size-4 mt-0.5 text-accent-700 shrink-0" %}<span>20 journal articles, 10 conference papers, 4 preprints</span></li>
+          <li class="flex items-start gap-2">{% icon "triangle-alert" "size-4 mt-0.5 text-weak-fg shrink-0" %}<span>2 looked like duplicates and were skipped. <button class="underline">Review</button></span></li>
+          <li class="flex items-start gap-2">{% icon "triangle-alert" "size-4 mt-0.5 text-weak-fg shrink-0" %}<span>3 entries have no DOI. That's fine, they'll print without one.</span></li>
+        </ul>
+        <div class="mt-4 border-t border-ink-200 pt-4">
+          <p class="label">Highlight my name when it appears as</p>
+          <div class="flex flex-wrap gap-1.5"><span class="chip bg-ink-100 text-ink-900 font-semibold">Jahan, N. {% icon "x" "size-3" label="Remove" %}</span><span class="chip bg-ink-100 text-ink-900 font-semibold">N. Jahan {% icon "x" "size-3" label="Remove" %}</span><span class="chip bg-ink-100 text-ink-900 font-semibold">Nusrat Jahan {% icon "x" "size-3" label="Remove" %}</span><button class="chip border border-dashed border-ink-500 text-ink-700">{% icon "plus" "size-3" %}Add a spelling</button></div>
+        </div>
+      </div>
+
+      <div class="card divide-y divide-ink-200">
+        <div class="flex items-center justify-between p-3"><p class="text-sm font-semibold">Journal articles (20)</p><button class="btn btn-sm text-ink-700">{% icon "sliders-horizontal" "size-4" %}Sort: newest</button></div>
+        <div class="flex gap-2 p-3 text-sm">{% icon "grip-vertical" "size-4 mt-0.5 text-ink-500 shrink-0" %}<p class="font-serif"><strong>Jahan, N.</strong>, &amp; Chowdhury, T. (2026). Amortized invariant learning for fair clinical risk prediction. <em>J. Mach. Learn. Res.</em>, 10, 100–112.</p></div>
+        <div class="flex gap-2 p-3 text-sm">{% icon "grip-vertical" "size-4 mt-0.5 text-ink-500 shrink-0" %}<p class="font-serif">Chowdhury, T., <strong>Jahan, N.</strong>, &amp; Akter, R. (2026). Calibrated uncertainty under distribution shift in hospital data. <em>IEEE TNNLS</em>, 11, 107–119.</p></div>
+        <p class="p-3 text-center text-sm text-ink-700">18 more</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Preview" class="bg-ink-100 px-6 py-8">
+    <div class="mx-auto max-w-[600px] space-y-6">
+      <div class="flex items-center justify-between text-xs text-ink-700"><span class="flex items-center gap-1">{% icon "eye" "size-3.5" %}Live preview · 4 pages</span><span>A4</span></div>
+      <div class="paper overflow-hidden rounded-sm"><img src="{% static 'img/templates/academic-en-bn-A4.webp' %}" alt="Academic CV page 1" width="909" height="1286"></div>
+      <div class="paper overflow-hidden rounded-sm"><img src="{% static 'img/templates/academic-en-bn-A4-p2.webp' %}" alt="Academic CV page 2 with running header" width="909" height="1286" loading="lazy"></div>
+    </div>
+  </section>
+
+  <aside aria-label="Tailor to a program" class="border-l border-ink-200 bg-white p-4 space-y-4">
+    <h2 class="flex items-center gap-2 font-semibold">{% icon "target" "size-5 text-accent-700" %}Tailor to a program</h2>
+    <div><label class="label" for="prof">Paste a professor's research page or a program description</label><textarea id="prof" rows="5" class="input text-sm">Our lab studies trustworthy machine learning for healthcare: uncertainty quantification, distribution shift, and fairness in clinical prediction…</textarea></div>
+    <div class="rounded-lg border border-ink-200 p-3 text-sm">
+      <p class="font-semibold">Overlap with your work</p>
+      <ul class="mt-2 space-y-1.5">
+        <li class="flex items-center gap-2">{% icon "circle-check" "size-4 text-accent-700" %}Uncertainty quantification · 6 papers</li>
+        <li class="flex items-center gap-2">{% icon "circle-check" "size-4 text-accent-700" %}Fairness in clinical prediction · 5 papers</li>
+        <li class="flex items-center gap-2">{% icon "circle-alert" "size-4 text-weak-fg" %}Distribution shift · 2 papers, not in your interests</li>
+      </ul>
+    </div>
+    <div class="rounded-lg border border-ink-200 p-3 text-sm">
+      <p class="font-semibold">Suggestions</p>
+      <ul class="mt-2 list-disc space-y-1.5 pl-5 text-ink-700">
+        <li>Move <em>Calibrated uncertainty under distribution shift</em> to a “Selected publications” list at the top.</li>
+        <li>Add “Distribution shift” to Research Interests.</li>
+      </ul>
+      <div class="mt-3 flex gap-2"><button class="btn-accent btn-sm">Apply both</button><button class="btn-ghost btn-sm">Skip</button></div>
+    </div>
+    <p class="text-xs text-ink-700">Saved as a separate version, so your main CV stays as it is.</p>
+  </aside>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}

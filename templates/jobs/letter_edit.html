@@ -1,0 +1,22 @@
+{% extends "layout.html" %}{% load static ui %}
+{% block title %}{{ letter.title }} · {{ SITE_NAME }}{% endblock %}
+{% block page_head %}<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"4..","swap":true,"error":false},{"code":"...","swap":false,"error":true}]}'>{% endblock %}
+{% block page_scripts %}<script defer src="{% static 'vendor/htmx-2.0.4.min.js' %}"></script>{% endblock %}
+{% block main %}
+<div class="container-page max-w-2xl py-10">
+  <a href="{% url 'jobs:letters' %}" class="text-sm text-ink-700 hover:text-ink-900">← Cover letters</a>
+  <h1 class="mt-2 text-2xl font-bold tracking-tight">{{ letter.title }}</h1>
+  {% if has_brackets %}<p class="mt-3 rounded-md bg-weak-bg px-3 py-2 text-sm text-weak-fg">Replace everything in [square brackets] with your own words before you send it.</p>{% endif %}
+  <form method="post" class="mt-6 space-y-5">{% csrf_token %}
+    {% for f in form %}{% include "jobs/_form_field.html" %}{% endfor %}
+    <button class="btn-primary">Save letter</button>
+  </form>
+  <form class="mt-6 flex flex-wrap items-center gap-2" hx-post="{% url 'jobs:letter_pdf' letter.pk %}" hx-target="#export-status" hx-swap="outerHTML">{% csrf_token %}
+    <label class="sr-only" for="ps">Page size</label>
+    <select id="ps" name="page_size" class="rounded-md border border-ink-300 bg-white px-2 py-2 text-sm"><option>A4</option><option>Letter</option></select>
+    <button class="btn-ghost">{% icon "download" "size-4" %}Download PDF</button>
+    <span class="text-xs text-ink-700">Save first; the PDF uses the saved letter.</span>
+  </form>
+  <div id="export-status"></div>
+</div>
+{% endblock %}

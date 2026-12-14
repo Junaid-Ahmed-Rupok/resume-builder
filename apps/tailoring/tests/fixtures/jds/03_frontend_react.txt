@@ -1,0 +1,18 @@
+Job Title: Frontend Developer
+Company: Kite Learning
+
+We build a reading app used by 300,000 students. Teams here react quickly to feedback from teachers.
+
+Key responsibilities
+- Build accessible, responsive interfaces with React and TypeScript.
+- Move our marketing site to Next.js and Tailwind CSS.
+- Write tests with Jest and Cypress.
+- Work closely with our designer in Figma.
+
+You have
+- 2+ years building web apps with JavaScript, HTML and CSS.
+- Experience with REST APIs and GraphQL.
+- Knowledge of WCAG accessibility guidelines.
+- Good English communication skills.
+
+Nice to have: Redux, React Native.

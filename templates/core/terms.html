@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block title %}Terms · {{ SITE_NAME }}{% endblock %}
+{% block main %}
+<article class="container-page max-w-3xl py-14 prose-legal">
+  <h1 class="text-3xl font-bold tracking-tight">Terms of use</h1>
+  <div class="mt-4">{% include "core/_legal_note.html" %}</div>
+  <p class="mt-6">These terms are between you and {{ legal_name }}, who runs {{ SITE_NAME }} from Dhaka, Bangladesh. By using the site you agree to them.</p>
+
+  <h2>What you can do</h2>
+  <ul>
+    <li>Build, download and use resumes, CVs and cover letters for your own job and study applications.</li>
+    <li>The Free plan includes one resume or CV, downloaded as a PDF with a small “Made with {{ SITE_NAME }}” line. Premium adds the features listed on the <a href="{% url 'pricing' %}">pricing page</a>.</li>
+  </ul>
+
+  <h2>Your content</h2>
+  <ul>
+    <li>What you write stays yours. You give us permission to store and process it only to run the service for you.</li>
+    <li>You are responsible for making sure what you put on your resume is true. Our suggestions reword your text; check every change before you use it.</li>
+    <li>Don't upload anything you don't have the right to use, and don't use the site to harm others, send spam or overload it.</li>
+  </ul>
+
+  <h2>No promises about outcomes</h2>
+  <p>The match score and suggestions are guides. We can't promise interviews, offers, admissions or any score in another company's hiring software.</p>
+
+  <h2>Premium and payments</h2>
+  <ul>
+    <li>Premium is sold by our payment partner, who is the merchant of record and handles tax, receipts and refunds under its own terms, which you'll see before you pay.</li>
+    <li>Subscriptions renew until you cancel. You can cancel any time; Premium stays on until the end of the period you paid for.</li>
+    <li>If we ever change the price, existing subscribers hear from us by email at least 30 days before it applies to them.</li>
+  </ul>
+
+  <h2>Beta and availability</h2>
+  <p>{{ SITE_NAME }} is in beta. We work to keep it running, but there is no uptime guarantee: the site may be slow, change, or pause for maintenance, and during the beta saved data could be lost. Keep your own copy of important documents: download your PDF or Word file after you finish.</p>
+  <p>Work you do without an account is stored only in your own browser. Clearing your browser data deletes it, and we can't recover it.</p>
+
+  <h2>Ending</h2>
+  <p>You can delete your account at any time. We may suspend accounts that break these terms, and will tell you why unless the law prevents it.</p>
+
+  <h2>Liability</h2>
+  <p>To the extent the law allows, our total liability to you is limited to what you paid us in the 12 months before the claim. Nothing here limits rights you have under consumer law.</p>
+
+  <h2>Law</h2>
+  <p>These terms are governed by the laws of Bangladesh, without taking away any consumer protection that applies where you live.</p>
+</article>
+{% endblock %}

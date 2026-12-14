@@ -1,0 +1,57 @@
+{% load ui %}{# Academic tailor panel: a program page or a professor's research description. #}
+<div class="flex items-center justify-between border-b border-ink-200 px-4 py-3">
+  <h2 class="flex items-center gap-2 font-semibold">{% icon "graduation-cap" "size-5 text-primary-700" %}Tailor to a program or professor</h2>
+</div>
+<div class="space-y-5 p-4">
+  <template x-if="!canProgram">
+    <div class="rounded-lg border border-ink-200 p-4 text-sm">
+      <p class="font-semibold">See how your CV fits a lab</p>
+      <p class="mt-1 text-ink-700">Paste a program page or a professor's research description, and see which topics your CV already shows, which are missing, and which sections to strengthen. This is part of Premium.</p>
+      <a href="/pricing/" class="btn-ghost btn-sm mt-3">See Premium</a>
+    </div>
+  </template>
+  <template x-if="canProgram">
+    <div class="space-y-5">
+      <div>
+        <label class="label" for="prog">Program page or research description</label>
+        <textarea id="prog" rows="7" class="input text-sm" x-model="program.text" maxlength="20000"
+                  placeholder="Paste the lab's research page, the program description or the professor's profile."></textarea>
+        <p class="mt-1 text-xs text-ink-700">Stays private. We don't store it.</p>
+        <button type="button" class="btn-primary mt-3 w-full" @click="analyzeProgram()" :disabled="program.busy">
+          <span x-show="!program.busy" class="inline-flex items-center gap-2">{% icon "sparkles" "size-4" %}<span x-text="program.result ? 'Check again' : 'Check my fit'"></span></span>
+          <span x-show="program.busy">Checking…</span>
+        </button>
+        <p x-show="program.error" class="mt-2 flex items-start gap-1.5 text-sm text-miss-fg" role="alert">{% icon "circle-alert" "size-4 mt-0.5 shrink-0" %}<span x-text="program.error"></span></p>
+      </div>
+      <template x-if="program.result">
+        <div class="space-y-5">
+          <div class="rounded-lg border border-ink-200 p-4">
+            <div class="flex items-end justify-between"><p class="text-sm font-semibold">Topic overlap</p>
+              <p><span class="text-2xl font-bold tabular-nums" x-text="program.result.score"></span><span class="text-sm text-ink-700"> / 100</span></p></div>
+            <div class="mt-2 h-2 rounded-full bg-ink-100" role="progressbar" aria-label="Topic overlap" :aria-valuenow="program.result.score" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-2 rounded-full bg-primary-600 transition-all" :style="'width:' + program.result.score + '%'"></div></div>
+            <dl class="mt-4 space-y-3 text-sm">
+              <div x-show="topicsBy('matched').length"><dt class="mb-1.5 font-medium text-ink-700">On your CV</dt>
+                <dd class="flex flex-wrap gap-1.5"><template x-for="t in topicsBy('matched')" :key="t.label"><span class="chip-match" :title="'Found in: ' + t.found_in.join(', ')">{% icon "circle-check" "size-3.5" %}<span x-text="t.label"></span></span></template></dd></div>
+              <div x-show="topicsBy('missing').length"><dt class="mb-1.5 font-medium text-ink-700">Not on your CV</dt>
+                <dd class="flex flex-wrap gap-1.5"><template x-for="t in topicsBy('missing')" :key="t.label"><span class="chip-miss">{% icon "x" "size-3.5" %}<span x-text="t.label"></span></span></template></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold">What to strengthen</h3>
+            <ul class="mt-2 space-y-2 text-sm"><template x-for="a in program.result.advice" :key="a"><li class="rounded-md bg-ink-50 p-2" x-text="a"></li></template></ul>
+          </div>
+          <div x-show="program.result.publications.length">
+            <h3 class="text-sm font-semibold">Your most relevant publications</h3>
+            <ol class="mt-2 space-y-2 text-sm"><template x-for="p in program.result.publications" :key="p.index">
+              <li class="rounded-md border border-ink-200 p-2"><p x-text="p.title"></p>
+                <p class="mt-1 text-xs text-ink-700">Mentions <span x-text="p.hits.join(', ')"></span></p>
+                <button type="button" class="btn-ghost btn-sm mt-2" @click="pubToTop(p.index)">Move to the top of its group</button></li>
+            </template></ol>
+          </div>
+          <p class="text-xs text-ink-700">We only point at what your CV already says. Add a topic only if you've really worked on it.</p>
+        </div>
+      </template>
+    </div>
+  </template>
+</div>

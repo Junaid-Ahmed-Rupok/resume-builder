@@ -1,0 +1,37 @@
+{% extends "layout.html" %}{% load static ui %}
+{% block title %}Job tracker · {{ SITE_NAME }}{% endblock %}
+{% block page_scripts %}<script defer src="{% static 'vendor/htmx-2.0.4.min.js' %}"></script>{% endblock %}
+{% block main %}
+<div class="container-page py-10">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div><h1 class="text-2xl font-bold tracking-tight">Job tracker</h1>
+      <p class="mt-1 text-ink-700">Every job you applied for, with the exact version you sent.</p></div>
+    <div class="flex gap-2">
+      <a href="{% url 'jobs:letters' %}" class="btn-ghost">{% icon "mail" "size-4" %}Cover letters</a>
+      {% if can_add %}<a href="{% url 'jobs:new' %}" class="btn-primary">{% icon "plus" "size-4" %}Add a job</a>
+      {% else %}<a href="/pricing/" class="btn-primary">Track more jobs with Premium</a>{% endif %}
+    </div>
+  </div>
+  {% if not premium %}<p class="mt-3 text-sm text-ink-700">Free plan: {{ jobs|length }} of {{ free_jobs }} jobs.</p>{% endif %}
+  {% if not jobs %}
+  <div class="mt-10 rounded-lg border border-dashed border-ink-300 p-10 text-center">
+    <p class="font-semibold">No jobs yet</p>
+    <p class="mt-1 text-sm text-ink-700">Add a job you want, paste its post, and tailor a version of your resume for it.</p>
+    <a href="{% url 'jobs:new' %}" class="btn-primary mt-4">{% icon "plus" "size-4" %}Add your first job</a>
+  </div>
+  {% else %}
+  <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+    {% for col in columns %}
+    <section aria-labelledby="col-{{ col.key }}" class="rounded-lg bg-ink-50 p-3">
+      <h2 id="col-{{ col.key }}" class="flex items-center justify-between px-1 text-sm font-semibold">{{ col.name }}<span class="rounded-full bg-white px-2 text-xs text-ink-700 ring-1 ring-ink-200">{{ col.jobs|length }}</span></h2>
+      <ul class="mt-3 space-y-3">
+        {% for j in col.jobs %}{% include "jobs/_card.html" %}
+        {% empty %}<li class="rounded-md border border-dashed border-ink-300 p-4 text-center text-xs text-ink-700">Nothing here yet</li>{% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  <p class="mt-4 text-xs text-ink-700">Change a job's status with its menu. A moved job shows in its new column when you reload.</p>
+  {% endif %}
+</div>
+{% endblock %}

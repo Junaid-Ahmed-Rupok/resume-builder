@@ -1,0 +1,15 @@
+{% extends "layout.html" %}{% load static ui %}
+{% block page_head %}<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"4..","swap":true,"error":false},{"code":"...","swap":false,"error":true}],"includeIndicatorStyles":false}'>{% endblock %}
+{% block page_scripts %}<script defer src="{% static 'vendor/htmx-2.0.4.min.js' %}"></script>{% endblock %}
+{% block main %}
+<div class="container-page py-12">
+  <nav aria-label="Free tools" class="flex flex-wrap gap-2 text-sm font-medium">
+    <a href="{% url 'tools' %}" class="rounded-full px-3 py-1.5 {% if not tool %}bg-ink-900 text-white{% else %}text-ink-700 hover:bg-ink-50{% endif %}">All tools</a>
+    <a href="{% url 'tool_match' %}" class="rounded-full px-3 py-1.5 {% if tool == 'match' %}bg-ink-900 text-white{% else %}text-ink-700 hover:bg-ink-50{% endif %}">Resume match checker</a>
+    <a href="{% url 'tool_keywords' %}" class="rounded-full px-3 py-1.5 {% if tool == 'keywords' %}bg-ink-900 text-white{% else %}text-ink-700 hover:bg-ink-50{% endif %}">Job keyword finder</a>
+    <a href="{% url 'tool_bibtex' %}" class="rounded-full px-3 py-1.5 {% if tool == 'bibtex' %}bg-ink-900 text-white{% else %}text-ink-700 hover:bg-ink-50{% endif %}">BibTeX to APA and IEEE</a>
+  </nav>
+  {% block tool %}{% endblock %}
+  <p class="mt-10 flex items-center gap-2 text-xs text-ink-700">{% icon "lock-open" "size-3.5" %}Free, no account. Nothing you paste here is stored.</p>
+</div>
+{% endblock %}

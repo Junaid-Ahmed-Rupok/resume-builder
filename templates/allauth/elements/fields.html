@@ -1,0 +1,14 @@
+{% if attrs.form.non_field_errors %}<div role="alert" class="rounded-md bg-miss-bg px-3 py-2 text-sm text-miss-fg">{{ attrs.form.non_field_errors|join:" " }}</div>{% endif %}
+{% for f in attrs.form.hidden_fields %}{{ f }}{% endfor %}
+{% for f in attrs.form.visible_fields %}
+<div>
+  {% if f.widget_type == "checkbox" %}
+    <label class="flex items-center gap-2 text-sm">{{ f }} {{ f.label }}</label>
+  {% else %}
+    <label class="label" for="{{ f.id_for_label }}">{{ f.label }}</label>
+    {{ f }}
+  {% endif %}
+  {% if f.errors %}<p class="mt-1 text-sm text-miss-fg">{{ f.errors|join:" " }}</p>{% endif %}
+  {% if f.help_text %}<p class="mt-1 text-xs text-ink-700">{{ f.help_text|safe }}</p>{% endif %}
+</div>
+{% endfor %}

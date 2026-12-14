@@ -1,0 +1,18 @@
+{% extends "allauth/layouts/base.html" %}
+{% block main %}
+<div class="container-page py-10">
+  <div class="mx-auto grid max-w-4xl gap-8 md:grid-cols-[12rem_1fr] auth">
+    <nav aria-label="Account" class="text-sm">
+      <ul class="space-y-1">
+        <li><a class="block rounded-md px-3 py-2 hover:bg-ink-50" href="{% url 'dashboard' %}">My documents</a></li>
+        <li><a class="block rounded-md px-3 py-2 hover:bg-ink-50" href="{% url 'account_email' %}">Email</a></li>
+        <li><a class="block rounded-md px-3 py-2 hover:bg-ink-50" href="{% url 'account_change_password' %}">Password</a></li>
+        <li><a class="block rounded-md px-3 py-2 hover:bg-ink-50" href="{% url 'socialaccount_connections' %}">Google sign-in</a></li>
+        <li><a class="block rounded-md px-3 py-2 hover:bg-ink-50" href="{% url 'account_delete' %}">Delete account</a></li>
+        <li><a class="block rounded-md px-3 py-2 hover:bg-ink-50" href="{% url 'account_logout' %}">Sign out</a></li>
+      </ul>
+    </nav>
+    <div class="card p-6 sm:p-8">{% block content %}{% endblock %}</div>
+  </div>
+</div>
+{% endblock %}

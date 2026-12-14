@@ -1,0 +1,17 @@
+{% load ui %}
+<li class="card p-3 text-sm" id="job-{{ j.pk }}">
+  <a href="{% url 'jobs:edit' j.pk %}" class="font-semibold hover:text-primary-700">{{ j.role }}</a>
+  {% if j.company %}<p class="text-ink-700">{{ j.company }}</p>{% endif %}
+  {% if j.document %}<p class="mt-2 flex items-center gap-1.5 text-xs text-ink-700">{% icon "file-text" "size-3.5" %}<a class="underline" href="{% url 'documents:edit' j.document.pk %}?job={{ j.pk }}">{{ j.document.title }}</a></p>{% endif %}
+  {% if j.follow_up %}<p class="mt-1 flex items-center gap-1.5 text-xs {% if j.follow_up <= today and j.status != 'rejected' and j.status != 'offer' %}font-semibold text-weak-fg{% else %}text-ink-700{% endif %}">{% icon "calendar" "size-3.5" %}Follow up {{ j.follow_up|date:"j M" }}</p>{% endif %}
+  <div class="mt-3 flex flex-wrap items-center gap-2">
+    <form method="post" action="{% url 'jobs:status' j.pk %}" hx-post="{% url 'jobs:status' j.pk %}" hx-target="#job-{{ j.pk }}" hx-swap="outerHTML">{% csrf_token %}
+      <label class="sr-only" for="st-{{ j.pk }}">Status for {{ j.role }}</label>
+      <select id="st-{{ j.pk }}" name="status" class="rounded-md border border-ink-300 bg-white px-2 py-1 text-xs" onchange="this.form.requestSubmit()">
+        {% for k, label in statuses %}<option value="{{ k }}" {% if j.status == k %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <noscript><button class="btn-ghost btn-sm">Move</button></noscript>
+    </form>
+    <form method="post" action="{% url 'jobs:tailor' j.pk %}">{% csrf_token %}<button class="btn-ghost btn-sm" title="Copy your resume and tailor it to this job">{% icon "sparkles" "size-3.5" %}Tailor a version</button></form>
+  </div>
+</li>

@@ -1,0 +1,138 @@
+{% load ui %}{# Tailor panel. Lives inside the editor's Alpine component, so it reads and edits `doc` directly. #}
+<div class="flex items-center justify-between border-b border-ink-200 px-4 py-3">
+  <h2 class="flex items-center gap-2 font-semibold">{% icon "target" "size-5 text-primary-700" %}Tailor to a job</h2>
+  {% if family|length > 1 %}<span class="text-xs text-ink-700">{{ family|length }} versions</span>{% endif %}
+</div>
+<div class="space-y-5 p-4">
+  <div>
+    <label class="label" for="jd">Job description</label>
+    <textarea id="jd" rows="6" class="input text-sm" x-model="tailor.jd" :maxlength="maxJd"
+              placeholder="Paste the whole job post here: title, duties and requirements." aria-describedby="jd-help"></textarea>
+    <p id="jd-help" class="mt-1 flex justify-between text-xs text-ink-700">
+      <span>Stays private. We don't store it unless you save a version.</span>
+      <span><span x-text="tailor.jd.length.toLocaleString()"></span> / <span x-text="maxJd.toLocaleString()"></span></span>
+    </p>
+    <button type="button" class="btn-primary mt-3 w-full" @click="analyze()" :disabled="tailor.busy">
+      <span x-show="!tailor.busy" class="inline-flex items-center gap-2">{% icon "sparkles" "size-4" %}<span x-text="tailor.result ? 'Check again' : 'Check my match'"></span></span>
+      <span x-show="tailor.busy">Checking…</span>
+    </button>
+    <p x-show="tailor.error" class="mt-2 flex items-start gap-1.5 text-sm text-miss-fg" role="alert">{% icon "circle-alert" "size-4 mt-0.5 shrink-0" %}<span x-text="tailor.error"></span></p>
+  </div>
+
+  <template x-if="tailor.result">
+    <div class="space-y-5">
+      <div class="rounded-lg border border-ink-200 p-4">
+        <p class="text-xs text-ink-700" x-show="tailor.result.title || tailor.result.company" x-text="[tailor.result.title, tailor.result.company].filter(Boolean).join(' · ')"></p>
+        <div class="mt-1 flex items-end justify-between">
+          <p class="text-sm font-semibold">Keyword match</p>
+          <p><span class="text-2xl font-bold tabular-nums" x-text="tailor.result.score"></span><span class="text-sm text-ink-700"> / 100</span>
+            <template x-if="tailor.prevScore !== null && tailor.result.score !== tailor.prevScore">
+              <span class="ml-2 chip" :class="tailor.result.score > tailor.prevScore ? 'bg-match-bg text-match-fg' : 'bg-miss-bg text-miss-fg'"
+                    x-text="(tailor.result.score > tailor.prevScore ? '+' : '') + (tailor.result.score - tailor.prevScore)"></span>
+            </template>
+          </p>
+        </div>
+        <div class="mt-2 h-2 rounded-full bg-ink-100" role="progressbar" aria-label="Keyword match" :aria-valuenow="tailor.result.score" aria-valuemin="0" aria-valuemax="100">
+          <div class="h-2 rounded-full bg-primary-600 transition-all" :style="'width:' + tailor.result.score + '%'"></div>
+        </div>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div x-show="keywordsBy('matched').length"><dt class="mb-1.5 font-medium text-ink-700">Matched (<span x-text="keywordsBy('matched').length"></span>)</dt>
+            <dd class="flex flex-wrap gap-1.5"><template x-for="k in keywordsBy('matched')" :key="k.term"><span class="chip-match">{% icon "circle-check" "size-3.5" %}<span x-text="k.label"></span></span></template></dd></div>
+          <div x-show="keywordsBy('weak').length"><dt class="mb-1.5 font-medium text-ink-700">Listed, but no bullet shows it (<span x-text="keywordsBy('weak').length"></span>)</dt>
+            <dd class="flex flex-wrap gap-1.5"><template x-for="k in keywordsBy('weak')" :key="k.term"><span class="chip-weak">{% icon "circle-alert" "size-3.5" %}<span x-text="k.label"></span></span></template></dd></div>
+          <div x-show="keywordsBy('missing').length"><dt class="mb-1.5 font-medium text-ink-700">Missing (<span x-text="keywordsBy('missing').length"></span>)</dt>
+            <dd class="flex flex-wrap gap-1.5"><template x-for="k in keywordsBy('missing')" :key="k.term"><span class="chip-miss">{% icon "x" "size-3.5" %}<span x-text="k.label"></span><span x-show="k.importance === 'required'" class="sr-only"> (required)</span><span x-show="k.importance === 'required'" aria-hidden="true">*</span></span></template></dd></div>
+        </dl>
+        <p class="mt-3 flex items-start gap-1.5 text-xs text-ink-700">{% icon "info" "size-3.5 mt-0.5 shrink-0" %}<span>Only add a missing keyword if you've really used it. * marks the job's must-haves.</span></p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold">Suggested edits (<span x-text="openSuggestions.length"></span>)</h3>
+        <p x-show="!openSuggestions.length" class="mt-2 text-sm text-ink-700">No more suggestions. Read the job post once more for anything only you would know.</p>
+        <ol class="mt-3 space-y-3">
+          <template x-for="s in openSuggestions" :key="s.id">
+            <li class="rounded-lg border p-3 text-sm" :class="s.suggested ? 'border-ink-200' : 'border-dashed border-ink-300'">
+              <p class="text-xs font-semibold text-ink-700"><span x-text="s.where"></span> · <span x-text="s.suggested ? 'adds “' + s.keyword.label + '”' : '“' + s.keyword.label + '”'"></span></p>
+              <template x-if="s.suggested">
+                <div>
+                  <div class="mt-2 grid gap-2">
+                    <p class="rounded-md bg-ink-50 p-2"><span class="mb-0.5 block text-[11px] font-semibold uppercase tracking-wide text-ink-700">Now</span><span x-text="s.original"></span></p>
+                    <div class="rounded-md border border-ink-200 p-2">
+                      <span class="mb-0.5 block text-[11px] font-semibold uppercase tracking-wide text-ink-700">Suggested</span>
+                      <p x-show="tailor.status[s.id] !== 'editing'"><template x-for="(p, n) in pieces(s)" :key="n"><span :class="p.add && 'diff-add'" x-text="p.t"></span></template></p>
+                      <div x-show="tailor.status[s.id] === 'editing'">
+                        <label class="sr-only" :for="'edit-' + s.id">Edit the suggested text</label>
+                        <textarea class="input text-sm" rows="3" :id="'edit-' + s.id" x-model="tailor.edits[s.id]"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <p x-show="s.note" class="mt-2 flex items-start gap-1.5 text-xs text-ink-700">{% icon "info" "size-3.5 mt-0.5 shrink-0" %}<span x-text="s.note"></span></p>
+                  <p x-show="tailor.status[s.id] === 'stale'" class="mt-2 text-xs text-miss-fg" role="alert">This bullet changed after the check. Press “Check again” to get a fresh suggestion.</p>
+                  <div class="mt-3 flex flex-wrap gap-2" x-show="tailor.status[s.id] !== 'stale'">
+                    <template x-if="tailor.status[s.id] !== 'editing'">
+                      <div class="flex gap-2">
+                        <button type="button" class="btn-primary btn-sm" @click="accept(s)">{% icon "check" "size-4" %}Accept</button>
+                        <button type="button" class="btn-ghost btn-sm" @click="edit(s)">{% icon "pencil" "size-4" %}Edit</button>
+                        <button type="button" class="btn-ghost btn-sm" @click="reject(s)">{% icon "x" "size-4" %}Reject</button>
+                      </div>
+                    </template>
+                    <template x-if="tailor.status[s.id] === 'editing'">
+                      <div class="flex gap-2">
+                        <button type="button" class="btn-primary btn-sm" @click="accept(s, tailor.edits[s.id])">{% icon "check" "size-4" %}Use my text</button>
+                        <button type="button" class="btn-ghost btn-sm" @click="tailor.status[s.id] = null">Cancel</button>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </template>
+              <template x-if="!s.suggested">
+                <div>
+                  <p class="mt-1.5 text-ink-700">No bullet mentions this, so there's nothing honest to reword. If you've used it, add a line yourself.</p>
+                  <div class="mt-2 flex gap-2">
+                    <button type="button" class="btn-ghost btn-sm" @click="goToSection(s.path)">{% icon "plus" "size-4" %}Add it myself</button>
+                    <button type="button" class="btn-ghost btn-sm" @click="reject(s)">Not for me</button>
+                  </div>
+                </div>
+              </template>
+            </li>
+          </template>
+        </ol>
+      </div>
+
+      <template x-if="tailor.accepted.length">
+        <div class="text-xs text-ink-700">
+          <p class="font-semibold">Accepted (<span x-text="tailor.accepted.length"></span>)</p>
+          <ul class="mt-1 list-disc pl-4"><template x-for="(a, n) in tailor.accepted" :key="n"><li><span x-text="a.where"></span>: <span x-text="a.keyword"></span></li></template></ul>
+          <p class="mt-1">Changed your mind? Use Undo at the top.</p>
+        </div>
+      </template>
+
+      {# Saving the tailored copy #}
+      {% if user.is_authenticated and document %}
+        <div class="rounded-lg bg-primary-50 p-4" x-show="canVersion">
+          <label class="label text-primary-900" for="vname">Save as a version for this job</label>
+          <div class="flex gap-2"><input id="vname" class="input text-sm" x-model="tailor.versionTitle" maxlength="120" placeholder="Company, role">
+            <button type="button" class="btn-primary btn-sm shrink-0" @click="saveVersion()" :disabled="tailor.versionBusy">{% icon "save" "size-4" %}Save</button></div>
+          <p class="mt-2 text-xs text-primary-900">Also adds the job to your tracker. Your base {% if doc_type == 'academic' %}CV{% else %}resume{% endif %} stays as it was.</p>
+          <p x-show="tailor.versionError" class="mt-2 text-xs text-miss-fg" role="alert" x-text="tailor.versionError"></p>
+          <div x-show="tailor.pending" class="mt-3 flex flex-wrap gap-2 border-t border-primary-200 pt-3 text-xs">
+            <span class="w-full text-primary-900">Tailored edits aren't saved to your base yet.</span>
+            <button type="button" class="btn-ghost btn-sm" @click="keepInBase()">Keep them in my base</button>
+            <button type="button" class="btn-ghost btn-sm" @click="discardTailoring()">Discard them</button>
+          </div>
+        </div>
+        <div class="rounded-lg border border-ink-200 p-4 text-sm" x-show="!canVersion">
+          <p class="font-semibold">One resume per job, with Premium</p>
+          <p class="mt-1 text-ink-700">On the free plan your edits change your one {% if doc_type == 'academic' %}CV{% else %}resume{% endif %}. Premium keeps a tailored version for every job.</p>
+          <a class="btn-ghost btn-sm mt-2" href="/pricing/">See Premium</a>
+        </div>
+      {% else %}
+        <div class="rounded-lg border border-ink-200 p-4 text-sm">
+          <p class="font-semibold">Applying to several jobs?</p>
+          <p class="mt-1 text-ink-700">Your edits change the {% if doc_type == 'academic' %}CV{% else %}resume{% endif %} in this browser. With a free account you can save it; Premium keeps one version per job.</p>
+          <a class="btn-ghost btn-sm mt-2" href="/accounts/signup/?next=/editor/%3Fclaim%3D1">Create a free account</a>
+        </div>
+      {% endif %}
+    </div>
+  </template>
+</div>
