@@ -3,6 +3,27 @@
 Django 5.2 LTS (long-term support), PostgreSQL, HTMX, Tailwind CSS (standalone CLI, no Node.js),
 WeasyPrint for PDFs, Huey for background jobs. Runs in Docker.
 
+## What the PDFs look like
+
+These are real exports from the app's PDF engine (WeasyPrint), made from the built-in sample resumes by `acceptance/run_acceptance.py`.
+
+![Six resume templates: Modern, Classic and Minimal in English, Bangladesh and Modern in Bangla, and the academic CV](docs/screenshots/templates-gallery.png)
+
+Top row: Modern, Classic and Minimal. Bottom row: the Bangladesh template, Modern in Bangla, and page 1 of a 4-page academic CV.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/template-modern-en.png" alt="Modern template, full page"></td>
+<td width="50%"><img src="docs/screenshots/template-academic-1.png" alt="Academic CV, first page"></td>
+</tr>
+<tr>
+<td align="center">Modern template (free)</td>
+<td align="center">Academic CV, page 1</td>
+</tr>
+</table>
+
+To add pictures of the site's own pages, run the site and then `python scripts/take_screenshots.py`. It saves them to `docs/screenshots/site-*.png`.
+
 ## Start (Windows, see the Step 2 guide for the full walkthrough)
 
 ```powershell
