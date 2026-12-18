@@ -1,0 +1,43 @@
+{
+  "name": "seamline-desktop",
+  "productName": "Seamline",
+  "version": "1.1.0",
+  "description": "Seamline resume and CV builder for Windows. Works offline.",
+  "author": "Sarder Junaid Ahmed",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.seamline.desktop",
+    "productName": "Seamline",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "package.json", "build/icon.png"],
+    "extraResources": [{ "from": "../offline/builder", "to": "builder" }],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Seamline",
+      "artifactName": "Seamline-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Seamline-Portable-${version}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Fonts in this folder: Inter (rsms.me/inter) and Noto Sans/Serif, Noto Sans/Serif Bengali
+(Google Noto). All are under the SIL Open Font License 1.1 (openfontlicense.org).

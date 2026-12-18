@@ -1,0 +1,237 @@
+# Builds the Seamline apps and puts them on the repo's Releases page:
+# - Seamline.apk for Android phones
+# - Seamline-Windows-Setup.exe (installer) and Seamline-Windows-Portable.exe (no install) for PCs
+#
+# Both apps carry the offline resume builder (offline/builder), so they work straight after
+# download, with no website and no account. Every build is checked first: the builder's tests,
+# the builder in real Chrome, the APK on an Android emulator and the Windows app on Windows.
+# Screenshots from those checks are kept with each run, under "Artifacts".
+#
+# If you set a website address (the box under Actions > "Apps (Android and Windows)" > Run
+# workflow, or the SEAMLINE_SITE_URL repository variable), the Android app opens the website
+# instead of the offline builder.
+name: Apps (Android and Windows)
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "Website the Android app opens (https://...). Leave empty for the offline builder."
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "offline/**"
+      - "android/**"
+      - "desktop/**"
+      - "static/js/app-bridge.js"
+      - ".github/workflows/apps.yml"
+
+permissions:
+  contents: write   # to publish the apps on the Releases page
+
+concurrency:
+  group: apps
+  cancel-in-progress: true
+
+env:
+  VERSION: 1.1.${{ github.run_number }}
+
+jobs:
+  builder:
+    name: Offline builder checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tests
+        working-directory: offline
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Screenshots in real Chrome
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+          python offline/test/screens.py builder-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: builder-screenshots
+          path: builder-shots
+
+  android:
+    name: Android app (APK)
+    needs: builder
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    env:
+      SEAMLINE_SITE_URL: ${{ github.event.inputs.site_url || vars.SEAMLINE_SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Your own signing key, once you add the four secrets named in android/README.md.
+      - name: Use your own signing key, if set
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SEAMLINE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.SEAMLINE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SEAMLINE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SEAMLINE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/seamline-release.jks"
+            {
+              echo "SEAMLINE_KEYSTORE_FILE=$RUNNER_TEMP/seamline-release.jks"
+              echo "SEAMLINE_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "SEAMLINE_KEY_ALIAS=$KEY_ALIAS"
+              echo "SEAMLINE_KEY_PASSWORD=$KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "Signing with your own key."
+          else
+            echo "No signing secrets set: signing with the shared test key (fine for testing, not for Google Play)."
+          fi
+
+      - name: Build the APK
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Name the APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/Seamline-${VERSION}.apk"
+          # The same file under a fixed name, so .../releases/latest/download/Seamline.apk always works.
+          cp app/build/outputs/apk/release/app-release.apk dist/Seamline.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: android/dist/*.apk
+
+  android-emulator:
+    name: APK on an Android emulator
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: apk
+      - name: Turn on KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install, open and use the app
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SHOTS: emulator-shots
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash android/scripts/smoke.sh apk/Seamline.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-emulator-screenshots
+          path: emulator-shots
+
+  windows:
+    name: Windows app (.exe)
+    needs: builder
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build the Windows app
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          npm ci --no-audit --no-fund
+          npm run dist
+      - name: Open it on Windows, save a picture and a PDF of the sample
+        env:
+          SEAMLINE_SMOKE_DIR: ${{ github.workspace }}\windows-shots
+        run: |
+          code=0
+          timeout 180 ./dist/win-unpacked/Seamline.exe || code=$?
+          echo "Exit code: $code"
+          echo "Errors on the page:"; cat ../windows-shots/errors.txt || true
+          test -s ../windows-shots/3-sample.pdf
+          exit $code
+      - name: Name the files
+        run: |
+          mkdir -p out
+          cp "dist/Seamline-Setup-${VERSION}.exe" out/Seamline-Windows-Setup.exe
+          cp "dist/Seamline-Portable-${VERSION}.exe" out/Seamline-Windows-Portable.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: desktop/out/*.exe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-screenshots
+          path: windows-shots
+
+  release:
+    name: Publish on the Releases page
+    needs: [android, android-emulator, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: out
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-exe
+          path: out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SITE: ${{ github.event.inputs.site_url || vars.SEAMLINE_SITE_URL }}
+        run: |
+          if [ -n "$SITE" ]; then opens="The Android app opens ${SITE}."; else opens="Both apps work offline: no internet and no account needed. Your resumes stay on your device."; fi
+          notes="Seamline ${VERSION}: resume and CV builder for Android phones and Windows PCs.
+
+          ${opens}
+
+          **Android phone:** download **Seamline.apk** on the phone, open it, and allow installing from this source when the phone asks (Android 7 or newer).
+
+          **Windows PC:** download **Seamline-Windows-Setup.exe** and open it; Seamline installs and opens by itself, with a desktop shortcut. Or use **Seamline-Windows-Portable.exe**, which runs without installing. Windows may say \"Windows protected your PC\" because the app isn't signed yet: click **More info**, then **Run anyway**.
+
+          In the app: start a new resume or try the sample, fill in your details, pick one of 4 templates (Modern, Classic, Minimal, Bangladesh), and press **Save PDF**. Headings and dates can be in English or Bangla."
+          gh release create "v${VERSION}" out/* \
+            --title "Seamline ${VERSION} for Android and Windows" \
+            --notes "$notes" \
+            --target "$GITHUB_SHA" \
+            --latest

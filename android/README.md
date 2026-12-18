@@ -1,7 +1,12 @@
 # Seamline for Android
 
-An Android app (APK) for Seamline. It opens the Seamline website in an app window and adds what a
-phone user expects from an app:
+An Android app (APK) for Seamline. Out of the box it runs the offline resume builder that ships
+inside the APK (`offline/builder`, shared with the Windows app): no internet, no account, resumes
+stay on the phone, and **Save PDF** opens Android's print screen, where **Save as PDF** makes the
+file. The phone's Back button leaves the editor first, then closes the app.
+
+Once the website is online, the same app can open the website instead (see "Which website the app
+opens" below). Then it adds what a phone user expects from an app:
 
 - app icon and splash screen in Seamline's colours
 - messages in English or Bangla, following the phone's language
@@ -21,17 +26,18 @@ The website knows it is inside the app from the word `SeamlineAndroid` in the br
 GitHub builds it for you; nothing to install on your computer.
 
 1. Open the repository on GitHub > **Releases** (right-hand side).
-2. Download `Seamline.apk` from the newest "Seamline for Android" release, or use the direct link
+2. Download `Seamline.apk` from the newest release, or use the direct link
    `https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline.apk`.
 3. On the phone, open the file and allow installing from this source when asked.
 
-A new build runs by itself when `android/` changes. To build by hand: **Actions** >
-**Android app (APK)** > **Run workflow**.
+A new build runs by itself when `android/`, `offline/` or `desktop/` changes. To build by hand:
+**Actions** > **Apps (Android and Windows)** > **Run workflow**. Each build is first installed and
+used on an Android emulator; its screenshots are kept with the run under **Artifacts**.
 
 ## Which website the app opens
 
-The address is built into the APK. Until the website is online (Step 12 in `docs/deploy.md`),
-the app installs fine and shows "Almost ready".
+The address is built into the APK. With no address, the app runs the offline builder. Once the
+website is online (Step 12 in `docs/deploy.md`) you can switch the app to it.
 
 Once the site is live, either:
 

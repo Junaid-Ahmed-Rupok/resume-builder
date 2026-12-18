@@ -1,7 +1,10 @@
 # Seamline (working name): resume and CV builder
 
 [![Download the Android app (APK)](https://img.shields.io/badge/Download-Android%20APK-3DDC84?logo=android&logoColor=white&style=for-the-badge)](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline.apk)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows%20app-0078D4?logo=windows&logoColor=white&style=for-the-badge)](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline-Windows-Setup.exe)
 &nbsp;[All versions](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases)
+
+Both apps work straight after download: no internet, no account. Your resumes stay on your device.
 
 Seamline is a resume and CV (curriculum vitae) builder for job seekers and researchers, made in Dhaka.
 Write once, then tailor your resume to any job post: Seamline reads the job description, scores how
@@ -14,7 +17,7 @@ and Electronics Engineers) style and your name in bold.
 - Free PDF download, no account needed; Word (.docx) export with Premium
 - Job tracker, cover letters, and a saved version of your resume for each job
 - Regional pricing for Bangladesh and the rest of the world
-- An Android app, built on GitHub (see [Android app](#android-app))
+- Apps for Android phones and Windows PCs that work offline (see [Apps](#apps-for-android-and-windows))
 
 Django 5.2 LTS (long-term support), PostgreSQL, HTMX, Tailwind CSS (standalone CLI, no Node.js),
 WeasyPrint for PDFs, Huey for background jobs. Runs in Docker.
@@ -72,14 +75,30 @@ python scripts/check_contrast.py                            # colour contrast
 - `static/` Tailwind source, print CSS, fonts, icons, vendored Alpine.js and htmx.
 - `docs/design-system.md` colours, contrast results, type, components.
 
-## Android app
+## Apps for Android and Windows
 
-**[Download Seamline.apk](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline.apk)**
-(Android 7 or newer). On the phone, open the file and allow installing from this source when asked.
+- **Android phone:** [download Seamline.apk](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline.apk) (Android 7 or newer).
+  Open the file on the phone and allow installing from this source when asked.
+- **Windows PC:** [download Seamline-Windows-Setup.exe](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline-Windows-Setup.exe)
+  and open it; Seamline installs and opens by itself, with a desktop shortcut. Or use
+  [Seamline-Windows-Portable.exe](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline-Windows-Portable.exe), which runs
+  without installing. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**
+  (the app isn't code-signed yet).
 
-`android/` holds the Android app. GitHub builds the APK and puts it on the **Releases** page
-(workflow `.github/workflows/android.yml`). See `android/README.md` for installing it, choosing the
-website it opens, and the signing key.
+Both apps carry the same offline builder: start a new resume or try the sample, fill in your
+details, pick a template (Modern, Classic, Minimal or Bangladesh), choose English or Bangla
+headings, and press **Save PDF**. **Back up** saves a copy of a resume as a file, and **Restore a
+backup** brings it back on any device.
+
+Where the code is:
+
+- `offline/builder/`: the offline builder (plain HTML, CSS and JavaScript, the same templates as the
+  website). Tests: `cd offline && npm ci && npm test`.
+- `android/`: the Android app. See `android/README.md` (signing key, and making the app open the
+  website once it's online).
+- `desktop/`: the Windows app (Electron). `cd desktop && npm ci && npm start` runs it.
+- `.github/workflows/apps.yml`: builds both, checks them (tests, real Chrome, an Android emulator,
+  Windows) and puts them on the **Releases** page.
 
 ## Going live and running it
 

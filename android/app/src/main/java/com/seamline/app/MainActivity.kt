@@ -17,6 +17,8 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.print.PrintAttributes
+import android.print.PrintManager
 import android.provider.MediaStore
 import android.util.Base64
 import android.view.View
@@ -28,6 +30,7 @@ import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -44,6 +47,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.google.android.material.button.MaterialButton
@@ -54,7 +58,14 @@ import java.io.File
 import java.util.concurrent.Executors
 
 /**
- * Seamline for Android: the Seamline website in a fast, app-like window.
+ * Seamline for Android.
+ *
+ * Two ways to run, chosen when the APK is built:
+ * - With no website address (SITE_URL empty), it opens the offline resume builder that ships
+ *   inside the APK (offline/builder in the repo, served from assets/ at
+ *   https://appassets.androidplatform.net). It needs no internet and no account; resumes stay on
+ *   the phone, and "Save PDF" opens Android's print screen, where "Save as PDF" makes the file.
+ * - With an address, it is the Seamline website in a fast, app-like window.
  *
  * What the app adds to the website:
  * - a splash screen, an app icon, and English or Bangla messages that follow the phone's language
@@ -70,7 +81,7 @@ import java.util.concurrent.Executors
  */
 class MainActivity : AppCompatActivity() {
 
-    private enum class Problem { OFFLINE, ERROR, NOT_READY }
+    private enum class Problem { OFFLINE, ERROR }
 
     private lateinit var root: View
     private lateinit var web: WebView
@@ -80,6 +91,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var backCallback: OnBackPressedCallback
 
     private val site: Uri? = BuildConfig.SITE_URL.takeIf { it.isNotBlank() }?.let(Uri::parse)
+    /** True when the app runs the builder inside the APK instead of a website. */
+    private val local = site == null
+    private val home: Uri = site ?: Uri.parse(LOCAL_HOME)
+    private val assetLoader by lazy {
+        WebViewAssetLoader.Builder().addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this)).build()
+    }
     private var splashUp = true
     private var mainFrameFailed = false
     private var shownProblem: Problem? = null
@@ -121,9 +138,20 @@ class MainActivity : AppCompatActivity() {
         swipe.setOnChildScrollUpCallback { _, _ -> web.scrollY > 0 }
         swipe.setOnRefreshListener { retry() }
 
-        backCallback = object : OnBackPressedCallback(false) {
+        backCallback = object : OnBackPressedCallback(local) {
             override fun handleOnBackPressed() {
-                if (web.canGoBack()) web.goBack()
+                if (local) {
+                    // The builder leaves the editor first; on its home screen, Back closes the app.
+                    web.evaluateJavascript("window.seamlineBack ? window.seamlineBack() : false") { result ->
+                        if (result != "true") {
+                            isEnabled = false
+                            onBackPressedDispatcher.onBackPressed()
+                            isEnabled = true
+                        }
+                    }
+                } else if (web.canGoBack()) {
+                    web.goBack()
+                }
             }
         }
         onBackPressedDispatcher.addCallback(this, backCallback)
@@ -131,18 +159,15 @@ class MainActivity : AppCompatActivity() {
         // Never leave the splash screen up for long, even on a very slow connection.
         Handler(Looper.getMainLooper()).postDelayed({ splashUp = false }, 4000)
 
-        if (site == null) {
-            showProblem(Problem.NOT_READY)
-            return
-        }
-        configureWeb(site)
-        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
-            web.loadUrl(site.toString())
+        configureWeb()
+        if (local) swipe.isEnabled = false
+        if (local || savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
+            web.loadUrl(home.toString())
         }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
-    private fun configureWeb(site: Uri) {
+    private fun configureWeb() {
         with(web.settings) {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -160,7 +185,7 @@ class MainActivity : AppCompatActivity() {
 
         // The page talks to the app only from Seamline's own address, and only from the main page.
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
-            WebViewCompat.addWebMessageListener(web, "SeamlineAndroid", siteOrigins(site)) { _, message, _, isMainFrame, _ ->
+            WebViewCompat.addWebMessageListener(web, "SeamlineAndroid", siteOrigins(home)) { _, message, _, isMainFrame, _ ->
                 val data = message.data
                 if (isMainFrame && data != null) onPageMessage(data)
             }
@@ -176,6 +201,10 @@ class MainActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ pages
 
     private inner class PageClient : WebViewClient() {
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+            return if (local) assetLoader.shouldInterceptRequest(request.url) else null
+        }
+
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val uri = request.url
             if (isOurs(uri)) return false
@@ -185,7 +214,7 @@ class MainActivity : AppCompatActivity() {
 
         override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
             mainFrameFailed = false
-            swipe.isEnabled = canPullToRefresh(Uri.parse(url))
+            swipe.isEnabled = !local && canPullToRefresh(Uri.parse(url))
         }
 
         override fun onPageFinished(view: WebView, url: String) {
@@ -196,7 +225,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
-            backCallback.isEnabled = view.canGoBack()
+            backCallback.isEnabled = local || view.canGoBack()
         }
 
         override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -237,14 +266,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun isOurs(uri: Uri): Boolean {
-        val home = site ?: return false
         if (uri.scheme != "https") return false
+        if (local) return uri.host == LOCAL_HOST
         val host = uri.host?.lowercase() ?: return false
         val bare = home.host!!.lowercase().removePrefix("www.")
         return host == bare || host == "www.$bare"
     }
 
     private fun siteOrigins(home: Uri): Set<String> {
+        if (local) return setOf("https://$LOCAL_HOST")
         val bare = home.host!!.lowercase().removePrefix("www.")
         val port = if (home.port != -1) ":${home.port}" else ""
         return setOf("https://$bare$port", "https://www.$bare$port")
@@ -285,12 +315,11 @@ class MainActivity : AppCompatActivity() {
         val (title, body) = when (kind) {
             Problem.OFFLINE -> R.string.offline_title to R.string.offline_body
             Problem.ERROR -> R.string.error_title to R.string.error_body
-            Problem.NOT_READY -> R.string.not_ready_title to R.string.not_ready_body
         }
         findViewById<TextView>(R.id.problem_title).setText(title)
         findViewById<TextView>(R.id.problem_body).setText(body)
         findViewById<ImageView>(R.id.problem_icon).isVisible = kind == Problem.OFFLINE
-        findViewById<MaterialButton>(R.id.try_again).isVisible = kind != Problem.NOT_READY
+        findViewById<MaterialButton>(R.id.try_again).isVisible = true
         problemView.isVisible = true
     }
 
@@ -300,7 +329,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun retry() {
-        val home = site ?: return
         val current = web.url?.let(Uri::parse)?.takeIf { isOurs(it) }
         web.loadUrl((current ?: home).toString())
     }
@@ -371,10 +399,11 @@ class MainActivity : AppCompatActivity() {
 
     // ------------------------------------------------------------------ files out
 
-    /** Messages from static/js/app-bridge.js. */
+    /** Messages from static/js/app-bridge.js (website) and offline/builder/app.js (builder). */
     private fun onPageMessage(data: String) {
         val message = try { JSONObject(data) } catch (e: Exception) { return }
         when (message.optString("type")) {
+            "print" -> printPage(safeName(message.optString("title")))
             "started" -> say(getString(R.string.downloading))
             "failed" -> say(getString(R.string.download_failed))
             "save" -> {
@@ -421,6 +450,25 @@ class MainActivity : AppCompatActivity() {
                 val text = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) R.string.saved_to_downloads else R.string.saved_file
                 say(getString(text, name), getString(R.string.open)) { openFile(saved, mime) }
             }
+        }
+    }
+
+    /** Android's print screen for the page's print view; "Save as PDF" there makes the PDF. */
+    private fun printPage(title: String) {
+        val printer = getSystemService(PrintManager::class.java)
+        if (printer == null) {
+            say(getString(R.string.download_failed))
+            return
+        }
+        val attributes = PrintAttributes.Builder()
+            .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+            .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
+            .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+            .build()
+        try {
+            printer.print(title, web.createPrintDocumentAdapter(title), attributes)
+        } catch (e: Exception) {
+            say(getString(R.string.download_failed))
         }
     }
 
@@ -478,7 +526,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        if (site != null) web.saveState(outState)
+        if (!local) web.saveState(outState)
     }
 
     override fun onResume() {
@@ -500,6 +548,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private companion object {
+        const val LOCAL_HOST = WebViewAssetLoader.DEFAULT_DOMAIN
+        const val LOCAL_HOME = "https://$LOCAL_HOST/assets/builder/index.html"
+
         // About 25 MB of file. A resume PDF is well under 1 MB.
         const val MAX_BASE64_CHARS = 34_000_000
     }

@@ -17,6 +17,14 @@ if (siteUrl.isNotEmpty()) {
     }
 }
 
+// The offline resume builder (../offline/builder, shared with the Windows app) goes into the
+// APK as assets/builder/. The app opens it when no website address is set.
+val offlineAssets = layout.buildDirectory.dir("generated/offlineAssets")
+val copyOfflineBuilder = tasks.register<Copy>("copyOfflineBuilder") {
+    from(rootProject.file("../offline/builder")) { into("builder") }
+    into(offlineAssets)
+}
+
 // Each GitHub build gets a higher version number, so a new APK installs over the old one.
 val buildNumber: Int = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
 
@@ -29,7 +37,7 @@ android {
         minSdk = 24
         targetSdk = 35
         versionCode = buildNumber
-        versionName = "1.0.$buildNumber"
+        versionName = "1.1.$buildNumber"
         buildConfigField("String", "SITE_URL", "\"$siteUrl\"")
     }
 
@@ -69,6 +77,8 @@ android {
         buildConfig = true
     }
 
+    sourceSets["main"].assets.srcDir(copyOfflineBuilder)
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -77,6 +87,8 @@ android {
         jvmTarget = "17"
     }
 }
+
+tasks.named("preBuild") { dependsOn(copyOfflineBuilder) }
 
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")

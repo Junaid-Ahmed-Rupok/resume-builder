@@ -11,7 +11,9 @@ on:
       - "android/**"
       - "docs/**"
       - "**.md"
-      - ".github/workflows/android.yml"
+      - "offline/**"
+      - "desktop/**"
+      - ".github/workflows/apps.yml"
 
 permissions:
   contents: read
