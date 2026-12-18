@@ -44,7 +44,7 @@ with sync_playwright() as p:
     phone.wait_for_timeout(500)
     phone.screenshot(path=OUT / "phone-4-preview.png")
     phone.get_by_role("button", name="Back", exact=True).click()
-    phone.get_by_role("button", name="বাংলা").click()
+    phone.get_by_role("button", name="বাংলা", exact=True).click()
     phone.get_by_role("button", name="বাংলাদেশি নমুনা (বাংলা)").click()
     phone.get_by_role("tab", name="প্রিভিউ").click()
     phone.wait_for_timeout(500)
