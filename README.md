@@ -39,6 +39,7 @@ Open http://localhost:8000.
 
 ```powershell
 docker compose exec web pytest                              # unit tests
+# or without Docker: pip install -r requirements.txt -r requirements-dev.txt, then pytest
 docker compose exec web python acceptance/run_acceptance.py # PDF template acceptance test
 docker compose exec web python manage.py render_mockups     # design mockups -> mockups/dist/
 python scripts/check_contrast.py                            # colour contrast
@@ -54,6 +55,12 @@ python scripts/check_contrast.py                            # colour contrast
 - `templates/mockups/` the Step 3 screen designs.
 - `static/` Tailwind source, print CSS, fonts, icons, vendored Alpine.js and htmx.
 - `docs/design-system.md` colours, contrast results, type, components.
+
+## Android app
+
+`android/` holds the Android app. GitHub builds the APK and puts it on the **Releases** page
+(workflow `.github/workflows/android.yml`). See `android/README.md` for installing it, choosing the
+website it opens, and the signing key.
 
 ## Going live and running it
 

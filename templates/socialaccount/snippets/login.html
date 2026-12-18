@@ -1,0 +1,21 @@
+{% load i18n %}
+{% load allauth %}
+{% load socialaccount %}
+{% comment %}
+Same as django-allauth's own snippet, except that the Android app hides it:
+Google refuses sign-in inside an app's web view, so the button would only show an error there.
+{% endcomment %}
+{% if not IN_APP %}
+{% get_providers as socialaccount_providers %}
+{% if socialaccount_providers %}
+    {% if not SOCIALACCOUNT_ONLY %}
+        {% element hr %}
+        {% endelement %}
+        {% element h2 %}
+            {% translate "Or use a third-party" %}
+        {% endelement %}
+    {% endif %}
+    {% include "socialaccount/snippets/provider_list.html" with process="login" %}
+    {% include "socialaccount/snippets/login_extra.html" %}
+{% endif %}
+{% endif %}

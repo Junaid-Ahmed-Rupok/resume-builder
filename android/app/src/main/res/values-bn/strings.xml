@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Seamline</string>
+    <string name="offline_title">আপনি অফলাইনে আছেন</string>
+    <string name="offline_body">ওয়াই‑ফাই বা মোবাইল ডেটা চালু আছে কি না দেখুন। ইন্টারনেট ফিরলে Seamline নিজেই আবার খুলবে।</string>
+    <string name="error_title">Seamline লোড হয়নি</string>
+    <string name="error_body">সাইটটি হয়তো কিছুক্ষণের জন্য ব্যস্ত। আপনার সেভ করা রিজিউমে নিরাপদে আছে।</string>
+    <string name="not_ready_title">প্রায় তৈরি</string>
+    <string name="not_ready_body">অ্যাপের এই কপিটি Seamline-এর ওয়েবসাইট চালু হওয়ার আগে বানানো, তাই এখনো খোলার মতো কিছু নেই। নতুন সংস্করণে থাকবে।</string>
+    <string name="try_again">আবার চেষ্টা করুন</string>
+    <string name="downloading">আপনার ফাইল আনা হচ্ছে…</string>
+    <string name="saved_to_downloads">Downloads-এ সেভ হয়েছে: %1$s</string>
+    <string name="saved_file">আপনার ফাইল তৈরি: %1$s</string>
+    <string name="open">খুলুন</string>
+    <string name="download_failed">ডাউনলোড হয়নি। আবার চেষ্টা করুন।</string>
+    <string name="no_app_to_open">এই ফোনে ফাইলটি খোলার মতো কোনো অ্যাপ নেই। Downloads-এ ফাইলটি পাবেন।</string>
+    <string name="no_app_for_link">এই ফোনে লিংকটি খোলার মতো কোনো অ্যাপ নেই।</string>
+    <string name="no_file_picker">এই ফোনে ফাইল বাছাইয়ের কোনো অ্যাপ নেই।</string>
+</resources>

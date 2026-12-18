@@ -680,6 +680,8 @@
           form.elements.doc.value = JSON.stringify(this.doc);
           form.elements.template.value = this.template;
           form.elements.page_size.value = this.pageSize;
+          // Inside the Android app the file is fetched and handed to the app (static/js/app-bridge.js).
+          if (window.seamlineAppDownloadForm) { window.seamlineAppDownloadForm(form); return; }
           form.submit();
         },
 
