@@ -13,7 +13,30 @@ shot() { adb exec-out screencap -p > "$SHOTS/$1.png"; }
 # Tap the first thing on screen whose text or description is exactly $1. The page inside
 # the app often isn't in the accessibility dump, so $2 and $3 give a fallback spot as a
 # share of the screen's width and height (measured on a Pixel 6).
+# The emulator's own home screen sometimes stops responding on a slow GitHub machine and
+# puts a "isn't responding" box over the app. Press "Wait" on it so the taps reach the app.
+dismiss_system_dialog() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
+  if grep -q "isn't responding\|isn&apos;t responding" "$SHOTS/ui.xml" 2>/dev/null; then
+    echo "Closing a system \"isn't responding\" box"
+    local xy
+    xy=$(python3 - "$SHOTS/ui.xml" <<'PY'
+import re, sys
+import xml.etree.ElementTree as ET
+for node in ET.parse(sys.argv[1]).iter("node"):
+    if node.get("text", "").strip() == "Wait":
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+PY
+)
+    [ -n "$xy" ] && adb shell input tap $xy && sleep 2
+  fi
+}
+
 tap() {
+  dismiss_system_dialog
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
   local xy
@@ -52,14 +75,20 @@ tap "Preview" 0.818 0.158 && sleep 4
 shot 3-preview
 tap "Save PDF" 0.827 0.089 && sleep 8
 shot 4-save-pdf
+if grep -A2 "FATAL EXCEPTION" <(adb logcat -d) | grep -v "Process: $PKG" | grep -q "Process:"; then
+  echo "Another app on the emulator crashed (not Seamline):"
+  adb logcat -d | grep -A2 "FATAL EXCEPTION" | grep "Process:"
+fi
 adb shell input keyevent KEYCODE_BACK
 sleep 3
 shot 5-back
 
 adb logcat -d > "$SHOTS/logcat.txt"
 status=0
-if grep -q "FATAL EXCEPTION" "$SHOTS/logcat.txt"; then
+# Only a crash in Seamline itself counts; the emulator's own apps sometimes crash on GitHub.
+if grep -A2 "FATAL EXCEPTION" "$SHOTS/logcat.txt" | grep -q "Process: $PKG"; then
   echo "::error::The app crashed. See logcat.txt."
+  grep -A20 "FATAL EXCEPTION" "$SHOTS/logcat.txt" | head -40
   status=1
 fi
 if grep -E "chromium.*(Uncaught|Refused to)" "$SHOTS/logcat.txt"; then
