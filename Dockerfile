@@ -32,7 +32,8 @@ RUN case "${TARGETARCH}" in arm64) T=linux-arm64 ;; *) T=linux-x64 ;; esac \
 
 COPY . .
 RUN tailwindcss -i static/src/input.css -o static/css/app.css --minify \
- && DJANGO_SECRET_KEY=build-only-not-secret python manage.py collectstatic --noinput
+ && DJANGO_SECRET_KEY=build-only-not-secret python manage.py collectstatic --noinput --ignore src
+# (--ignore src: the Tailwind source file isn't served, and WhiteNoise can't process its @import)
 
 RUN useradd --create-home app && mkdir -p /data && chown -R app /data /app
 USER app
