@@ -33,7 +33,7 @@ function createWindow() {
     minHeight: 560,
     title: "Seamline",
     icon: path.join(__dirname, "build", "icon.png"),
-    backgroundColor: "#F8FAFC",
+    backgroundColor: "#FFF8EC",
     autoHideMenuBar: true,
     show: false,
     webPreferences: {

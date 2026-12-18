@@ -1,7 +1,8 @@
 /* Turns a resume (the website's schema_version 1 JSON) into the HTML of one of the
-   four templates: modern, classic, minimal, bd. Ported from templates/documents/*.html
-   and apps/documents/localize.py, so a resume looks the same in the app and on the site.
-   Everything the person typed is escaped. */
+   templates. modern, classic, minimal and bd are ported from templates/documents/*.html
+   and apps/documents/localize.py, so a resume looks the same in the app and on the site;
+   bold and sidebar exist only in the apps for now. An optional colour theme sets the
+   accent. Everything the person typed is escaped. */
 (function (root) {
   "use strict";
 
@@ -15,7 +16,7 @@
     "About": "পরিচিতি", "Profile": "প্রোফাইল", "Summary": "সারসংক্ষেপ", "Career Objective": "ক্যারিয়ারের লক্ষ্য",
     "Experience": "অভিজ্ঞতা", "Professional Experience": "পেশাগত অভিজ্ঞতা", "Employment History": "কর্মজীবন",
     "Education": "শিক্ষা", "Academic Qualification": "শিক্ষাগত যোগ্যতা", "Skills": "দক্ষতা", "Projects": "প্রকল্প",
-    "Personal Details": "ব্যক্তিগত তথ্য", "Languages": "ভাষা"
+    "Personal Details": "ব্যক্তিগত তথ্য", "Languages": "ভাষা", "Contact": "যোগাযোগ"
   };
 
   function esc(value) {
@@ -229,18 +230,117 @@
         return '<tr><td class="k">' + esc(p[0]) + '</td><td class="c">:</td><td>' + esc(p[1]) + "</td></tr>";
       }).join("") + "</table>");
       return out;
+    },
+    bold: function (d) {
+      var L = d.lang, b = d.basics;
+      var out = '<header class="band"><h1 class="name">' + esc(b.name) + "</h1>" +
+        (b.headline ? '<p class="headline">' + esc(b.headline) + "</p>" : "") +
+        '<p class="contact">' + contact(b) + "</p></header>";
+      if (b.summary) out += section("Summary", L, "<p>" + esc(b.summary) + "</p>");
+      if (d.experience.length) out += section("Experience", L, d.experience.map(function (e) {
+        var org = joinNonEmpty([esc(e.company), esc(e.location)], ", ");
+        return '<div class="entry"><div class="row"><p><span class="role">' + esc(e.role) + "</span>" +
+          (org ? ' <span class="org">' + org + "</span>" : "") + '</p><p class="dates">' + span(e.start, e.end, L) +
+          "</p></div>" + bullets(e.bullets) + "</div>";
+      }).join(""));
+      if (d.projects.length) out += section("Projects", L, d.projects.map(function (p) {
+        return '<div class="entry"><div class="row"><p class="role">' + esc(p.name) + '</p><p class="dates">' + esc(p.link) +
+          "</p></div>" + bullets(p.bullets) + "</div>";
+      }).join(""));
+      if (d.education.length) out += section("Education", L, d.education.map(function (e) {
+        return '<div class="entry"><div class="row"><p><span class="role">' + esc(e.degree) + "</span>" +
+          (e.school ? ' <span class="org">' + esc(e.school) + "</span>" : "") + '</p><p class="dates">' + span(e.start, e.end, L) +
+          "</p></div>" + (e.details ? '<p class="org">' + esc(e.details) + "</p>" : "") + "</div>";
+      }).join(""));
+      if (d.skills.length || d.languages.length) {
+        var rows = d.skills.map(function (s) { return tagRow(s.group, clean(s.items)); });
+        if (d.languages.length) rows.push(tagRow(heading("Languages", L), d.languages));
+        out += section("Skills", L, rows.join(""));
+      }
+      if (d.personal.length) out += section("Personal Details", L, kvTable(d.personal));
+      return out;
+    },
+
+    sidebar: function (d) {
+      var L = d.lang, b = d.basics;
+      var photo = /^data:image\/(png|jpe?g|webp);base64,/i.test(b.photo || "")
+        ? '<div class="photo"><img src="' + esc(b.photo) + '" alt=""></div>' : "";
+      var side = photo;
+      var reach = [];
+      if (b.email) reach.push("<li>" + esc(b.email) + "</li>");
+      if (b.phone) reach.push("<li>" + esc(b.phone) + "</li>");
+      if (b.location) reach.push("<li>" + esc(b.location) + "</li>");
+      list(b.links).forEach(function (l) {
+        if (!l || !(l.label || l.url)) return;
+        var href = safeUrl(l.url || l.label), text = esc(l.label || l.url);
+        reach.push("<li>" + (href ? '<a href="' + esc(href) + '">' + text + "</a>" : text) + "</li>");
+      });
+      if (reach.length) side += sideBlock(heading("Contact", L), '<ul class="plain">' + reach.join("") + "</ul>");
+      if (d.skills.length) side += sideBlock(heading("Skills", L), d.skills.map(function (s) {
+        return '<div class="entry">' + (s.group ? '<p class="label">' + esc(s.group) + "</p>" : "") +
+          '<p class="tags">' + clean(s.items).map(function (x) { return '<span class="tag">' + esc(x) + "</span>"; }).join("") + "</p></div>";
+      }).join(""));
+      if (d.languages.length) side += sideBlock(heading("Languages", L), '<ul class="plain">' +
+        d.languages.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>");
+      if (d.education.length) side += sideBlock(heading("Education", L), d.education.map(function (e) {
+        var when = span(e.start, e.end, L);
+        return '<div class="entry"><p class="label">' + esc(e.degree) + "</p>" + (e.school ? "<p>" + esc(e.school) + "</p>" : "") +
+          (when ? '<p class="dates">' + when + "</p>" : "") + (e.details ? "<p>" + esc(e.details) + "</p>" : "") + "</div>";
+      }).join(""));
+
+      var main = '<header class="head"><h1 class="name">' + esc(b.name) + "</h1>" +
+        (b.name_bn ? '<p class="name-bn" lang="bn">' + esc(b.name_bn) + "</p>" : "") +
+        (b.headline ? '<p class="headline">' + esc(b.headline) + "</p>" : "") + "</header>";
+      if (b.summary) main += section("Profile", L, "<p>" + esc(b.summary) + "</p>");
+      if (d.experience.length) main += section("Experience", L, d.experience.map(function (e) {
+        var org = joinNonEmpty([esc(e.company), esc(e.location)], ", ");
+        return '<div class="entry"><p class="role">' + esc(e.role) + "</p>" +
+          '<p class="meta">' + joinNonEmpty([org, span(e.start, e.end, L)], " · ") + "</p>" + bullets(e.bullets) + "</div>";
+      }).join(""));
+      if (d.projects.length) main += section("Projects", L, d.projects.map(function (p) {
+        return '<div class="entry"><p class="role">' + esc(p.name) + "</p>" + (p.link ? '<p class="meta">' + esc(p.link) + "</p>" : "") +
+          bullets(p.bullets) + "</div>";
+      }).join(""));
+      if (d.personal.length) main += section("Personal Details", L, kvTable(d.personal));
+      return '<table class="cols"><tr><td class="side">' + side + '</td><td class="main">' + main + "</td></tr></table>";
     }
   };
 
-  var TEMPLATE_NAMES = ["modern", "classic", "minimal", "bd"];
-
-  function render(doc, template) {
-    var name = templates[template] ? template : "modern";
-    var d = usable(doc);
-    return '<article class="doc doc--' + name + '" lang="' + (isBn(d.lang) ? "bn" : "en") + '">' + templates[name](d) + "</article>";
+  function tagRow(label, items) {
+    return '<div class="entry tagrow">' + (label ? '<p class="label">' + esc(label) + "</p>" : "") +
+      '<p class="tags">' + items.map(function (x) { return '<span class="tag">' + esc(x) + "</span>"; }).join("") + "</p></div>";
   }
 
-  var api = { render: render, dateText: dateText, heading: heading, esc: esc, safeUrl: safeUrl, TEMPLATE_NAMES: TEMPLATE_NAMES };
+  function sideBlock(title, body) {
+    return '<section class="side-sec"><h2 class="side-title">' + esc(title) + "</h2>" + body + "</section>";
+  }
+
+  function kvTable(rows) {
+    return '<table class="kv">' + rows.map(function (p) {
+      return '<tr><td class="k">' + esc(p[0]) + '</td><td class="c">:</td><td>' + esc(p[1]) + "</td></tr>";
+    }).join("") + "</table>";
+  }
+
+  var TEMPLATE_NAMES = ["bold", "sidebar", "modern", "bd", "classic", "minimal"];
+
+  /** The colour themes people can pick; the first is each template's own look. */
+  var COLOURS = ["#4338CA", "#006A4E", "#E11D48", "#EA580C", "#0D9488", "#9333EA", "#2563EB", "#1F2937"];
+
+  function accentStyle(accent) {
+    if (!/^#[0-9a-f]{6}$/i.test(String(accent || ""))) return "";
+    var n = parseInt(accent.slice(1), 16), rgb = [n >> 16 & 255, n >> 8 & 255, n & 255];
+    var soft = rgb.map(function (c) { return Math.round(c + (255 - c) * 0.88); });
+    var softer = rgb.map(function (c) { return Math.round(c + (255 - c) * 0.94); });
+    return ' style="--accent:' + accent + ";--accent-soft:rgb(" + soft.join(",") + ");--accent-softer:rgb(" + softer.join(",") + ')"';
+  }
+
+  function render(doc, template, accent) {
+    var name = templates[template] ? template : "modern";
+    var d = usable(doc);
+    return '<article class="doc doc--' + name + '" lang="' + (isBn(d.lang) ? "bn" : "en") + '"' + accentStyle(accent) + ">" + templates[name](d) + "</article>";
+  }
+
+  var api = { render: render, dateText: dateText, heading: heading, esc: esc, safeUrl: safeUrl, TEMPLATE_NAMES: TEMPLATE_NAMES, COLOURS: COLOURS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SeamlineRender = api;
 })(this);

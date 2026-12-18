@@ -46,11 +46,11 @@ adb install -r "$APK" || exit 1
 adb shell am start -W -n "$PKG/.MainActivity"
 sleep 15
 shot 1-home
-tap "Try the sample" 0.218 0.331 && sleep 5
+tap "Try the sample" 0.737 0.734 && sleep 5
 shot 2-editor
-tap "Preview" 0.833 0.14 && sleep 4
+tap "Preview" 0.818 0.158 && sleep 4
 shot 3-preview
-tap "Save PDF" 0.79 0.083 && sleep 8
+tap "Save PDF" 0.827 0.089 && sleep 8
 shot 4-save-pdf
 adb shell input keyevent KEYCODE_BACK
 sleep 3

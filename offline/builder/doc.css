@@ -1,6 +1,6 @@
-/* The resume page itself: the same look as the website's templates
-   (static/css/resume-print.css and templates/documents/*.html), for the live
-   preview and for "Save as PDF". */
+/* The resume page itself, for the live preview and for "Save as PDF". Modern, Classic,
+   Minimal and Bangladesh match the website's templates (static/css/resume-print.css);
+   Bold and Sidebar are the apps' own. --accent is the colour theme people pick. */
 
 @font-face { font-family: "Doc Sans"; font-weight: 400; src: url("fonts/Inter-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Doc Sans"; font-weight: 400; font-style: italic; src: url("fonts/Inter-Italic.woff2") format("woff2"); }
@@ -29,12 +29,12 @@
 
 /* Modern */
 .doc--modern { font-family: "Doc Sans", "Doc Bangla", sans-serif; }
-.doc--modern .head { border-bottom: 2.2pt solid #4338CA; padding-bottom: 8pt; margin-bottom: 10pt; }
+.doc--modern .head { border-bottom: 2.2pt solid var(--accent, #4338CA); padding-bottom: 8pt; margin-bottom: 10pt; }
 .doc--modern .name { font-size: 22pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
-.doc--modern .headline { font-size: 11.5pt; color: #4338CA; font-weight: 600; margin-top: 2pt; }
+.doc--modern .headline { font-size: 11.5pt; color: var(--accent, #4338CA); font-weight: 600; margin-top: 2pt; }
 .doc--modern .contact { font-size: 8.8pt; color: #374151; margin-top: 5pt; }
 .doc--modern .section { margin-top: 10pt; }
-.doc--modern .sec-title { font-size: 9.5pt; font-weight: 700; color: #4338CA; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 0.6pt solid #C7D2FE; padding-bottom: 2pt; margin-bottom: 5pt; }
+.doc--modern .sec-title { font-size: 9.5pt; font-weight: 700; color: var(--accent, #4338CA); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 0.6pt solid var(--accent-soft, #C7D2FE); padding-bottom: 2pt; margin-bottom: 5pt; }
 .doc--modern .entry { margin-top: 6pt; }
 .doc--modern .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
 .doc--modern .role { font-weight: 600; font-size: 10.3pt; }
@@ -47,11 +47,11 @@
 /* Classic */
 .doc--classic { font-family: "Doc Serif", "Doc Serif Bangla", serif; font-size: 10.3pt; }
 .doc--classic .head { text-align: center; margin-bottom: 8pt; }
-.doc--classic .name { font-size: 20pt; font-weight: 700; letter-spacing: 0.02em; }
+.doc--classic .name { color: var(--accent, #111827); font-size: 20pt; font-weight: 700; letter-spacing: 0.02em; }
 .doc--classic .headline { font-style: italic; margin-top: 1pt; }
 .doc--classic .contact { font-size: 9pt; margin-top: 3pt; }
 .doc--classic .section { margin-top: 9pt; }
-.doc--classic .sec-title { font-size: 10.5pt; font-weight: 700; font-variant: small-caps; letter-spacing: 0.05em; border-bottom: 0.8pt solid #111827; padding-bottom: 1pt; margin-bottom: 4pt; }
+.doc--classic .sec-title { font-size: 10.5pt; font-weight: 700; font-variant: small-caps; letter-spacing: 0.05em; border-bottom: 0.8pt solid var(--accent, #111827); padding-bottom: 1pt; margin-bottom: 4pt; }
 .doc--classic .entry { margin-top: 5pt; }
 .doc--classic table.line { width: 100%; border-collapse: collapse; }
 .doc--classic table.line td { padding: 0; vertical-align: baseline; }
@@ -60,11 +60,11 @@
 
 /* Minimal */
 .doc--minimal { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 9.6pt; color: #1F2937; }
-.doc--minimal .name { font-size: 19pt; font-weight: 600; letter-spacing: -0.01em; }
+.doc--minimal .name { color: var(--accent, #1F2937); font-size: 19pt; font-weight: 600; letter-spacing: -0.01em; }
 .doc--minimal .headline { color: #4B5563; margin-top: 1pt; }
 .doc--minimal .contact { font-size: 8.6pt; color: #4B5563; margin-top: 4pt; }
 .doc--minimal .section { margin-top: 13pt; }
-.doc--minimal .sec-title { font-size: 8.4pt; font-weight: 600; color: #6B7280; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 5pt; }
+.doc--minimal .sec-title { font-size: 8.4pt; font-weight: 600; color: var(--accent, #6B7280); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 5pt; }
 .doc--minimal .entry { margin-top: 6pt; }
 .doc--minimal table.grid2 { width: 100%; border-collapse: collapse; }
 .doc--minimal table.grid2 td { vertical-align: top; padding: 0; }
@@ -73,14 +73,14 @@
 
 /* Bangladesh */
 .doc--bd { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 10pt; line-height: 1.55; }
-.doc--bd .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12pt; border-bottom: 1.5pt solid #0F766E; padding-bottom: 8pt; }
+.doc--bd .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12pt; border-bottom: 1.5pt solid var(--accent, #0F766E); padding-bottom: 8pt; }
 .doc--bd .name { font-size: 20pt; font-weight: 700; line-height: 1.15; }
-.doc--bd .name-bn { font-size: 13pt; font-weight: 700; color: #0F766E; }
+.doc--bd .name-bn { font-size: 13pt; font-weight: 700; color: var(--accent, #0F766E); }
 .doc--bd .contact { font-size: 8.8pt; color: #374151; margin-top: 3pt; }
 .doc--bd .photo { width: 30mm; height: 36mm; border: 0.8pt solid #9CA3AF; flex: none; }
 .doc--bd .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .doc--bd .section { margin-top: 10pt; }
-.doc--bd .sec-title { font-size: 10.5pt; font-weight: 700; color: #ffffff; background: #0F766E; padding: 2pt 6pt; margin-bottom: 5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.doc--bd .sec-title { font-size: 10.5pt; font-weight: 700; color: #ffffff; background: var(--accent, #0F766E); padding: 2pt 6pt; margin-bottom: 5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .doc--bd .entry { margin-top: 5pt; }
 .doc--bd table.kv { width: 100%; border-collapse: collapse; }
 .doc--bd table.kv td { padding: 1.5pt 0; vertical-align: top; }
@@ -88,3 +88,58 @@
 .doc--bd table.kv td.c { width: 3%; }
 .doc--bd .role { font-weight: 700; }
 .doc--bd .dates { color: #4B5563; font-size: 8.8pt; }
+
+/* Bold: a coloured band on top, tag-style skills */
+.doc--bold { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.doc--bold .band { background: var(--accent, #E11D48); color: #fff; border-radius: 6pt; padding: 14pt 16pt 12pt; margin-bottom: 4pt; }
+.doc--bold .name { font-size: 24pt; font-weight: 700; letter-spacing: -0.015em; line-height: 1.08; }
+.doc--bold .headline { font-size: 12pt; font-weight: 600; opacity: .92; margin-top: 3pt; }
+.doc--bold .contact { font-size: 8.8pt; margin-top: 7pt; opacity: .95; }
+.doc--bold .contact .sep { opacity: .6; }
+.doc--bold .section { margin-top: 11pt; }
+.doc--bold .sec-title { display: inline-block; font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent, #E11D48); background: var(--accent-soft, #FCE4E9); border-radius: 3pt; padding: 2pt 7pt; margin-bottom: 4pt; }
+.doc--bold .entry { margin-top: 6pt; }
+.doc--bold .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+.doc--bold .role { font-weight: 700; font-size: 10.4pt; }
+.doc--bold .org { color: #4B5563; }
+.doc--bold .org::before { content: "· "; }
+.doc--bold p.org::before { content: none; }
+.doc--bold .dates { font-size: 8.8pt; font-weight: 600; color: var(--accent, #E11D48); white-space: nowrap; }
+.doc--bold .bullets li::before { color: var(--accent, #E11D48); font-weight: 700; }
+.doc--bold .tagrow { display: flex; gap: 8pt; align-items: baseline; margin-top: 4pt; }
+.doc--bold .tagrow .label { width: 24%; flex: none; font-weight: 600; }
+.doc--bold .tags { display: flex; flex-wrap: wrap; gap: 3pt; }
+.doc--bold .tag { background: var(--accent-softer, #FDF1F4); border: 0.6pt solid var(--accent-soft, #FCE4E9); border-radius: 8pt; padding: 0.5pt 6pt; font-size: 9pt; }
+.doc--bold table.kv { width: 100%; border-collapse: collapse; }
+.doc--bold table.kv td { padding: 1.5pt 0; vertical-align: top; }
+.doc--bold table.kv td.k { width: 28%; font-weight: 600; } .doc--bold table.kv td.c { width: 3%; }
+
+/* Sidebar: a coloured side panel with contact, skills, languages and education */
+.doc--sidebar { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 9.8pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.doc--sidebar table.cols { width: 100%; border-collapse: collapse; }
+.doc--sidebar td { vertical-align: top; padding: 0; }
+.doc--sidebar td.side { width: 33%; background: var(--accent, #006A4E); color: #fff; padding: 14pt 12pt; border-radius: 6pt; }
+.doc--sidebar td.main { padding: 2pt 0 0 16pt; }
+.doc--sidebar .photo { width: 30mm; height: 36mm; margin: 0 auto 10pt; border: 2pt solid rgba(255,255,255,.7); border-radius: 4pt; overflow: hidden; }
+.doc--sidebar .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.doc--sidebar .side-sec { margin-bottom: 11pt; break-inside: avoid; }
+.doc--sidebar .side-title { font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 0.8pt solid rgba(255,255,255,.45); padding-bottom: 2pt; margin-bottom: 5pt; }
+.doc--sidebar .plain li { margin-top: 2pt; font-size: 8.9pt; }
+.doc--sidebar .side .entry { margin-top: 5pt; font-size: 8.9pt; }
+.doc--sidebar .side .label { font-weight: 700; }
+.doc--sidebar .side .dates { opacity: .85; }
+.doc--sidebar .tags { display: flex; flex-wrap: wrap; gap: 3pt; margin-top: 2pt; }
+.doc--sidebar .tag { background: rgba(255,255,255,.18); border-radius: 7pt; padding: 0.5pt 5pt; font-size: 8.5pt; }
+.doc--sidebar .name { font-size: 23pt; font-weight: 700; line-height: 1.08; color: var(--accent, #006A4E); letter-spacing: -0.01em; }
+.doc--sidebar .name-bn { font-size: 13pt; font-weight: 700; color: #374151; margin-top: 2pt; }
+.doc--sidebar .headline { font-size: 11.5pt; font-weight: 600; color: #374151; margin-top: 3pt; }
+.doc--sidebar .head { margin-bottom: 6pt; }
+.doc--sidebar .section { margin-top: 10pt; }
+.doc--sidebar .sec-title { font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent, #006A4E); border-bottom: 1.2pt solid var(--accent-soft, #CCE6DE); padding-bottom: 2pt; margin-bottom: 4pt; }
+.doc--sidebar .main .entry { margin-top: 6pt; }
+.doc--sidebar .role { font-weight: 700; font-size: 10.3pt; }
+.doc--sidebar .meta { font-size: 8.8pt; color: #4B5563; }
+.doc--sidebar .bullets li::before { color: var(--accent, #006A4E); }
+.doc--sidebar table.kv { width: 100%; border-collapse: collapse; }
+.doc--sidebar table.kv td { padding: 1.5pt 0; }
+.doc--sidebar table.kv td.k { width: 34%; font-weight: 600; } .doc--sidebar table.kv td.c { width: 3%; }

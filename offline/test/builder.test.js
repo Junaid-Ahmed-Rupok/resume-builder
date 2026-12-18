@@ -74,7 +74,7 @@ test("every template renders both samples", () => {
 
 test("Android: sample, edit, template, PDF and backup", async () => {
   const app = boot("android");
-  assert.equal(app.$("h1").textContent, "My resumes");
+  assert.equal(app.$("h1").textContent, "Make a resume that gets noticed");
   app.click("Try the sample");
   await sleep(20);
   app.click("Preview");
@@ -127,7 +127,7 @@ test("Windows: PDF and backup go through the desktop bridge", async () => {
 test("Bangla screens, and restoring a backup", async () => {
   const app = boot("browser");
   app.click("বাংলা");
-  assert.equal(app.$("h1").textContent, "আমার রিজিউমে");
+  assert.equal(app.$("h1").textContent, "নজরকাড়া রিজিউমে বানান");
   const payload = JSON.stringify({ seamline_backup: 1, resumes: [{ title: "Old", template: "minimal", doc: { basics: { name: "Restored" } } }] });
   const input = app.$("#restore-file");
   Object.defineProperty(input, "files", { value: [new app.w.File([payload], "b.json", { type: "application/json" })] });

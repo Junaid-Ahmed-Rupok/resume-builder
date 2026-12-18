@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A page with a folded corner and a teal seam: Seamline's mark. Drawn inside the 66dp safe zone. -->
+<!-- A page with a folded corner and a red seam: Seamline's mark. Drawn inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -11,14 +11,14 @@
         android:pathData="M38,30 L62,30 L74,42 L74,76 Q74,80 70,80 L38,80 Q34,80 34,76 L34,34 Q34,30 38,30 Z" />
     <!-- folded corner -->
     <path
-        android:fillColor="#C7D2FE"
+        android:fillColor="#FFD3D8"
         android:pathData="M62,30 L74,42 L66,42 Q62,42 62,38 Z" />
     <!-- text lines -->
     <path
-        android:fillColor="#4F46E5"
+        android:fillColor="#006A4E"
         android:pathData="M41,47 h16 v3.5 h-16 z M41,55 h26 v3 h-26 z M41,62 h22 v3 h-22 z M41,69 h24 v3 h-24 z" />
     <!-- the seam -->
     <path
-        android:fillColor="#14B8A6"
+        android:fillColor="#F42A41"
         android:pathData="M34,38 h4 v38 q0,4 -4,4 z" />
 </vector>

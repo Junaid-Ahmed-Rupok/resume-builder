@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- From docs/design-system.md -->
-    <color name="primary">#4F46E5</color>
-    <color name="primary_dark">#4338CA</color>
-    <color name="primary_tint">#EEF2FF</color>
+    <color name="primary">#006A4E</color>
+    <color name="primary_dark">#00402F</color>
+    <color name="primary_tint">#E6F4EE</color>
     <color name="accent">#0F766E</color>
     <color name="ink_900">#0F172A</color>
     <color name="ink_700">#334155</color>

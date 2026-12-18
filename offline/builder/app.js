@@ -53,6 +53,8 @@
     saveTimer = setTimeout(save, 300);
   }
 
+  function validAccent(c) { return /^#[0-9a-f]{6}$/i.test(c || "") ? c : ""; }
+
   function uid() { return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
 
@@ -74,8 +76,8 @@
     return d;
   }
 
-  function addResume(doc, title, template) {
-    var r = { id: uid(), title: title || "", template: template || "modern", updated: Date.now(), doc: normalise(doc) };
+  function addResume(doc, title, template, accent) {
+    var r = { id: uid(), title: title || "", template: template || "bold", accent: validAccent(accent), updated: Date.now(), doc: normalise(doc) };
     state.resumes.unshift(r);
     save();
     return r;
@@ -138,6 +140,7 @@
   function changed() {
     saveSoon();
     updatePreview();
+    drawStrength();
     var s = document.getElementById("save-state");
     if (s) s.textContent = t.saved;
   }
@@ -153,21 +156,50 @@
     app.appendChild(current ? editorScreen() : homeScreen());
     window.scrollTo(0, 0);
     updatePreview();
+    fitThumbs();
+  }
+
+  /** Scale each small resume picture to the width of its box. */
+  function fitThumbs() {
+    Array.prototype.forEach.call(document.querySelectorAll(".thumb"), function (box) {
+      var page = box.firstChild;
+      if (page) page.style.transform = "scale(" + ((box.clientWidth || 160) / 794) + ")";
+    });
+  }
+
+  /** A small, real picture of a resume: the document itself, scaled down. */
+  function thumb(doc, template, accent, cls) {
+    var page = el("div", { class: "thumb-page" });
+    page.innerHTML = R.render(doc, template, accent);
+    return el("div", { class: "thumb " + (cls || ""), "aria-hidden": "true" }, [page]);
+  }
+
+  function tile(title, desc, icon, colour, onClick, labelFor) {
+    var kids = [el("span", { class: "tile-ico", "aria-hidden": "true", text: icon }),
+      el("span", { class: "tile-title", text: title }), el("span", { class: "tile-desc", text: desc })];
+    if (labelFor) return el("label", { for: labelFor, class: "tile tile-" + colour, tabindex: "0", role: "button", "aria-label": title,
+      onkeydown: function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); document.getElementById(labelFor).click(); } } }, kids);
+    return el("button", { type: "button", class: "tile tile-" + colour, "aria-label": title, onclick: onClick }, kids);
   }
 
   function homeScreen() {
     var list = el("div", { class: "cards" });
-    if (!state.resumes.length) list.appendChild(el("p", { class: "empty", text: t.noResumes }));
-    state.resumes.slice().sort(function (a, b) { return b.updated - a.updated; }).forEach(function (r) {
+    var sorted = state.resumes.slice().sort(function (a, b) { return b.updated - a.updated; });
+    if (!sorted.length) list.appendChild(el("p", { class: "empty", text: t.noResumes }));
+    sorted.forEach(function (r) {
       var name = r.title || r.doc.basics.name || t.untitled;
-      list.appendChild(el("div", { class: "card resume-card" }, [
-        el("button", { type: "button", class: "card-main", onclick: function () { openResume(r); } }, [
-          el("span", { class: "card-title", text: name }),
-          el("span", { class: "card-sub", text: tplName(r.template) + " · " + t.edited + " " + when(r.updated) })
+      list.appendChild(el("div", { class: "card resume-card", style: r.accent ? "--card-accent:" + r.accent : null }, [
+        el("button", { type: "button", class: "card-main", "aria-label": name, onclick: function () { openResume(r); } }, [
+          thumb(r.doc, r.template, r.accent, "card-thumb"),
+          el("span", { class: "card-text" }, [
+            el("span", { class: "card-title", text: name }),
+            el("span", { class: "chip", text: tplName(r.template) }),
+            el("span", { class: "card-sub", text: t.edited + " " + when(r.updated) })
+          ])
         ]),
         el("div", { class: "card-actions" }, [
           button(t.copy, function () {
-            var c = addResume(clone(r.doc), (r.title || r.doc.basics.name || t.untitled) + " (2)", r.template);
+            var c = addResume(clone(r.doc), (r.title || r.doc.basics.name || t.untitled) + " (2)", r.template, r.accent);
             openResume(c);
           }, "btn ghost small"),
           button(t.remove, function () {
@@ -184,17 +216,30 @@
 
     return el("div", { class: "home" }, [
       topBar(null),
+      el("section", { class: "hero" }, [
+        el("div", { class: "hero-text" }, [
+          el("p", { class: "kicker", text: t.heroKicker }),
+          el("h1", { text: t.heroTitle }),
+          el("p", { class: "lead", text: t.tagline })
+        ]),
+        el("div", { class: "hero-art", "aria-hidden": "true" }, [
+          el("span", { class: "sun" }),
+          thumb(SAMPLES.industry, "bold", "#E11D48", "hero-thumb back"),
+          thumb(SAMPLES.industry, "sidebar", "#006A4E", "hero-thumb front")
+        ])
+      ]),
       el("main", { class: "home-main" }, [
-        el("section", { class: "hero" }, [
-          el("h1", { text: t.myResumes }),
-          el("p", { class: "lead", text: t.tagline }),
-          el("div", { class: "hero-actions" }, [
-            button(t.newResume, function () { openResume(addResume(blankDoc(), "", "modern")); }, "btn primary", "+"),
-            button(t.trySample, function () { openResume(addResume(clone(SAMPLES.industry), "", "modern")); }, "btn"),
-            button(t.trySampleBd, function () { openResume(addResume(clone(SAMPLES.bd), "", "bd")); }, "btn"),
-            el("label", { for: "restore-file", class: "btn ghost", tabindex: "0", role: "button" }, [t.restore]),
-            restoreInput
-          ])
+        el("h2", { class: "section-title", text: t.startTitle }),
+        el("div", { class: "tiles" }, [
+          tile(t.newResume, t.newResumeDesc, "+", "red", function () { openResume(addResume(blankDoc(), "", "bold", "#E11D48")); }),
+          tile(t.trySample, t.trySampleDesc, "★", "violet", function () { openResume(addResume(clone(SAMPLES.industry), "", "bold", "#4338CA")); }),
+          tile(t.trySampleBd, t.trySampleBdDesc, "অ", "green", function () { openResume(addResume(clone(SAMPLES.bd), "", "bd", "#006A4E")); }),
+          tile(t.restore, t.restoreDesc, "↺", "amber", null, "restore-file"),
+          restoreInput
+        ]),
+        el("div", { class: "list-head" }, [
+          el("h2", { class: "section-title", text: t.myResumes }),
+          sorted.length ? el("span", { class: "count", text: t.resumeCount.replace("{n}", String(sorted.length)) }) : null
         ]),
         list,
         el("p", { class: "fineprint", text: t.aboutText })
@@ -211,11 +256,11 @@
     langBtn.setAttribute("title", t.language);
     if (!resume) {
       return el("header", { class: "bar" }, [
-        el("div", { class: "brand" }, [el("span", { class: "logo", "aria-hidden": "true" }), el("span", { text: "Seamline" })]),
+        el("div", { class: "brand" }, [el("span", { class: "logo", "aria-hidden": "true" }, [el("i")]), el("span", { text: "Seamline" })]),
         el("div", { class: "bar-actions" }, [langBtn])
       ]);
     }
-    return el("header", { class: "bar" }, [
+    return el("header", { class: "bar bar-edit" }, [
       button(t.back, closeResume, "btn ghost icon-only", "←"),
       el("div", { class: "bar-title" }, [
         el("span", { class: "bar-name", text: resume.title || resume.doc.basics.name || t.untitled }),
@@ -223,7 +268,7 @@
       ]),
       el("div", { class: "bar-actions" }, [
         button(t.backup, backupResume, "btn ghost small hide-narrow"),
-        button(t.savePdf, savePdf, "btn primary small", "⤓")
+        button(t.savePdf, savePdf, "btn hot small", "⤓")
       ])
     ]);
   }
@@ -254,15 +299,17 @@
       el("div", { class: "pane pane-preview" }, [
         el("p", { class: "hint center", text: t.previewHint }),
         el("div", { class: "paper-wrap", id: "paper-wrap" }, [el("div", { class: "paper", id: "paper" })]),
-        el("div", { class: "preview-actions" }, [button(t.savePdf, savePdf, "btn primary", "⤓"), button(t.backup, backupResume, "btn ghost")])
+        el("div", { class: "preview-actions" }, [button(t.savePdf, savePdf, "btn hot", "⤓"), button(t.backup, backupResume, "btn ghost")])
       ])
     ]);
-    return el("div", { class: "editor-screen" }, [topBar(current), tabs, body]);
+    return el("div", { class: "editor-screen", style: "--theme:" + (current.accent || defaultAccent(current.template)) }, [topBar(current), tabs, body]);
   }
 
+  var groupNo = 0;
   function group(title, open, kids, hint) {
-    return el("details", { class: "group", open: open ? true : null }, [
-      el("summary", { text: title }),
+    groupNo += 1;
+    return el("details", { class: "group g" + ((groupNo - 1) % 6), open: open ? true : null }, [
+      el("summary", {}, [el("span", { class: "num", "aria-hidden": "true", text: String(groupNo) }), el("span", { text: title })]),
       el("div", { class: "group-body" }, [hint ? el("p", { class: "hint", text: hint }) : null].concat(kids))
     ]);
   }
@@ -298,7 +345,9 @@
     var links = repeat(b.links, function () { return { label: "", url: "" }; }, t.addLink, function (l) {
       return [input(t.linkLabel, l, "label"), input(t.linkUrl, l, "url", { type: "url", inputmode: "url" })];
     });
+    groupNo = 0;
     return el("div", { class: "form" }, [
+      strengthMeter(),
       input(t.resumeTitle, current, "title", { wide: true, set: function (v) { current.title = v; var n = document.querySelector(".bar-name"); if (n) n.textContent = v || b.name || t.untitled; } }),
       group(t.secPersonal, true, [el("div", { class: "grid" }, [
         input(t.name, b, "name", { wide: true, autocomplete: "name" }),
@@ -373,11 +422,48 @@
   }
 
   function tplName(key) {
-    return { modern: t.tplModern, classic: t.tplClassic, minimal: t.tplMinimal, bd: t.tplBd }[key] || t.tplModern;
+    return { bold: t.tplBold, sidebar: t.tplSidebar, modern: t.tplModern, classic: t.tplClassic, minimal: t.tplMinimal, bd: t.tplBd }[key] || t.tplBold;
+  }
+
+  function defaultAccent(template) {
+    return { bold: "#4338CA", sidebar: "#006A4E", modern: "#4338CA", classic: "#111827", minimal: "#1F2937", bd: "#0F766E" }[template] || "#4338CA";
+  }
+
+  /** How complete the resume is, and the next thing worth adding. */
+  function strength(d) {
+    var b = d.basics, has = function (x) { return String(x || "").trim().length > 0; };
+    var checks = [
+      [has(b.name), "tipName"], [has(b.headline), "tipHeadline"], [has(b.email) || has(b.phone), "tipContact"],
+      [b.summary && b.summary.trim().length >= 40, "tipSummary"], [d.experience.length > 0, "tipExperience"],
+      [d.experience.length > 0 && d.experience.every(function (e) { return (e.bullets || []).length > 0; }), "tipBullets"],
+      [d.education.length > 0, "tipEducation"], [d.skills.some(function (s) { return (s.items || []).length > 0; }), "tipSkills"]
+    ];
+    var done = checks.filter(function (c) { return c[0]; }).length;
+    var next = checks.filter(function (c) { return !c[0]; })[0];
+    return { pct: Math.round(done * 100 / checks.length), tip: next ? next[1] : null };
+  }
+
+  function strengthMeter() {
+    var box = el("div", { class: "strength", id: "strength" });
+    drawStrength(box);
+    return box;
+  }
+
+  function drawStrength(box) {
+    box = box || document.getElementById("strength");
+    if (!box || !current) return;
+    var s = strength(current.doc);
+    box.innerHTML = "";
+    box.className = "strength" + (s.pct >= 100 ? " full" : s.pct >= 60 ? " good" : "");
+    box.appendChild(el("div", { class: "strength-head" }, [el("span", { text: t.strength }), el("strong", { text: s.pct + "%" })]));
+    box.appendChild(el("div", { class: "meter", role: "progressbar", "aria-label": t.strength, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(s.pct) },
+      [el("span", { style: "width:" + s.pct + "%" })]));
+    box.appendChild(el("p", { class: "strength-tip", text: s.tip ? t.nextTip + t[s.tip] : t.strengthDone }));
   }
 
   function designPane() {
     var d = current.doc;
+    var accent = current.accent || defaultAccent(current.template);
     var tpls = el("div", { class: "tpl-grid", role: "radiogroup", "aria-label": t.template }, R.TEMPLATE_NAMES.map(function (key) {
       var on = current.template === key;
       return el("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", class: "tpl" + (on ? " on" : ""),
@@ -386,10 +472,17 @@
           if (key === "bd" && !current.doc.lang) current.doc.lang = "bn";
           changed(); show();
         } }, [
-        el("span", { class: "tpl-swatch tpl-" + key, "aria-hidden": "true" }, [el("i"), el("i"), el("i")]),
+        thumb(d, key, current.accent || defaultAccent(key), "tpl-thumb"),
+        on ? el("span", { class: "tick", "aria-hidden": "true", text: "✓" }) : null,
         el("span", { class: "tpl-name", text: tplName(key) }),
         el("span", { class: "tpl-desc", text: t["tpl" + key.charAt(0).toUpperCase() + key.slice(1) + "Desc"] })
       ]);
+    }));
+    var colours = el("div", { class: "swatches", role: "radiogroup", "aria-label": t.colour }, R.COLOURS.map(function (c, i) {
+      var on = accent.toLowerCase() === c.toLowerCase();
+      return el("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", class: "swatch" + (on ? " on" : ""),
+        style: "--sw:" + c, "aria-label": t.colourNames[i] || c, title: t.colourNames[i] || c,
+        onclick: function () { current.accent = c; changed(); show(); } }, [on ? el("span", { "aria-hidden": "true", text: "✓" }) : null]);
     }));
     var langs = el("div", { class: "seg", role: "radiogroup", "aria-label": t.docLang }, [["en", t.docLangEn], ["bn", t.docLangBn]].map(function (x) {
       var on = (d.lang || "en") === x[0];
@@ -397,6 +490,7 @@
         onclick: function () { d.lang = x[0]; changed(); show(); } }, [x[1]]);
     }));
     return el("div", { class: "form" }, [
+      el("h2", { class: "pane-title", text: t.colour }), colours,
       el("h2", { class: "pane-title", text: t.template }), tpls,
       el("h2", { class: "pane-title", text: t.docLang }), langs
     ]);
@@ -404,7 +498,7 @@
 
   // ------------------------------------------------------------ preview and PDF
 
-  function docHtml() { return R.render(current.doc, current.template); }
+  function docHtml() { return R.render(current.doc, current.template, current.accent || ""); }
 
   var previewFrame = null;
   function updatePreview() {
@@ -425,7 +519,7 @@
     paper.style.transform = "scale(" + scale + ")";
     wrap.style.height = Math.ceil(paper.offsetHeight * scale) + "px";
   }
-  window.addEventListener("resize", fitPaper);
+  window.addEventListener("resize", function () { fitPaper(); fitThumbs(); });
 
   function fileBase() {
     var name = (current.doc.basics.name || current.title || "resume").trim();
@@ -483,7 +577,7 @@
       if (!list || !list.length) { toast(t.backupFailed); return; }
       list.forEach(function (r) {
         if (!r || typeof r.doc !== "object") return;
-        addResume(r.doc, String(r.title || ""), R.TEMPLATE_NAMES.indexOf(r.template) >= 0 ? r.template : "modern");
+        addResume(r.doc, String(r.title || ""), R.TEMPLATE_NAMES.indexOf(r.template) >= 0 ? r.template : "bold", r.accent);
       });
       toast(t.restored);
       show();
