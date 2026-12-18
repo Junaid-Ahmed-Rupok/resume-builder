@@ -74,7 +74,7 @@ async function smokeTest(dir) {
     await wait(1500);
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, "1-home.png"), (await page.capturePage()).toPNG());
-    await page.executeJavaScript(`[...document.querySelectorAll("button")].find(b => b.textContent.trim() === "Try the sample").click()`);
+    await page.executeJavaScript(`[...document.querySelectorAll("button")].find(b => b.getAttribute("aria-label") === "Try the sample" || b.textContent.trim() === "Try the sample").click()`);
     await wait(1500);
     await fs.writeFile(path.join(dir, "2-editor.png"), (await page.capturePage()).toPNG());
     await page.executeJavaScript(`document.getElementById("print-root").innerHTML = document.getElementById("paper").innerHTML`);
