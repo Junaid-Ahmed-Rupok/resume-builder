@@ -76,6 +76,8 @@ jobs:
           version="1.0.${GITHUB_RUN_NUMBER}"
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk "dist/Seamline-${version}.apk"
+          # Same file under a fixed name, so the README's link .../releases/latest/download/Seamline.apk always works.
+          cp app/build/outputs/apk/release/app-release.apk dist/Seamline.apk
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "path=android/dist/Seamline-${version}.apk" >> "$GITHUB_OUTPUT"
           if [ -n "$SEAMLINE_SITE_URL" ]; then echo "site=$SEAMLINE_SITE_URL" >> "$GITHUB_OUTPUT"; else echo "site=none yet" >> "$GITHUB_OUTPUT"; fi
@@ -97,8 +99,8 @@ jobs:
 
           Opens: ${SITE}
 
-          To install: download Seamline-${VERSION}.apk below on your Android phone (Android 7 or newer), open it, and allow installing from this source when the phone asks. A newer version installs over the old one and keeps you signed in."
-          gh release create "android-v${VERSION}" "$APK" \
+          To install: download Seamline.apk below on your Android phone (Android 7 or newer), open it, and allow installing from this source when the phone asks. A newer version installs over the old one and keeps you signed in."
+          gh release create "android-v${VERSION}" "$APK" android/dist/Seamline.apk \
             --title "Seamline for Android ${VERSION}" \
             --notes "$notes" \
             --target "$GITHUB_SHA" \

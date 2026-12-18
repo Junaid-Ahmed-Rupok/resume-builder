@@ -21,7 +21,8 @@ The website knows it is inside the app from the word `SeamlineAndroid` in the br
 GitHub builds it for you; nothing to install on your computer.
 
 1. Open the repository on GitHub > **Releases** (right-hand side).
-2. Download `Seamline-1.0.N.apk` from the newest "Seamline for Android" release.
+2. Download `Seamline.apk` from the newest "Seamline for Android" release, or use the direct link
+   `https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline.apk`.
 3. On the phone, open the file and allow installing from this source when asked.
 
 A new build runs by itself when `android/` changes. To build by hand: **Actions** >

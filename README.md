@@ -1,5 +1,8 @@
 # Seamline (working name): resume and CV builder
 
+[![Download the Android app (APK)](https://img.shields.io/badge/Download-Android%20APK-3DDC84?logo=android&logoColor=white&style=for-the-badge)](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline.apk)
+&nbsp;[All versions](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases)
+
 Seamline is a resume and CV (curriculum vitae) builder for job seekers and researchers, made in Dhaka.
 Write once, then tailor your resume to any job post: Seamline reads the job description, scores how
 well your resume matches, and suggests honest edits without inventing experience. Academic users get
@@ -70,6 +73,9 @@ python scripts/check_contrast.py                            # colour contrast
 - `docs/design-system.md` colours, contrast results, type, components.
 
 ## Android app
+
+**[Download Seamline.apk](https://github.com/Junaid-Ahmed-Rupok/resume-builder/releases/latest/download/Seamline.apk)**
+(Android 7 or newer). On the phone, open the file and allow installing from this source when asked.
 
 `android/` holds the Android app. GitHub builds the APK and puts it on the **Releases** page
 (workflow `.github/workflows/android.yml`). See `android/README.md` for installing it, choosing the
