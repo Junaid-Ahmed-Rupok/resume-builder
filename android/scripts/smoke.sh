@@ -10,7 +10,9 @@ mkdir -p "$SHOTS"
 
 shot() { adb exec-out screencap -p > "$SHOTS/$1.png"; }
 
-# Tap the first thing on screen whose text or description is exactly $1.
+# Tap the first thing on screen whose text or description is exactly $1. The page inside
+# the app often isn't in the accessibility dump, so $2 and $3 give a fallback spot as a
+# share of the screen's width and height (measured on a Pixel 6).
 tap() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
@@ -26,6 +28,12 @@ for node in ET.parse(path).iter("node"):
         break
 PY
 )
+  if [ -z "$xy" ] && [ -n "${2:-}" ]; then
+    local size
+    size=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1)
+    xy=$(python3 -c "w,h=map(int,'$size'.split('x')); print(int(w*$2), int(h*$3))")
+    echo "Tapping \"$1\" at its usual spot ($xy)"
+  fi
   if [ -z "$xy" ]; then
     echo "::warning::Couldn't find \"$1\" on screen"
     return 1
@@ -38,11 +46,11 @@ adb install -r "$APK" || exit 1
 adb shell am start -W -n "$PKG/.MainActivity"
 sleep 15
 shot 1-home
-tap "Try the sample" && sleep 5
+tap "Try the sample" 0.218 0.331 && sleep 5
 shot 2-editor
-tap "Preview" && sleep 4
+tap "Preview" 0.833 0.14 && sleep 4
 shot 3-preview
-tap "Save PDF" && sleep 8
+tap "Save PDF" 0.79 0.083 && sleep 8
 shot 4-save-pdf
 adb shell input keyevent KEYCODE_BACK
 sleep 3
