@@ -6,3 +6,6 @@ __pycache__
 tools/tailwindcss*
 acceptance/out
 staticfiles
+android
+.github
+docs/screenshots
