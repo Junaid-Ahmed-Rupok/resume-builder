@@ -146,10 +146,12 @@ RATELIMIT_IP_META_KEY = env("RATELIMIT_IP_META_KEY", default="REMOTE_ADDR")
 
 # Background queue: SQLite-backed Huey, so no Redis and no polling of Neon
 # (polling would keep Neon awake and use up its free compute hours).
+HUEY_DB_PATH = Path(env("HUEY_DB_PATH", default=str(BASE_DIR / "data" / "huey.sqlite3")))
+HUEY_DB_PATH.parent.mkdir(parents=True, exist_ok=True)  # a fresh clone has no data/ folder yet
 HUEY = {
     "huey_class": "huey.SqliteHuey",
     "name": "resume",
-    "filename": env("HUEY_DB_PATH", default=str(BASE_DIR / "data" / "huey.sqlite3")),
+    "filename": str(HUEY_DB_PATH),
     "immediate": env.bool("HUEY_IMMEDIATE", default=False),
     "consumer": {"workers": env.int("PDF_WORKERS", default=1), "worker_type": "thread"},
 }
