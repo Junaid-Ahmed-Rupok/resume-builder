@@ -11,7 +11,7 @@ django-htmx==1.29.*      # HTMX helpers (live preview in Step 5)
 django-ratelimit==4.1.*  # rate limits for anonymous endpoints (Step 5)
 bibtexparser==1.4.*      # BibTeX import (Step 7); 1.x is the stable line
 requests==2.*            # ORCID public API (Step 7)
-pdfminer.six==20*        # reads the text of an old resume (PDF)
+pdfminer.six==20260107   # reads the text of an old resume (PDF)
 python-docx==1.2.*      # Word (.docx) export for Premium
 django-storages[s3]==1.14.*  # Cloudflare R2 for files (S3-compatible)
 boto3==1.*               # R2 client for backups
