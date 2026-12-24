@@ -1,0 +1,48 @@
+{% load documents %}{# Bold (Premium): a coloured band on top, skills as tags. Same look as the offline apps. #}
+<link rel="stylesheet" href="/static/css/resume-print.css">
+<style>
+.doc--bold { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 10pt;  }
+.doc--bold .band { background: var(--accent, #E11D48); color: #fff; border-radius: 6pt; padding: 14pt 16pt 12pt; margin-bottom: 4pt; }
+.doc--bold .name { font-size: 24pt; font-weight: 700; letter-spacing: -0.015em; line-height: 1.08; }
+.doc--bold .headline { font-size: 12pt; font-weight: 600; margin-top: 3pt; }
+.doc--bold .contact { font-size: 8.8pt; margin-top: 7pt; }
+.doc--bold .section { margin-top: 11pt; }
+.doc--bold .sec-title { display: inline-block; font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent, #E11D48); background: var(--accent-soft, #FCE4E9); border-radius: 3pt; padding: 2pt 7pt; margin-bottom: 4pt; }
+.doc--bold .entry { margin-top: 6pt; }
+.doc--bold .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+.doc--bold .role { font-weight: 700; font-size: 10.4pt; }
+.doc--bold .org { color: #4B5563; }
+.doc--bold .org::before { content: "· "; }
+.doc--bold p.org::before { content: none; }
+.doc--bold .dates { font-size: 8.8pt; font-weight: 600; color: var(--accent, #E11D48); white-space: nowrap; }
+.doc--bold .bullets li::before { color: var(--accent, #E11D48); font-weight: 700; }
+.doc--bold .tagrow { display: flex; gap: 8pt; align-items: baseline; margin-top: 4pt; }
+.doc--bold .tagrow .label { width: 24%; flex: none; font-weight: 600; }
+.doc--bold .tags { display: flex; flex-wrap: wrap; gap: 3pt; }
+.doc--bold .tag { background: var(--accent-softer, #FDF1F4); border: 0.6pt solid var(--accent-soft, #FCE4E9); border-radius: 8pt; padding: 0.5pt 6pt; font-size: 9pt; }
+.doc--bold table.kv { width: 100%; border-collapse: collapse; }
+.doc--bold table.kv td { padding: 1.5pt 0; vertical-align: top; }
+.doc--bold table.kv td.k { width: 28%; font-weight: 600; } .doc--bold table.kv td.c { width: 3%; }
+</style>
+<article class="doc doc--bold" lang="{{ doc.lang|default:'en' }}"{{ doc.accent|accent_style }}>
+  <header class="band"><h1 class="name">{{ doc.basics.name }}</h1>
+    {% if doc.basics.headline %}<p class="headline">{{ doc.basics.headline }}</p>{% endif %}
+    <p class="contact">{% include "documents/_basics.html" with b=doc.basics %}</p></header>
+  {% if doc.basics.summary %}<section class="section"><h2 class="sec-title">{{ "Summary"|doclabel:doc.lang }}</h2><p>{{ doc.basics.summary }}</p></section>{% endif %}
+  {% if doc.experience %}<section class="section"><h2 class="sec-title">{{ "Experience"|doclabel:doc.lang }}</h2>
+    {% for e in doc.experience %}<div class="entry"><div class="row"><p><span class="role">{{ e.role }}</span>{% if e.company %} <span class="org">{{ e.company }}{% if e.location %}, {{ e.location }}{% endif %}</span>{% endif %}</p><p class="dates">{% docspan e.start e.end doc.lang %}</p></div>
+      {% if e.bullets %}<ul class="bullets">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}</div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.projects %}<section class="section"><h2 class="sec-title">{{ "Projects"|doclabel:doc.lang }}</h2>
+    {% for p in doc.projects %}<div class="entry"><div class="row"><p class="role">{{ p.name }}</p><p class="dates">{{ p.link }}</p></div>
+      {% if p.bullets %}<ul class="bullets">{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}</div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.education %}<section class="section"><h2 class="sec-title">{{ "Education"|doclabel:doc.lang }}</h2>
+    {% for e in doc.education %}<div class="entry"><div class="row"><p><span class="role">{{ e.degree }}</span>{% if e.school %} <span class="org">{{ e.school }}</span>{% endif %}</p><p class="dates">{% docspan e.start e.end doc.lang %}</p></div>{% if e.details %}<p class="org">{{ e.details }}</p>{% endif %}</div>{% endfor %}
+  </section>{% endif %}
+  {% if doc.skills or doc.languages %}<section class="section"><h2 class="sec-title">{{ "Skills"|doclabel:doc.lang }}</h2>
+    {% for s in doc.skills %}<div class="entry tagrow">{% if s.group %}<p class="label">{{ s.group }}</p>{% endif %}<p class="tags">{% for i in s.items %}<span class="tag">{{ i }}</span> {% endfor %}</p></div>{% endfor %}
+    {% if doc.languages %}<div class="entry tagrow"><p class="label">{{ "Languages"|doclabel:doc.lang }}</p><p class="tags">{% for i in doc.languages %}<span class="tag">{{ i }}</span> {% endfor %}</p></div>{% endif %}
+  </section>{% endif %}
+  {% if show_footer %}<p class="made-with">Made with {{ site_name|default:"Seamline" }}</p>{% endif %}
+</article>

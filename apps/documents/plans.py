@@ -6,7 +6,7 @@ and suggestions) is free to try. Premium adds unlimited tailored versions,
 more jobs, all templates, cover letters, program and professor tailoring,
 BibTeX/ORCID import, Word export and no footer.
 
-`is_premium` reads the subscription record that Step 9 (payments) writes.
+`is_premium` reads the Premium access record that apps.billing writes when a pass is paid for.
 """
 from __future__ import annotations
 

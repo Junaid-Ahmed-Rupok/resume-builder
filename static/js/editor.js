@@ -87,6 +87,8 @@
         tooNew: false,
         step: 0,
         tab: "edit",
+        side: "check",               // the right-hand panel: check | tailor
+        incoming: { text: "", busy: false, error: "", leftover: [] },
         rev: 0,
         saveState: "idle",          // idle | saving | saved | error
         saveMessage: "",
@@ -146,6 +148,8 @@
           // htmx starts listening on DOMContentLoaded; ask for the first preview after that.
           var first = function () { setTimeout(function () { self.refreshPreview(); }, 0); };
           if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", first); else first();
+          if (cfg.jobDescription) this.side = "tailor";
+          if (/[?&]import=1/.test(location.search) && this.docType !== "academic") this.$nextTick(function () { self.openImport(); });
           // Just signed up or signed in: move this browser's work into the account.
           if (this._autoClaim) this.claim();
           // Came from the landing page's "Try it on my resume": bring the job post along and check it.
@@ -156,6 +160,7 @@
                 sessionStorage.removeItem("seamline.jd");
                 this.tailor.jd = carried.slice(0, this.maxJd);
                 this.tab = "tailor";
+                this.side = "tailor";
                 setTimeout(function () { self.analyze(); }, 300);
               }
             } catch (e) { /* storage blocked */ }
@@ -198,6 +203,9 @@
         get sections() {
           var t = this.template;
           return this.schema.sections.filter(function (s) { return !s.templates || s.templates.indexOf(t) >= 0; });
+        },
+        get check() {
+          return this.doc && this.docType !== "academic" ? window.seamlineReview(this.doc) : { score: 0, items: [], good: [] };
         },
         get current() { return this.sections[Math.min(this.step, this.sections.length - 1)]; },
         visibleFields: function (fields) {
@@ -357,6 +365,11 @@
           this.refreshPreview();
           this.say("Template changed. Your text stays the same.");
         },
+        setAccent: function (colour) {
+          this.before();
+          this.doc.accent = colour;
+          this.changed();
+        },
         setPageSize: function (size) {
           this.pageSize = size;
           this.scheduleSave();
@@ -445,6 +458,31 @@
           this.rev++;
           this.changed();
           this.say("Sample restored", true);
+        },
+
+        openImport: function () { var d = document.getElementById("import-dialog"); if (d && !d.open) d.showModal(); },
+        closeImport: function () { document.getElementById("import-dialog").close(); },
+        importResume: function (file) {
+          var self = this, inc = this.incoming, body = new FormData();
+          if (inc.busy) return;
+          if (file) {
+            if (file.size > 4000000) { inc.error = "That file is over 4 MB. Copy the text out of it and paste it instead."; return; }
+            body.append("file", file);
+          } else if (inc.text.trim()) { body.append("text", inc.text); } else return;
+          inc.busy = true; inc.error = "";
+          this.post(this.urls.importResume, body).then(function (res) {
+            inc.busy = false;
+            if (!res.ok) { inc.error = res.j.error || "We couldn't read that. Try pasting the text."; return; }
+            self.before();
+            self.doc = self.normalise(res.j.doc);
+            self.isSample = false;
+            self.step = 0; self.tab = "edit"; self.side = "check";
+            inc.text = ""; inc.leftover = res.j.leftover || [];
+            self.rev++;
+            self.changed();
+            self.closeImport();
+            self.say("Your resume is in. Check each section.", true);
+          }).catch(function () { inc.busy = false; inc.error = "You seem to be offline. Try again when you're connected."; });
         },
 
         /* Accepted tailoring suggestions arrive here (Step 6). */

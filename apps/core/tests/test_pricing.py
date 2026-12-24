@@ -31,12 +31,13 @@ def test_pricing_page_guesses_region(client, db, headers, region):
     assert f"region: '{region}'" in html
 
 
-def test_pricing_states_the_footer_and_bd_coming_soon(client, db):
+def test_pricing_states_the_footer_and_every_price(client, db):
     html = client.get("/pricing/?region=bd").content.decode()
-    assert "Made with" in html and "৳99" in html and "৳799" in html and "Coming soon" in html
+    assert "Made with" in html and "৳99" in html and "৳799" in html
     assert "$12" in html and "$99" in html and "$3" in html and "$25" in html
 
 
+@override_settings(PAYMENTS_OPEN=False)
 def test_go_premium_is_disabled_until_payments_open(client, db):
     assert "Payments open very soon" in client.get("/pricing/").content.decode()
 
@@ -65,4 +66,10 @@ def test_premium_user_can_export_any_template(client, db):
 
 def test_template_gallery_marks_free_and_premium(client, db):
     html = client.get("/templates/").content.decode()
-    assert html.count(">Free<") == 3 and html.count(">Premium<") == 2
+    assert html.count(">Free<") == 3 and html.count(">Premium<") == 4
+
+
+@override_settings(PAYMENTS_OPEN=True, BKASH_NUMBER="01700000000", POLAR_PRODUCTS={}, POLAR_WEBHOOK_SECRET="")
+def test_only_regions_that_can_pay_get_a_button(client, db):
+    html = client.get("/pricing/?region=bd").content.decode()
+    assert "/premium/buy/month/?region=bd" in html and "/premium/buy/month/?region=high" not in html

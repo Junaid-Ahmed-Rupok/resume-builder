@@ -4,7 +4,7 @@
 <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"4..","swap":true,"error":false},{"code":"...","swap":false,"error":true}],"includeIndicatorStyles":false}'>{% endblock %}
 {% block body %}
 {{ editor_config|json_script:"editor-config" }}
-<div x-data="editor" x-cloak class="flex min-h-screen flex-col">
+<div x-data="editor" x-cloak class="flex min-h-screen flex-col bg-white">
 
   {# ---------- Top bar ---------- #}
   <header class="sticky top-0 z-30 border-b border-ink-200 bg-white">
@@ -28,11 +28,6 @@
       <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
         <button type="button" class="btn btn-sm text-ink-700 hover:bg-ink-50 disabled:opacity-40" @click="undo()" :disabled="!undoStack.length" title="Undo (Ctrl+Z)">{% icon "rotate-ccw" "size-4" %}<span class="sr-only sm:not-sr-only">Undo</span></button>
         <button type="button" class="btn btn-sm hidden text-ink-700 hover:bg-ink-50 disabled:opacity-40 sm:inline-flex" @click="redo()" :disabled="!redoStack.length" title="Redo (Ctrl+Shift+Z)">{% icon "rotate-ccw" "size-4 -scale-x-100" %}Redo</button>
-        <label class="hidden items-center gap-2 text-sm md:flex"><span class="text-ink-700">Template</span>
-          <select class="rounded-md border border-ink-500 bg-white px-2 py-1.5 text-sm" :value="template" @change="setTemplate($event.target.value)">
-            {% for key, label in templates %}<option value="{{ key }}">{{ label }}{% if key in locked %} (Premium){% endif %}</option>{% endfor %}
-          </select>
-        </label>
         <label class="hidden items-center gap-2 text-sm lg:flex"><span class="text-ink-700">Page language</span>
           <select class="rounded-md border border-ink-500 bg-white px-2 py-1.5 text-sm" :value="doc && doc.lang" @change="doc.lang = $event.target.value; changed()" title="Headings, dates and numbers on the page">
             <option value="en">English</option><option value="bn" lang="bn">বাংলা</option>
@@ -76,7 +71,7 @@
     <div role="tablist" aria-label="Editor views" class="grid grid-cols-3 border-t border-ink-200 text-sm font-semibold lg:hidden">
       <button type="button" role="tab" :aria-selected="tab === 'edit'" class="py-2.5" :class="tab === 'edit' ? 'border-b-2 border-primary-600 text-primary-800' : 'text-ink-700'" @click="tab = 'edit'">Edit</button>
       <button type="button" role="tab" :aria-selected="tab === 'preview'" class="py-2.5" :class="tab === 'preview' ? 'border-b-2 border-primary-600 text-primary-800' : 'text-ink-700'" @click="tab = 'preview'; $dispatch('seamline:tab')">Preview</button>
-      <button type="button" role="tab" :aria-selected="tab === 'tailor'" class="py-2.5" :class="tab === 'tailor' ? 'border-b-2 border-primary-600 text-primary-800' : 'text-ink-700'" @click="tab = 'tailor'">Tailor</button>
+      <button type="button" role="tab" :aria-selected="tab === 'tailor'" class="py-2.5" :class="tab === 'tailor' ? 'border-b-2 border-primary-600 text-primary-800' : 'text-ink-700'" @click="tab = 'tailor'">{% if doc_type == 'academic' %}Tailor{% else %}Improve{% endif %}</button>
     </div>
   </header>
 
@@ -84,7 +79,7 @@
     Your saved copy was made by a newer version of this site. Reload the page to see it. Until then you're seeing a sample.
   </div>
 
-  <main id="main" class="grid flex-1 lg:grid-cols-[minmax(340px,420px)_1fr_minmax(320px,380px)]">
+  <main id="main" class="grid flex-1 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(320px,420px)_minmax(0,1fr)_minmax(300px,380px)]">
 
     {# ---------- Left: form ---------- #}
     <section aria-label="Edit" class="border-r border-ink-200 bg-white" :class="tab === 'edit' ? 'block' : 'hidden lg:block'">
@@ -107,8 +102,15 @@
       </nav>
 
       <div x-show="isSample" class="m-4 mb-0 rounded-lg bg-primary-50 p-3 text-sm text-primary-900">
-        <p>This is a sample {% if doc_type == 'academic' %}CV{% else %}resume{% endif %}. Type over it to make it yours, or start from a blank page.</p>
-        <button type="button" class="btn-ghost btn-sm mt-2" @click="startBlank()">{% icon "file-text" "size-4" %}Start blank</button>
+        <p>This is a sample {% if doc_type == 'academic' %}CV{% else %}resume{% endif %}. Type over it, {% if doc_type != 'academic' %}bring in your own, {% endif %}or start from a blank page.</p>
+        <div class="mt-3 flex flex-wrap gap-2">{% if doc_type != 'academic' %}<button type="button" class="btn-primary btn-sm" @click="openImport()">{% icon "upload" "size-4" %}Bring in my old resume</button>{% endif %}
+        <button type="button" class="btn-ghost btn-sm" @click="startBlank()">{% icon "file-text" "size-4" %}Start blank</button></div>
+      </div>
+
+      <div x-show="incoming.leftover.length" class="m-4 mb-0 rounded-md bg-weak-bg p-3 text-sm text-weak-fg">
+        <p class="font-semibold">We couldn't place these lines</p><p class="mt-0.5">Copy anything you need into the right section.</p>
+        <ul class="mt-2 max-h-40 list-disc overflow-y-auto pl-5"><template x-for="(l, n) in incoming.leftover" :key="n"><li x-text="l"></li></template></ul>
+        <button type="button" class="mt-2 font-semibold underline" @click="incoming.leftover = []">I've got what I need</button>
       </div>
 
       <template x-if="doc && current">
@@ -198,18 +200,27 @@
             <button type="button" class="btn-primary btn-sm" x-show="step === sections.length - 1" @click="downloadOpen = true; window.scrollTo(0, 0)">{% icon "download" "size-4" %}Download PDF</button>
           </div>
           <p class="text-center text-xs text-ink-700" x-show="!isSample">
-            <button type="button" class="underline" @click="useSample()">Show the sample again</button>
+            {% if doc_type != 'academic' %}<button type="button" class="py-2 underline" @click="openImport()">Bring in an old resume</button> <span aria-hidden="true" class="px-1">or</span> {% endif %}<button type="button" class="py-2 underline" @click="useSample()">show the sample again</button>
           </p>
         </div>
       </template>
     </section>
 
     {# ---------- Middle: live preview, rendered by the server with the PDF's own template ---------- #}
-    <section aria-label="Preview" class="bg-ink-100 px-3 py-6 sm:px-6" :class="tab === 'preview' ? 'block' : 'hidden lg:block'">
+    <section aria-label="Preview" class="desk px-3 py-5 sm:px-6" :class="tab === 'preview' ? 'block' : 'hidden lg:block'">
       <div class="mx-auto max-w-[840px]">
-        <div class="mb-3 flex items-center justify-between text-xs text-ink-700">
-          <span class="flex items-center gap-1">{% icon "eye" "size-3.5" %}Live preview</span>
-          <span>Dashed lines show where pages end</span>
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 text-white">
+          {% if templates|length > 1 %}
+          <div role="radiogroup" aria-label="Template" class="flex max-w-full gap-2 overflow-x-auto p-1">
+            {% for key, label in templates %}<button type="button" role="radio" :aria-checked="template === '{{ key }}'" @click="setTemplate('{{ key }}')" class="w-15 shrink-0 text-center text-[11px]" title="{{ label }}{% if key in locked %} (Premium to download){% endif %}">
+              <span class="relative block overflow-hidden rounded-sm bg-white ring-2 transition-transform duration-200" :class="template === '{{ key }}' ? 'ring-marigold-400 -translate-y-1' : 'ring-transparent opacity-70 hover:opacity-100'"><img src="/static/img/templates/{{ key }}-thumb.webp" alt="" width="120" height="170" loading="lazy">{% if key in locked %}<span class="absolute bottom-0.5 right-0.5 rounded-sm bg-marigold-400 p-0.5 text-primary-950">{% icon "star" "size-2.5" label="Premium" %}</span>{% endif %}</span>
+              <span class="mt-1 block truncate" :class="template === '{{ key }}' ? 'text-white' : 'text-primary-200'">{{ label }}</span></button>{% endfor %}
+          </div>
+          <div role="radiogroup" aria-label="Colour" class="flex items-center gap-1.5 pb-1">
+            <button type="button" role="radio" :aria-checked="!doc || !doc.accent" @click="setAccent('')" class="rounded-full px-2 py-1 text-[11px]" :class="!doc || !doc.accent ? 'bg-white text-primary-950' : 'text-primary-200 hover:text-white'">Original</button>
+            <template x-for="(c, i) in schema.accents" :key="c"><button type="button" role="radio" :aria-checked="doc && doc.accent === c" :aria-label="'Colour ' + (i + 1)" @click="setAccent(c)" class="size-6 rounded-full ring-2 ring-offset-2 ring-offset-primary-950" :class="doc && doc.accent === c ? 'ring-marigold-400' : 'ring-white/40 hover:ring-white'" :style="'background:' + c"></button></template>
+          </div>
+          {% else %}<span class="text-xs text-primary-200">Dashed lines show where pages end</span>{% endif %}
         </div>
         <div id="preview-box" class="w-full">
           <div class="mx-auto overflow-hidden">
@@ -223,9 +234,45 @@
 
     {# ---------- Right: tailor panel ---------- #}
     <aside aria-label="{% if doc_type == 'academic' %}Tailor to a program or professor{% else %}Tailor to a job{% endif %}" class="border-l border-ink-200 bg-white" :class="tab === 'tailor' ? 'block' : 'hidden lg:block'">
-      {% if doc_type == 'academic' %}{% include "tailoring/_program_panel.html" %}{% else %}{% include "tailoring/_panel.html" %}{% endif %}
+      {% if doc_type == 'academic' %}{% include "tailoring/_program_panel.html" %}{% else %}
+      <div role="tablist" aria-label="Improve" class="grid grid-cols-2 border-b border-ink-200 text-sm font-semibold">
+        <button type="button" role="tab" :aria-selected="side === 'check'" @click="side = 'check'" class="py-3.5" :class="side === 'check' ? 'shadow-[inset_0_-3px] shadow-marigold-400' : 'text-ink-700 hover:bg-ink-50'">Resume check <span class="tabular-nums text-ink-700" x-text="check.score"></span></button>
+        <button type="button" role="tab" :aria-selected="side === 'tailor'" @click="side = 'tailor'" class="py-3.5" :class="side === 'tailor' ? 'shadow-[inset_0_-3px] shadow-marigold-400' : 'text-ink-700 hover:bg-ink-50'">Fit to a job</button>
+      </div>
+      <div x-show="side === 'check'" class="p-5">
+        <canvas class="weave" :data-score="check.score" role="img" aria-label="Threads that straighten as your resume improves"></canvas>
+        <p class="mt-3 flex items-baseline gap-2"><span class="font-display text-5xl font-bold tabular-nums" x-text="check.score"></span><span class="text-sm text-ink-700">out of 100</span></p>
+        <p class="mt-1 text-sm text-ink-700" x-text="check.items.length ? (isSample ? 'This is the sample. Bring in your own to see how it does.' : 'Fix these first, biggest gain at the top.') : 'Nothing left to fix here. Now fit it to a job.'"></p>
+        <ol class="mt-5 divide-y divide-ink-200 border-y border-ink-200" x-show="check.items.length">
+          <template x-for="item in check.items" :key="item.text"><li><button type="button" class="group flex w-full items-start gap-3 py-3 text-left" @click="goToSection(item.section)">
+            <span class="mt-0.5 shrink-0 rounded-sm bg-marigold-200 px-1.5 text-xs font-bold tabular-nums text-primary-950" x-text="'+' + item.cost"></span>
+            <span><span class="block text-sm font-semibold group-hover:underline" x-text="item.text"></span><span class="block text-sm text-ink-700" x-text="item.why"></span></span></button></li></template>
+        </ol>
+        <ul class="mt-5 space-y-2 text-sm text-ink-700"><template x-for="g in check.good" :key="g"><li class="flex gap-2">{% icon "check" "size-4 mt-0.5 shrink-0 text-accent-700" %}<span x-text="g"></span></li></template></ul>
+        <button type="button" class="btn-primary mt-6 w-full" @click="side = 'tailor'">{% icon "target" "size-4" %}Fit it to a job</button>
+        <p class="mt-3 text-xs text-ink-700">Our own checklist, worked out in your browser. It isn't a score any employer uses.</p>
+      </div>
+      <div x-show="side === 'tailor'">{% include "tailoring/_panel.html" %}</div>
+      {% endif %}
     </aside>
   </main>
+
+  {% if doc_type != 'academic' %}
+  <dialog id="import-dialog" class="m-auto w-[min(92vw,38rem)] rounded-md p-0 shadow-lift backdrop:bg-primary-950/70" aria-labelledby="import-title" @close="incoming.error = ''">
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4"><h2 id="import-title" class="text-2xl font-bold">Bring in your old resume</h2>
+        <button type="button" class="rounded p-2 hover:bg-ink-100" @click="closeImport()">{% icon "x" "size-5" label="Close" %}</button></div>
+      <p class="mt-1 text-sm text-ink-700">We read it, fill in the boxes and forget the file. It replaces what's in the editor now; Undo brings that back.</p>
+      <label class="mt-5 flex cursor-pointer flex-col items-center rounded-md border-2 border-dashed border-primary-300 bg-primary-50 px-4 py-9 text-center has-[:focus-visible]:outline-2" @dragover.prevent @drop.prevent="importResume($event.dataTransfer.files[0])">
+        <input type="file" class="sr-only" accept=".pdf,.docx,.txt,application/pdf" @change="importResume($event.target.files[0]); $event.target.value = ''">
+        {% icon "upload" "size-7 text-primary-700" %}<span class="mt-3 font-semibold text-primary-800" x-text="incoming.busy ? 'Reading your resume…' : 'Choose a file or drop it here'"></span><span class="mt-1 text-sm text-ink-700">PDF or Word (.docx), up to 4 MB</span></label>
+      <label class="label mt-5" for="import-text">Or paste the text</label>
+      <textarea id="import-text" rows="5" class="input text-sm" x-model="incoming.text"></textarea>
+      <p x-show="incoming.error" role="alert" class="mt-3 flex items-start gap-2 text-sm text-miss-fg">{% icon "circle-alert" "size-4 mt-0.5 shrink-0" %}<span x-text="incoming.error"></span></p>
+      <button type="button" class="btn-primary mt-4 w-full" :disabled="incoming.busy || !incoming.text.trim()" :class="!incoming.text.trim() && 'opacity-50'" @click="importResume()">Use this text</button>
+    </div>
+  </dialog>
+  {% endif %}
 
   {# Undo toast #}
   <div x-show="toast" x-transition class="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4" role="status" aria-live="polite">
@@ -252,6 +299,8 @@
 {% endblock %}
 {% block scripts %}
 <script src="{% static 'vendor/htmx-2.0.4.min.js' %}" defer></script>
+<script src="{% static 'js/loom.js' %}" defer></script>
+<script src="{% static 'js/review.js' %}" defer></script>
 <script src="{% static 'js/editor.js' %}" defer></script>
 <script src="{% static 'vendor/alpine-3.14.9.min.js' %}" defer></script>
 {% endblock %}

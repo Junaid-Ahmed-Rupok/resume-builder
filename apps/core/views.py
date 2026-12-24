@@ -1,9 +1,11 @@
+import json
+
 from django.conf import settings
 from django.db import connection
 from django.http import JsonResponse
 from django.shortcuts import render
 
-from .content import FAQ, TEMPLATES
+from .content import COMPARE_CHECKED, FAQ, LOOM_JOBS, LOOM_ROWS, TEMPLATES
 
 DEMO_BIBTEX = """@article{jahan2026amortized,
   author  = {Jahan, Nusrat and Chowdhury, Tanvir},
@@ -23,7 +25,22 @@ DEMO_BIBTEX = """@article{jahan2026amortized,
 }"""
 
 
+def _loom_rows():
+    """The first job's rows, drawn by the server so the hero is complete before any script runs."""
+    from django.utils.html import escape
+    from django.utils.safestring import mark_safe
+
+    rows = LOOM_JOBS[0]["rows"]
+
+    def marked(text):
+        parts = escape(text).split("*")
+        return mark_safe("".join(f"<mark>{p}</mark>" if i % 2 else p for i, p in enumerate(parts)))  # noqa: S308 - our own copy, escaped
+
+    return [{"key": key, "cls": cls, "html": marked(rows[key])} for key, cls in LOOM_ROWS]
+
+
 def home(request):
+    from .pricing import PRICES, detect_region
     from apps.scholar.bibtex import parse_bibtex
     from apps.scholar.cite import format_reference, to_html
     from apps.tailoring.views import DEMO_JD, demo_context
@@ -37,6 +54,8 @@ def home(request):
     demos = cache.get_or_set("landing:demos:v1", build, 3600)  # same sample every time, so work it out once
     return render(request, "core/landing.html", {
         "demo_jd": DEMO_JD, "demo_bibtex": DEMO_BIBTEX, **demos,
+        "loom_rows": _loom_rows(), "loom_jobs": LOOM_JOBS, "loom_json": json.dumps(LOOM_JOBS, ensure_ascii=False),
+        "loom_price": PRICES[detect_region(request)], "compare_checked": COMPARE_CHECKED,
         "templates": TEMPLATES, "faq": [(q, a.format(site=settings.SITE_NAME)) for q, a in FAQ],
     })
 
@@ -106,7 +125,7 @@ def delete_account(request):
 def pricing(request):
     from apps.documents.plans import is_premium
 
-    from .pricing import FREE_FEATURES, PREMIUM_FEATURES, PRICES, detect_region
+    from .pricing import FREE_FEATURES, PLANS, PREMIUM_FEATURES, PRICES, detect_region
 
     site = settings.SITE_NAME
     region = detect_region(request)
@@ -117,7 +136,9 @@ def pricing(request):
         "free": [f.format(site=site) for f in FREE_FEATURES],
         "premium_features": PREMIUM_FEATURES,
         "is_premium": is_premium(request.user),
-        "payments_open": getattr(settings, "PAYMENTS_OPEN", False),
+        "plans": {k: {**p, "prices": [{"region": r, "price": x.amount(k)} for r, x in PRICES.items()]}
+                  for k, p in PLANS.items()},
+        "regions": [{"region": r, "on_sale": p.available} for r, p in PRICES.items()],
     })
 
 
@@ -137,7 +158,7 @@ def template_gallery(request):
 
 def _legal_ctx(active):
     return {"active": active, "contact": settings.CONTACT_EMAIL, "legal_name": settings.LEGAL_NAME,
-            "updated": settings.LEGAL_UPDATED, "keep_minutes": settings.EXPORT_KEEP_MINUTES}
+            "updated": settings.LEGAL_UPDATED, "keep_minutes": settings.EXPORT_KEEP_MINUTES, "hosting_name": settings.HOSTING_NAME}
 
 
 def why(request):

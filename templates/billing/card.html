@@ -1,0 +1,14 @@
+{% extends "layout.html" %}{% load ui i18n %}
+{% block title %}Get Premium · {{ SITE_NAME }}{% endblock %}
+{% block page_head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<div class="container-page max-w-2xl py-14">
+  <h1 class="display text-4xl sm:text-5xl">{{ plan_info.name }}, {{ price }}</h1>
+  <p class="mt-4 text-lg text-ink-700">You'll pay on the page of Polar, our payment partner. They add sales tax where the law asks for it, show you the total first, and email your receipt. Your card is charged once.</p>
+  <p class="mt-4 text-ink-700">Premium goes to the account <strong class="text-ink-900">{{ user.email }}</strong>.</p>
+  <form method="post" class="mt-8 flex flex-wrap gap-3">{% csrf_token %}<input type="hidden" name="region" value="{{ region }}">
+    <button class="btn-primary min-h-13 px-7 text-base">Continue to payment</button>
+    <a href="{% url 'pricing' %}?region={{ region }}" class="btn-ghost min-h-13">Back to pricing</a>
+  </form>
+</div>
+{% endblock %}

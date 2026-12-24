@@ -10,4 +10,4 @@ def in_app(request):
 
 
 def site(request):
-    return {"SITE_NAME": settings.SITE_NAME, "IN_APP": in_app(request)}
+    return {"SITE_NAME": settings.SITE_NAME, "CONTACT_EMAIL": settings.CONTACT_EMAIL, "IN_APP": in_app(request)}

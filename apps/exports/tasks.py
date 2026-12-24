@@ -44,6 +44,10 @@ def run_export(job_id: str) -> None:
 
 @db_periodic_task(crontab(minute="*/15"))
 def delete_old_exports() -> int:
+    return clear_old_exports()
+
+
+def clear_old_exports() -> int:
     from .models import ExportJob
 
     cutoff = timezone.now() - timedelta(minutes=getattr(settings, "EXPORT_KEEP_MINUTES", 60))

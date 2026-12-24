@@ -1,0 +1,26 @@
+# Free hosting on Render.com: one web service, no card needed. Steps: docs/first-sale.md
+# The database is Neon's free plan (Render's own free database is deleted after 30 days).
+services:
+  - type: web
+    name: seamline
+    runtime: docker
+    plan: free
+    region: singapore        # the closest to Bangladesh
+    dockerCommand: bash deploy/start-one-server.sh
+    healthCheckPath: /livez
+    envVars:
+      - { key: DJANGO_SECRET_KEY, generateValue: true }
+      - { key: DJANGO_DEBUG, value: "False" }
+      - { key: HUEY_IMMEDIATE, value: "True" }          # free hosting has no background worker
+      - { key: TRUST_FORWARDED_FOR, value: "True" }
+      - { key: HOSTING_NAME, value: Render }            # shown on the privacy page
+      - { key: DATABASE_URL, sync: false }              # Render asks you for these
+      - { key: OWNER_LOGIN_EMAIL, sync: false }
+      - { key: OWNER_LOGIN_PASSWORD, sync: false }
+      - { key: CONTACT_EMAIL, sync: false }
+      - { key: LEGAL_NAME, sync: false }
+      - { key: LEGAL_UPDATED, sync: false }
+      - { key: PAYMENTS_OPEN, value: "False" }
+      - { key: BKASH_NUMBER, sync: false }
+      - { key: TELEGRAM_BOT_TOKEN, sync: false }
+      - { key: TELEGRAM_CHAT_ID, sync: false }

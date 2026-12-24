@@ -26,8 +26,11 @@
 .doc h1, .doc h2, .doc h3, .doc p, .doc ul { margin: 0; padding: 0; }
 .doc a { color: inherit; text-decoration: none; }
 .doc ul { list-style: none; }
-.doc .bullets li { position: relative; padding-left: 0.95em; margin-top: 0.18em; }
-.doc .bullets li::before { content: "•"; position: absolute; left: 0.1em; }
+/* Bullets hang with a negative indent, never with position or opacity: those make WeasyPrint draw the
+   text after everything else, and software that reads a PDF in drawing order (some applicant tracking
+   systems do) would then find every bullet at the end, away from its job. Tested in test_pdf.py. */
+.doc .bullets li { padding-left: 0.95em; text-indent: -0.85em; margin-top: 0.18em; }
+.doc .bullets li::before { content: "•"; display: inline-block; width: 0.85em; text-indent: 0; }
 
 /* Page-break rules (required by the acceptance test) */
 .doc .entry, .doc .bullets li, .doc .pub, .doc tr { break-inside: avoid; }

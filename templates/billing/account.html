@@ -1,0 +1,33 @@
+{% extends "layout.html" %}{% load ui i18n %}
+{% block title %}My Premium · {{ SITE_NAME }}{% endblock %}
+{% block page_head %}<meta name="robots" content="noindex">{% if waiting %}<meta http-equiv="refresh" content="60">{% endif %}{% endblock %}
+{% block main %}
+<div class="container-page max-w-3xl py-14">
+  {% if sub.confirmed %}
+  <h1 class="display text-4xl sm:text-5xl">{% translate "Premium is on" %}</h1>
+  <p class="mt-4 text-lg text-ink-700">Until <strong class="text-ink-900">{{ sub.premium_until|date:"j F Y" }}</strong>, {{ sub.days_left }} day{{ sub.days_left|pluralize }} from now. It ends by itself; there's nothing to cancel.</p>
+  {% elif waiting %}
+  <h1 class="display text-4xl sm:text-5xl">{% translate "Thank you. We're checking your payment" %}</h1>
+  <p class="mt-4 text-lg text-ink-700">{% if sub.is_active %}{% translate "Premium is already on, so carry on working. A person matches your TrxID with bKash, usually the same day, and your days start counting then." %}{% else %}{% translate "A person matches your TrxID with bKash, usually the same day. Premium switches on as soon as it matches. This page updates by itself." %}{% endif %}</p>
+  {% else %}
+  <h1 class="display text-4xl sm:text-5xl">{% translate "You're on the free plan" %}</h1>
+  <p class="mt-4 text-lg text-ink-700">{% if purchases %}If you've just paid by card, give it a minute and reload this page.{% else %}Premium adds a version for every job, all templates and Word files. If you've just paid by card, give it a minute and reload this page.{% endif %}</p>
+  {% endif %}
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href="{% url 'dashboard' %}" class="btn-primary">{% translate "My documents" %}</a>
+    <a href="{% url 'pricing' %}" class="btn-ghost">{% if sub.confirmed %}Add more time{% else %}{% translate "See pricing" %}{% endif %}</a>
+  </div>
+  {% if purchases %}
+  <h2 class="mt-14 text-xl font-bold">Payments</h2>
+  <ul class="mt-4 divide-y divide-ink-200 border-y border-ink-200 text-sm">
+    {% for p in purchases %}
+    <li class="flex flex-wrap items-baseline justify-between gap-2 py-4">
+      <span><strong class="font-semibold">{{ p.amount }}</strong> for {{ p.days }} days, {{ p.created|date:"j M Y" }}<span class="block text-ink-700">{{ p.get_method_display }}{% if p.reference %}, {{ p.reference }}{% endif %}</span></span>
+      <span class="chip {% if p.status == 'paid' %}bg-match-bg text-match-fg{% elif p.status == 'rejected' %}bg-miss-bg text-miss-fg{% else %}bg-weak-bg text-weak-fg{% endif %}">{% if p.status == "waiting" %}Being checked{% elif p.status == "paid" %}Paid{% elif p.status == "rejected" %}Not found at bKash{% else %}Refunded{% endif %}</span>
+      {% if p.status == "rejected" %}<p class="w-full text-ink-700">We couldn't find this TrxID. If you did pay, email <a class="underline" href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a> with a picture of bKash's message and we'll sort it out.</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endblock %}

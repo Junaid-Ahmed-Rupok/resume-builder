@@ -1,8 +1,4 @@
 {% load ui %}{# Tailor panel. Lives inside the editor's Alpine component, so it reads and edits `doc` directly. #}
-<div class="flex items-center justify-between border-b border-ink-200 px-4 py-3">
-  <h2 class="flex items-center gap-2 font-semibold">{% icon "target" "size-5 text-primary-700" %}Tailor to a job</h2>
-  {% if family|length > 1 %}<span class="text-xs text-ink-700">{{ family|length }} versions</span>{% endif %}
-</div>
 <div class="space-y-5 p-4">
   <div>
     <label class="label" for="jd">Job description</label>
@@ -25,16 +21,14 @@
         <p class="text-xs text-ink-700" x-show="tailor.result.title || tailor.result.company" x-text="[tailor.result.title, tailor.result.company].filter(Boolean).join(' · ')"></p>
         <div class="mt-1 flex items-end justify-between">
           <p class="text-sm font-semibold">Keyword match</p>
-          <p><span class="text-2xl font-bold tabular-nums" x-text="tailor.result.score"></span><span class="text-sm text-ink-700"> / 100</span>
+          <p><span class="font-display text-4xl font-bold tabular-nums" x-text="tailor.result.score"></span><span class="text-sm text-ink-700"> / 100</span>
             <template x-if="tailor.prevScore !== null && tailor.result.score !== tailor.prevScore">
               <span class="ml-2 chip" :class="tailor.result.score > tailor.prevScore ? 'bg-match-bg text-match-fg' : 'bg-miss-bg text-miss-fg'"
                     x-text="(tailor.result.score > tailor.prevScore ? '+' : '') + (tailor.result.score - tailor.prevScore)"></span>
             </template>
           </p>
         </div>
-        <div class="mt-2 h-2 rounded-full bg-ink-100" role="progressbar" aria-label="Keyword match" :aria-valuenow="tailor.result.score" aria-valuemin="0" aria-valuemax="100">
-          <div class="h-2 rounded-full bg-primary-600 transition-all" :style="'width:' + tailor.result.score + '%'"></div>
-        </div>
+        <canvas class="weave mt-2" :data-score="tailor.result.score" role="img" aria-label="Threads that straighten as the match gets better"></canvas>
         <dl class="mt-4 space-y-3 text-sm">
           <div x-show="keywordsBy('matched').length"><dt class="mb-1.5 font-medium text-ink-700">Matched (<span x-text="keywordsBy('matched').length"></span>)</dt>
             <dd class="flex flex-wrap gap-1.5"><template x-for="k in keywordsBy('matched')" :key="k.term"><span class="chip-match">{% icon "circle-check" "size-3.5" %}<span x-text="k.label"></span></span></template></dd></div>

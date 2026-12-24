@@ -24,7 +24,7 @@ _WORD_RE = re.compile(r"\b(" + "|".join(WORDS_BN) + r")\b", re.IGNORECASE)
 HEADINGS_BN = {
     "About": "পরিচিতি", "Profile": "প্রোফাইল", "Summary": "সারসংক্ষেপ", "Career Objective": "ক্যারিয়ারের লক্ষ্য",
     "Experience": "অভিজ্ঞতা", "Professional Experience": "পেশাগত অভিজ্ঞতা", "Employment History": "কর্মজীবন",
-    "Education": "শিক্ষা", "Academic Qualification": "শিক্ষাগত যোগ্যতা", "Skills": "দক্ষতা", "Projects": "প্রকল্প",
+    "Contact": "যোগাযোগ", "Education": "শিক্ষা", "Academic Qualification": "শিক্ষাগত যোগ্যতা", "Skills": "দক্ষতা", "Projects": "প্রকল্প",
     "Personal Details": "ব্যক্তিগত তথ্য", "References": "রেফারেন্স", "Languages": "ভাষা",
     "Research Interests": "গবেষণার আগ্রহ", "Publications": "প্রকাশনা", "Teaching": "শিক্ষকতা",
     "Academic Appointments": "একাডেমিক পদ", "Grants and Funding": "অনুদান ও অর্থায়ন",

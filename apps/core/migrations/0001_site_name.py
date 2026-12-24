@@ -6,7 +6,7 @@ from django.db import migrations
 
 def set_site(apps, schema_editor):
     Site = apps.get_model("sites", "Site")
-    domain = os.environ.get("SITE_DOMAIN", "localhost:8000")
+    domain = os.environ.get("SITE_DOMAIN") or os.environ.get("RENDER_EXTERNAL_HOSTNAME") or "localhost:8000"
     name = os.environ.get("SITE_NAME", "Seamline")
     Site.objects.update_or_create(pk=1, defaults={"domain": domain, "name": name})
 

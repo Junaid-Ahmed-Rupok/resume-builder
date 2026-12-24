@@ -6,13 +6,22 @@ name and domain are free before you buy anything (see "Name ideas" below).
 Source of truth: `static/src/input.css` (Tailwind CSS v4 `@theme` tokens and `@utility` components).
 Print documents use their own stylesheet: `static/css/resume-print.css` (WeasyPrint-only CSS).
 
+## The idea
+
+Seamline is a tailoring word, and the app comes from Dhaka: indigo dye, muslin and jamdani weaving. Loose
+threads gather, weave themselves into a resume, unravel, and weave it again for another job. The same threads
+show every score in the app: tangled at 0, straight at 100. That is the one bold thing; the rest stays quiet.
+
 ## Colour
 
 | Role | Token | Hex | Used for |
 |---|---|---|---|
-| Primary | `primary-600` | #4F46E5 | main buttons, progress bars, focus ring |
-| Primary dark | `primary-700` | #4338CA | links, headings on light backgrounds, button hover |
-| Primary tint | `primary-50` / `primary-800` | #EEF2FF / #3730A3 | selected tabs, info chips |
+| Primary | `primary-600` | #4338C9 | main buttons, focus ring |
+| Primary dark | `primary-700` | #352CA6 | links, button hover |
+| Primary tint | `primary-50` / `primary-800` | #F1F1FD / #28217F | selected tabs, info chips |
+| Vat | `primary-950` | #13103F | the loom (hero, closing band), the desk under the preview, Premium |
+| Marigold | `marigold-400` / `marigold-300` | #FFB627 / #FFCC5C | the one bright thread: what fits the job, and the main button on indigo |
+| Muslin | `muslin` | #F4F5FB | quiet sections |
 | Accent | `accent-700` | #0F766E | academic side, success ticks, accent buttons |
 | Accent tint | `accent-50` / `accent-800` | #F0FDFA / #115E59 | academic chips |
 | Text | `ink-900` / `ink-700` | #0F172A / #334155 | body / secondary text |
@@ -42,6 +51,7 @@ Run `python scripts/check_contrast.py` to re-check. Results:
 
 ## Type
 
+- Headings: Anek Latin and Anek Bangla (one family drawn for both scripts), self-hosted, `font-display`.
 - Screen: Inter (400, 500, 600, 700) and Noto Sans Bengali (400, 700), self-hosted `woff2` in
   `static/fonts/web/`. Bengali is loaded only for Bengali characters (`unicode-range`).
 - Print (PDF): Inter and Noto Sans Bengali for sans templates, Noto Serif and Noto Serif Bengali
@@ -63,9 +73,9 @@ Run `python scripts/check_contrast.py` to re-check. Results:
 
 ## Motion
 
-Two animations only: `animate-slide-in` (260 ms, content switching) and `animate-pop`
-(180 ms, confirmation chips). Colour and width transitions at 150 to 500 ms. All of it is
-switched off for people who set "reduce motion" on their device.
+- `static/js/loom.js`: the threads. They stop off screen and in hidden tabs, there's a Pause motion button, and
+  people who set "reduce motion" on their device get a still picture.
+- `animate-slide-in` and `animate-pop` for answers to a press. Nothing else moves by itself.
 
 ## Accessibility rules
 

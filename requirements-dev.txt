@@ -1,4 +1,4 @@
 -r requirements.txt
 pytest==8.*
 pytest-django==4.*
-pypdf==5.*               # used by the template acceptance test to count pages and check fonts
+pypdf==5.*               # tests: page counts, fonts and reading order of our PDFs

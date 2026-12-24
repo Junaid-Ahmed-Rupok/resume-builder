@@ -3,7 +3,7 @@
 <div class="container-page py-12 sm:py-16">
   <div class="mx-auto max-w-md auth">
     <div class="card p-6 sm:p-8">{% block content %}{% endblock %}</div>
-    <p class="mt-4 text-center text-xs text-ink-700">You never need an account to build or download a resume. An account saves it to the cloud and keeps your versions.</p>
+    <p class="mt-4 text-center text-xs text-ink-700">{% if "/premium/" in request.GET.next %}Premium is tied to an account, so it works on any device. Next: pay.{% else %}You never need an account to build or download a resume. An account saves it to the cloud and keeps your versions.{% endif %}</p>
   </div>
 </div>
 {% endblock %}

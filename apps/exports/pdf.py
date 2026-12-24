@@ -14,6 +14,8 @@ TEMPLATES = {
     "classic": "documents/classic.html",
     "minimal": "documents/minimal.html",
     "bd": "documents/bd.html",
+    "bold": "documents/bold.html",
+    "sidebar": "documents/sidebar.html",
     "academic": "documents/academic.html",
     "letter": "documents/letter.html",
 }

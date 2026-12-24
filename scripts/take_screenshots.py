@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 
 PAGES = [
     ("home", "/"),
+    ("editor", "/editor/"),
     ("pricing", "/pricing/"),
     ("why-us", "/why-us/"),
     ("examples", "/examples/"),
@@ -35,6 +36,7 @@ def main() -> None:
         page = browser.new_page(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
         for name, path in PAGES:
             page.goto(args.base.rstrip("/") + path, wait_until="networkidle")
+            page.wait_for_timeout(4500)  # let the threads finish weaving
             target = OUT / f"site-{name}.png"
             page.screenshot(path=str(target))
             print("saved", target)
