@@ -98,9 +98,16 @@ python scripts/check_contrast.py                            # colour contrast
   (the app isn't code-signed yet).
 
 Both apps carry the same offline builder: start a new resume or try the sample, fill in your
-details, pick a template (Modern, Classic, Minimal or Bangladesh), choose English or Bangla
-headings, and press **Save PDF**. **Back up** saves a copy of a resume as a file, and **Restore a
-backup** brings it back on any device.
+details, pick a template (Bold, Sidebar, Modern, Bangladesh, Classic or Minimal) and a colour, choose
+English or Bangla headings, and press **Save PDF**. **Back up** saves a copy of a resume as a file,
+and **Restore a backup** brings it back on any device.
+
+**Tailor to a job:** paste a job post and the app makes a copy of your CV for that role. It puts the
+bullets, projects and skills that fit the post first, uses the post's words for things you've already
+done, adds those skills to your summary, and shows a job match score before and after. Anything new
+(a skill you didn't list, the job title as your headline) is added only when you tick that it's true.
+Then press **Save PDF**. It uses the website's tailoring engine and skills list, runs on the device,
+and needs no internet or AI service.
 
 Where the code is:
 

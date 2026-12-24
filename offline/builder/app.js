@@ -8,6 +8,7 @@
   var R = window.SeamlineRender;
   var TEXT = window.SeamlineText;
   var SAMPLES = window.SeamlineSamples;
+  var T = window.SeamlineTailor;
   var MAX_PHOTO_PX = 480;
 
   // ------------------------------------------------------------ where we run
@@ -32,6 +33,7 @@
   var state = load();
   var t = TEXT[state.uiLang] || TEXT.en;
   var current = null;   // the resume being edited
+  var tailorState = null; // the "Tailor to a job" screen, when it's open
   var tab = "content";
   var saveTimer = null;
 
@@ -141,6 +143,7 @@
     saveSoon();
     updatePreview();
     drawStrength();
+    drawJobMatch();
     var s = document.getElementById("save-state");
     if (s) s.textContent = t.saved;
   }
@@ -151,9 +154,9 @@
 
   function show() {
     document.documentElement.lang = state.uiLang;
-    document.title = current ? (current.title || current.doc.basics.name || t.untitled) + " · Seamline" : "Seamline";
+    document.title = tailorState ? t.tailorTitle + " · Seamline" : current ? (current.title || current.doc.basics.name || t.untitled) + " · Seamline" : "Seamline";
     app.innerHTML = "";
-    app.appendChild(current ? editorScreen() : homeScreen());
+    app.appendChild(tailorState ? tailorScreen() : current ? editorScreen() : homeScreen());
     window.scrollTo(0, 0);
     updatePreview();
     fitThumbs();
@@ -193,7 +196,10 @@
           thumb(r.doc, r.template, r.accent, "card-thumb"),
           el("span", { class: "card-text" }, [
             el("span", { class: "card-title", text: name }),
-            el("span", { class: "chip", text: tplName(r.template) }),
+            el("span", { class: "chips" }, [
+              el("span", { class: "chip", text: tplName(r.template) }),
+              r.job ? el("span", { class: "chip job", text: t.jobMatch + " " + (r.job.score || 0) + "%" }) : null
+            ]),
             el("span", { class: "card-sub", text: t.edited + " " + when(r.updated) })
           ])
         ]),
@@ -230,6 +236,11 @@
       ]),
       el("main", { class: "home-main" }, [
         el("h2", { class: "section-title", text: t.startTitle }),
+        el("button", { type: "button", class: "tailor-banner", "aria-label": t.tailorTitle, onclick: function () { openTailor(null); } }, [
+          el("span", { class: "tb-ico", "aria-hidden": "true" }, [el("i")]),
+          el("span", { class: "tb-text" }, [el("span", { class: "tb-title", text: t.tailorTitle }), el("span", { class: "tb-desc", text: t.tailorDesc })]),
+          el("span", { class: "tb-go", "aria-hidden": "true", text: "→" })
+        ]),
         el("div", { class: "tiles" }, [
           tile(t.newResume, t.newResumeDesc, "+", "red", function () { openResume(addResume(blankDoc(), "", "bold", "#E11D48")); }),
           tile(t.trySample, t.trySampleDesc, "★", "violet", function () { openResume(addResume(clone(SAMPLES.industry), "", "bold", "#4338CA")); }),
@@ -348,6 +359,8 @@
     groupNo = 0;
     return el("div", { class: "form" }, [
       strengthMeter(),
+      current.job ? jobPanel() : el("button", { type: "button", class: "btn tailor-btn", "aria-label": t.tailorTitle, onclick: function () { openTailor(current.id); } },
+        [el("span", { class: "ico", "aria-hidden": "true", text: "◎" }), t.tailorTitle]),
       input(t.resumeTitle, current, "title", { wide: true, set: function (v) { current.title = v; var n = document.querySelector(".bar-name"); if (n) n.textContent = v || b.name || t.untitled; } }),
       group(t.secPersonal, true, [el("div", { class: "grid" }, [
         input(t.name, b, "name", { wide: true, autocomplete: "name" }),
@@ -496,6 +509,189 @@
     ]);
   }
 
+  // ------------------------------------------------------------ tailor to a job
+
+  var jobCache = {};
+  function jobAnalysis(r) {
+    if (!r.job || !r.job.text) return null;
+    if (!jobCache[r.id] || jobCache[r.id].text !== r.job.text) {
+      try { jobCache[r.id] = { text: r.job.text, a: T.analyze(r.job.text) }; } catch (e) { return null; }
+    }
+    return jobCache[r.id].a;
+  }
+
+  function jobPanel() {
+    var box = el("div", { class: "jobmatch", id: "jobmatch" });
+    drawJobMatch(box);
+    return box;
+  }
+
+  function drawJobMatch(box) {
+    box = box || document.getElementById("jobmatch");
+    if (!box || !current || !current.job) return;
+    var a = jobAnalysis(current), sc = a ? T.score(a, current.doc).score : (current.job.score || 0);
+    current.job.score = sc;
+    box.innerHTML = "";
+    box.appendChild(el("div", { class: "strength-head" }, [el("span", { text: t.jobMatchNow.replace("{x}", current.job.title || t.tailorUntitled) }), el("strong", { text: sc + "%" })]));
+    box.appendChild(el("div", { class: "meter", role: "progressbar", "aria-label": t.jobMatch, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(sc) }, [el("span", { style: "width:" + sc + "%" })]));
+    box.appendChild(el("button", { type: "button", class: "btn small light", onclick: function () { openTailor(current.id, current.job.text); } }, [t.tryAnother]));
+  }
+
+  function findResume(id) { return state.resumes.filter(function (x) { return x.id === id; })[0] || null; }
+
+  function openTailor(baseId, text) {
+    var base = baseId && findResume(baseId);
+    tailorState = { step: "input", baseId: base ? base.id : (state.resumes[0] ? state.resumes.slice().sort(function (a, b) { return b.updated - a.updated; })[0].id : "sample"),
+      text: text || "", from: current ? current.id : null };
+    current = null;
+    show();
+  }
+
+  function closeTailor() {
+    var back = tailorState && tailorState.step === "input" && tailorState.from ? findResume(tailorState.from) : null;
+    tailorState = null;
+    current = back;
+    show();
+  }
+
+  function makeTailored() {
+    var text = (tailorState.text || "").trim();
+    if (!text) { toast(t.tailorEmpty); return; }
+    var base = tailorState.baseId === "sample" ? { doc: SAMPLES.industry, template: "bold", accent: "#4338CA", title: "" } : findResume(tailorState.baseId);
+    if (!base) base = { doc: SAMPLES.industry, template: "bold", accent: "#4338CA", title: "" };
+    var p;
+    try { p = T.plan(normalise(base.doc), text); } catch (e) { toast(e && e.tooLong ? t.tailorTooLong : String(e && e.message || e)); return; }
+    if (!p.analysis.keywords.length) { toast(t.tailorNoSkills); return; }
+    var a = p.analysis;
+    var jobName = a.title && a.company ? t.tailorAt.replace("{title}", a.title).replace("{company}", a.company) : (a.title || a.company || t.tailorUntitled);
+    var built = T.build(p);
+    var r = addResume(built.doc, jobName, base.template, base.accent);
+    r.job = { title: jobName, text: text, before: p.before, score: built.score };
+    save();
+    tailorState = { step: "result", plan: p, id: r.id, baseId: tailorState.baseId, from: null };
+    show();
+  }
+
+  function rebuildTailored() {
+    var r = findResume(tailorState.id);
+    if (!r) return;
+    var b = T.build(tailorState.plan);
+    r.doc = normalise(b.doc);
+    r.job.score = b.score;
+    r.updated = Date.now();
+    save();
+    var n = document.getElementById("match-now"), m = document.getElementById("match-bar");
+    if (n) n.textContent = b.score + "%";
+    if (m) { m.style.width = b.score + "%"; m.parentNode.setAttribute("aria-valuenow", String(b.score)); }
+    var kw = document.getElementById("kw-box");
+    if (kw) kw.parentNode.replaceChild(keywordBox(b.results), kw);
+  }
+
+  function savePdfFor(r) {
+    if (!String(r.doc.basics.name || "").trim()) { tailorState = null; current = r; tab = "content"; show(); toast(t.nameMissing); return; }
+    current = r;
+    savePdf();
+  }
+
+  function highlight(text, spans) {
+    var kids = [], at = 0;
+    (spans || []).slice().sort(function (a, b) { return a[0] - b[0]; }).forEach(function (sp) {
+      if (sp[0] < at) return;
+      kids.push(text.slice(at, sp[0]));
+      kids.push(el("mark", { text: text.slice(sp[0], sp[1]) }));
+      at = sp[1];
+    });
+    kids.push(text.slice(at));
+    return el("q", { class: "quote" }, kids);
+  }
+
+  function keywordBox(results) {
+    var groups = [["matched", t.kwShown], ["weak", t.kwListed], ["missing", t.kwMissing]];
+    return el("section", { class: "t-card", id: "kw-box" }, [el("h2", { class: "pane-title", text: t.kwTitle })].concat(groups.map(function (g) {
+      var items = results.filter(function (r) { return r.status === g[0]; });
+      if (!items.length) return null;
+      return el("div", { class: "kw-group" }, [el("p", { class: "kw-label kw-" + g[0], text: g[1] + " · " + items.length }),
+        el("div", { class: "kw-chips" }, items.map(function (r) {
+          return el("span", { class: "kw kw-" + g[0] + (r.keyword.importance === "required" ? " req" : ""), text: r.keyword.label });
+        }))]);
+    })));
+  }
+
+  function tailorScreen() {
+    var bar = el("header", { class: "bar bar-edit" }, [
+      button(t.back, closeTailor, "btn ghost icon-only", "←"),
+      el("div", { class: "bar-title" }, [el("span", { class: "bar-name", text: t.tailorTitle })])
+    ]);
+    return el("div", { class: "tailor" }, [bar, el("main", { class: "tailor-main" }, [tailorState.step === "result" ? tailorResult() : tailorInput()])]);
+  }
+
+  function tailorInput() {
+    var sorted = state.resumes.slice().sort(function (a, b) { return b.updated - a.updated; });
+    var select = el("select", { id: "tailor-base", class: "input", onchange: function (e) { tailorState.baseId = e.target.value; } },
+      sorted.map(function (r) {
+        return el("option", { value: r.id, selected: tailorState.baseId === r.id ? true : null, text: r.title || r.doc.basics.name || t.untitled });
+      }).concat([el("option", { value: "sample", selected: tailorState.baseId === "sample" ? true : null, text: t.tailorSample })]));
+    var box = el("textarea", { id: "jd-text", class: "input jd", rows: 12, placeholder: t.tailorPlaceholder, spellcheck: "false" });
+    box.value = tailorState.text;
+    box.addEventListener("input", function () { tailorState.text = box.value; });
+    return el("div", { class: "form" }, [
+      el("section", { class: "t-hero" }, [el("h1", { text: t.tailorHeading }), el("p", { text: t.tailorIntro })]),
+      el("div", { class: "field" }, [el("label", { for: "tailor-base", text: t.tailorBase }), select]),
+      el("div", { class: "field" }, [el("label", { for: "jd-text", text: t.tailorPaste }), box]),
+      el("button", { type: "button", class: "btn hot big", "aria-label": t.tailorGo, onclick: makeTailored }, [el("span", { class: "ico", "aria-hidden": "true", text: "◎" }), t.tailorGo])
+    ]);
+  }
+
+  function tailorResult() {
+    var p = tailorState.plan, r = findResume(tailorState.id);
+    if (!r) { tailorState = null; return homeScreen(); }
+    var built = T.build(p);
+    var scoreCard = el("section", { class: "match-card" }, [
+      el("p", { class: "kicker", text: t.tailorFor.replace("{x}", r.job.title) }),
+      el("div", { class: "match-nums" }, [
+        el("div", { class: "mn before" }, [el("span", { text: t.matchBefore }), el("strong", { text: p.before + "%" })]),
+        el("span", { class: "mn-arrow", "aria-hidden": "true", text: "→" }),
+        el("div", { class: "mn now" }, [el("span", { text: t.matchAfter }), el("strong", { id: "match-now", text: built.score + "%" })])
+      ]),
+      el("div", { class: "meter", role: "progressbar", "aria-label": t.jobMatch, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(built.score) },
+        [el("span", { id: "match-bar", style: "width:" + built.score + "%" })]),
+      el("p", { class: "strength-tip", text: t.matchExplain }),
+      el("div", { class: "match-actions" }, [
+        button(t.savePdf, function () { savePdfFor(r); }, "btn hot", "⤓"),
+        button(t.openEditor, function () { tailorState = null; current = r; tab = "content"; show(); }, "btn light")
+      ])
+    ]);
+
+    var opts = p.options.map(function (o) {
+      var id = "opt-" + o.id;
+      var label = o.kind === "headline" ? t.optHeadline.replace("{x}", o.text)
+        : o.kind === "sibling" ? t.optSibling.replace("{x}", o.keyword) : t.optSkill.replace("{x}", o.keyword);
+      var cb = el("input", { type: "checkbox", id: id, checked: o.on ? true : null, onchange: function (e) { o.on = e.target.checked; rebuildTailored(); } });
+      return el("div", { class: "opt" }, [cb, el("label", { for: id }, [
+        el("span", { text: label }), o.importance === "required" ? el("span", { class: "req-tag", text: t.required }) : null,
+        o.kind === "sibling" ? highlight(o.text, o.spans) : null
+      ])]);
+    });
+
+    var changes = p.changes.map(function (c) {
+      if (c.kind === "order") return el("li", { text: c.path === "projects" ? t.chProjects : t.chOrder.replace("{x}", c.keyword) });
+      if (c.kind === "skills") return el("li", { text: t.chSkills });
+      if (c.kind === "summary") return el("li", {}, [t.chSummary, highlight(c.text, [])]);
+      return el("li", {}, [(c.kind === "wording" ? t.chWording : t.chEvidence).replace("{x}", c.keyword), highlight(c.text, c.spans)]);
+    });
+
+    return el("div", { class: "form" }, [
+      scoreCard,
+      opts.length ? el("section", { class: "t-card" }, [el("h2", { class: "pane-title", text: t.optTitle }), el("p", { class: "hint", text: t.optNote })].concat(opts)) : null,
+      el("section", { class: "t-card" }, [el("h2", { class: "pane-title", text: t.changesTitle }),
+        changes.length ? el("ul", { class: "changes" }, changes) : el("p", { class: "hint", text: t.chNone })]),
+      p.asks.length ? el("section", { class: "t-card" }, [el("h2", { class: "pane-title", text: t.asksTitle }), el("p", { class: "hint", text: t.asksNote }),
+        el("div", { class: "kw-chips" }, p.asks.map(function (x) { return el("span", { class: "kw kw-missing" + (x.importance === "required" ? " req" : ""), text: x.label }); }))]) : null,
+      keywordBox(built.results),
+      el("div", { class: "center-row" }, [button(t.tryAnother, function () { openTailor(tailorState.baseId === "sample" ? null : tailorState.baseId); }, "btn ghost")])
+    ]);
+  }
+
   // ------------------------------------------------------------ preview and PDF
 
   function docHtml() { return R.render(current.doc, current.template, current.accent || ""); }
@@ -593,6 +789,7 @@
 
   // Android's back button: leave the editor first.
   window.seamlineBack = function () {
+    if (tailorState) { closeTailor(); return true; }
     if (current) { closeResume(); return true; }
     return false;
   };

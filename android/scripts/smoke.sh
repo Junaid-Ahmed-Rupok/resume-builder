@@ -69,7 +69,7 @@ adb install -r "$APK" || exit 1
 adb shell am start -W -n "$PKG/.MainActivity"
 sleep 15
 shot 1-home
-tap "Try the sample" 0.737 0.734 && sleep 5
+tap "Try the sample" 0.737 0.859 && sleep 5
 shot 2-editor
 tap "Preview" 0.818 0.158 && sleep 4
 shot 3-preview

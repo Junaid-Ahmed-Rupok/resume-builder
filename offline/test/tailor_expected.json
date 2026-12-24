@@ -1,0 +1,5958 @@
+{
+"jds": {
+"01_data_analyst.txt": "Data Analyst at Northwind Retail\n\nAbout Northwind\nNorthwind Retail is one of Bangladesh's fastest-growing retail chains, with an R&D lab in Dhaka.\n\nResponsibilities\n- Build and maintain dashboards in Power BI for regional managers and other stakeholders.\n- Write SQL queries against our PostgreSQL warehouse and clean messy sales data.\n- Run A/B testing on promotions and explain results to non-technical teams.\n- Support the go-to-market team with weekly KPI reporting.\n\nRequirements\n- Bachelor's degree in Statistics, Economics, Computer Science or a related field.\n- 2+ years of experience in data analysis.\n- Strong SQL and Python (pandas) skills.\n- Advanced Excel (pivot tables, VLOOKUP).\n- Excellent written and verbal communication.\n\nNice to have\n- Experience with Tableau, dbt, R, or Airflow.\n\nWhat we offer\n- Health insurance, a learning budget and a hybrid schedule.\n",
+"02_backend_python.txt": "Senior Backend Engineer (Python/Django) - Brightpath Logistics\n\nBrightpath Logistics is hiring a backend engineer to scale our delivery platform.\n\nWhat you'll do\n* Design and build REST APIs in Django and Django REST Framework.\n* Keep p95 latency under 200 ms for our tracking endpoints.\n* Run background jobs with Celery and Redis.\n* Own our PostgreSQL schema and write migrations.\n* Ship with Docker, GitHub Actions and AWS (ECS, S3, RDS).\n* Review code and mentor two junior engineers.\n\nRequirements\n- 4+ years with Python in production.\n- Solid understanding of data structures, system design and distributed systems.\n- Experience writing unit tests with pytest.\n- Comfortable on Linux and with Git.\n\nBonus\n- Kubernetes, Terraform or Go experience is a plus.\n",
+"03_frontend_react.txt": "Job Title: Frontend Developer\nCompany: Kite Learning\n\nWe build a reading app used by 300,000 students. Teams here react quickly to feedback from teachers.\n\nKey responsibilities\n- Build accessible, responsive interfaces with React and TypeScript.\n- Move our marketing site to Next.js and Tailwind CSS.\n- Write tests with Jest and Cypress.\n- Work closely with our designer in Figma.\n\nYou have\n- 2+ years building web apps with JavaScript, HTML and CSS.\n- Experience with REST APIs and GraphQL.\n- Knowledge of WCAG accessibility guidelines.\n- Good English communication skills.\n\nNice to have: Redux, React Native.\n",
+"04_registered_nurse.txt": "Registered Nurse - Medical Ward\nEvercare Hospital is looking for a compassionate Registered Nurse.\n\nDuties\n- Provide direct patient care for up to 8 patients per shift.\n- Monitor and record vital signs and escalate changes.\n- Administer medications safely and keep accurate clinical documentation in the EHR.\n- Triage new admissions and follow infection control procedures.\n- Write and update care plans with the medical team.\n\nRequirements\n- B.Sc. in Nursing and active BNMC registration (RN).\n- Current BLS certification; ACLS preferred.\n- Strong attention to detail and teamwork.\n- Fluent Bangla and English.\n",
+"05_secondary_teacher.txt": "English Teacher (IGCSE)\nSunbeams School, Dhaka\n\nThe role\nTeach English Language and Literature to Grades 8 to 10 following the Cambridge curriculum.\n- Prepare weekly lesson plans and schemes of work.\n- Use differentiated instruction for mixed-ability classes.\n- Set and mark formative and summative assessments.\n- Keep parents informed through parent-teacher meetings and Google Classroom.\n- Maintain strong classroom management.\n\nRequirements\n- BA or MA in English; a B.Ed is an advantage.\n- 3+ years teaching IGCSE or O Level English.\n- CELTA or TEFL certification preferred.\n- Excellent communication and time management.\n\nHow to apply\nSend your CV to the HR office before the deadline. Applications are not accepted by phone.\n",
+"06_digital_marketing.txt": "Digital Marketing Executive at Shajgoj\n\nAbout the role\nWe're growing our online beauty store and need someone who loves numbers and words.\n\nResponsibilities\n- Plan and run paid campaigns on Meta Ads and Google Ads.\n- Improve organic traffic through SEO and content marketing.\n- Track results in Google Analytics (GA4) and report weekly KPIs.\n- Write copy for email campaigns, product pages and social media.\n- Make quick visuals in Canva.\n\nQualifications\n- 1-3 years in digital marketing or social media marketing.\n- Strong copywriting in Bangla and English.\n- Comfortable with spreadsheets.\n\nNice to have\n- Experience with Mailchimp or HubSpot.\n",
+"07_accountant.txt": "Accounts Executive\nCompany: Meghna Agro Ltd.\n\nJob Responsibilities\n- Maintain the general ledger and prepare monthly financial statements under IFRS.\n- Prepare bank reconciliations and handle accounts payable and receivable.\n- Calculate VAT and income tax and support the annual external audit.\n- Process monthly payroll for 150 staff.\n- Prepare budgets and variance reports for management.\n\nEducational Requirements\n- Master's degree in Accounting or Finance; ACCA or Chartered Accountant (CA) part-qualified is a plus.\n\nExperience Requirements\n- At least 3 years in accounting.\n- Must be proficient in Tally ERP and Microsoft Excel.\n\nCompensation & Other Benefits\n- Provident fund, two festival bonuses, lunch facilities.\n",
+"08_supply_chain.txt": "Supply Chain Coordinator - Apex Garments, Gazipur\n\nRole overview\nCoordinate the flow of fabric and trims from suppliers to our production floor.\n\nKey responsibilities\n- Work with merchandising to plan procurement for each order.\n- Track inventory levels in SAP and flag shortages early.\n- Manage vendor relationships and negotiate lead times.\n- Coordinate import documentation, letters of credit and customs clearance with our C&F agent.\n- Prepare weekly logistics reports in Excel.\n\nRequirements\n- Bachelor's degree in Supply Chain Management, Business or Textile Engineering.\n- 2+ years in supply chain or procurement in the RMG sector.\n- Strong problem solving and negotiation skills.\n",
+"09_ml_engineer.txt": "Machine Learning Engineer, NLP\nBanglalink Digital is hiring an ML engineer to build Bangla language models for customer support.\n\nWhat you'll do\n- Train and fine-tune NLP models (transformers, large language models) in PyTorch.\n- Build data pipelines with Apache Spark and Airflow.\n- Deploy models with Docker and Kubernetes on AWS (MLOps).\n- Run experiments, track metrics and do A/B testing of model versions.\n\nRequirements\n- MSc or Ph.D. in Computer Science or a related field, or equivalent experience.\n- Strong Python and SQL.\n- Solid grasp of statistics, deep learning and machine learning fundamentals.\n\nNice to have\n- Publications at ACL, EMNLP or similar venues.\n- Experience with computer vision.\n",
+"10_hr_recruiter.txt": "HR Executive (Recruitment)\nPathao Ltd. is seeking an HR Executive to join our People team.\n\nJob description\n- Own end-to-end recruitment for tech and operations roles: sourcing candidates, screening and interviews.\n- Run onboarding for new joiners and keep records up to date in Workday.\n- Support payroll processing and employee relations cases.\n- Prepare monthly HR reports and dashboards for leadership.\n\nWhat we're looking for\n- Bachelor's degree in Business Administration (HRM) or related field; MBA preferred.\n- 2+ years of experience in recruitment.\n- Proficiency in MS Office.\n- Strong communication, time management and attention to detail.\n\nBenefits\n- Performance bonus, health insurance and weekly lunch with the team.\n",
+"demo_jd.txt": "Data Analyst at Northwind Retail\n\nAbout Northwind\nNorthwind Retail is one of Bangladesh's fastest-growing retail chains, with an R&D lab in Dhaka.\n\nResponsibilities\n- Build and maintain dashboards in Power BI for regional managers and other stakeholders.\n- Write SQL queries against our PostgreSQL warehouse and clean messy sales data.\n- Run A/B testing on promotions and explain results to non-technical teams.\n- Support the go-to-market team with weekly KPI reporting.\n\nRequirements\n- Bachelor's degree in Statistics, Economics, Computer Science or a related field.\n- 2+ years of experience in data analysis.\n- Strong SQL and Python (pandas) skills.\n- Advanced Excel (pivot tables, VLOOKUP).\n- Excellent written and verbal communication.\n\nNice to have\n- Experience with Tableau, dbt, R, or Airflow.\n\nWhat we offer\n- Health insurance, a learning budget and a hybrid schedule.\n"
+},
+"resumes": {
+"DEV_RESUME": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Tanvir Hasan",
+"headline": "Backend Developer",
+"summary": "Backend developer who likes boring, reliable systems."
+},
+"experience": [
+{
+"role": "Software Engineer",
+"company": "Shohoj Pay",
+"start": "2022",
+"end": "Present",
+"bullets": [
+"Built REST endpoints with Django and Postgres for an order system handling 50,000 orders a day.",
+"Wrote pytest suites that raised coverage from 40% to 85%.",
+"Set up Docker images and a CI pipeline on GitLab.",
+"Mentored two interns through their first production releases."
+]
+}
+],
+"education": [
+{
+"degree": "B.Sc. in Computer Science and Engineering",
+"school": "BUET",
+"end": "2021"
+}
+],
+"skills": [
+{
+"group": "Backend",
+"items": [
+"Python",
+"Django",
+"PostgreSQL",
+"Redis",
+"Docker",
+"Linux",
+"AWS"
+]
+}
+]
+},
+"NURSE_RESUME": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Nusrat Jahan",
+"headline": "Staff Nurse"
+},
+"experience": [
+{
+"role": "Staff Nurse",
+"company": "City General Hospital",
+"bullets": [
+"Cared for 6 to 8 patients per shift on a 30-bed surgical ward.",
+"Recorded vitals every four hours and escalated warning signs to doctors.",
+"Gave medications and kept charts up to date in the hospital EMR."
+]
+}
+],
+"education": [
+{
+"degree": "B.Sc. in Nursing",
+"school": "Dhaka Nursing College",
+"end": "2020"
+}
+],
+"skills": [
+{
+"group": "Clinical",
+"items": [
+"BLS",
+"Infection control",
+"Teamwork"
+]
+}
+],
+"languages": [
+"Bangla (native)",
+"English (fluent)"
+]
+},
+"TEACHER_RESUME": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Farhana Akter",
+"headline": "English Teacher"
+},
+"experience": [
+{
+"role": "English Teacher",
+"company": "Green Valley School",
+"bullets": [
+"Planned and taught weekly lessons for O Level English to classes of 35.",
+"Marked mock exams and gave written feedback to each student.",
+"Ran monthly parent meetings for Grade 9."
+]
+}
+],
+"education": [
+{
+"degree": "BA in English",
+"school": "Jahangirnagar University"
+},
+{
+"degree": "B.Ed",
+"school": "Government Teachers' Training College"
+}
+],
+"skills": [
+{
+"group": "Teaching",
+"items": [
+"Classroom management",
+"Google Classroom"
+]
+}
+]
+}
+},
+"cases": [
+{
+"jd": "01_data_analyst.txt",
+"resume": "DEV_RESUME",
+"title": "Data Analyst",
+"company": "Northwind Retail",
+"keywords": [
+[
+"sql",
+2.14,
+"required",
+"SQL"
+],
+[
+"data-analysis",
+1.56,
+"required",
+"data analysis"
+],
+[
+"pandas",
+1.56,
+"required",
+"pandas"
+],
+[
+"python",
+1.56,
+"required",
+"Python"
+],
+[
+"microsoft-excel",
+1.3,
+"required",
+"Advanced Excel"
+],
+[
+"statistics",
+1.3,
+"required",
+"Statistics"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"a-b-testing",
+1.0,
+"normal",
+"A/B testing"
+],
+[
+"data-visualization",
+1.0,
+"normal",
+"dashboards"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"KPI reporting"
+],
+[
+"postgresql",
+1.0,
+"normal",
+"PostgreSQL"
+],
+[
+"power-bi",
+1.0,
+"normal",
+"Power BI"
+],
+[
+"communication",
+0.78,
+"required",
+"written and verbal communication"
+],
+[
+"airflow",
+0.6,
+"preferred",
+"Airflow"
+],
+[
+"dbt",
+0.6,
+"preferred",
+"dbt"
+],
+[
+"r-lang",
+0.6,
+"preferred",
+"R"
+],
+[
+"stakeholder-management",
+0.6,
+"normal",
+"stakeholders"
+],
+[
+"tableau",
+0.6,
+"preferred",
+"Tableau"
+]
+],
+"score": 20,
+"status": {
+"sql": "missing",
+"data-analysis": "missing",
+"pandas": "missing",
+"python": "matched",
+"microsoft-excel": "missing",
+"statistics": "missing",
+"bachelor-s-degree": "matched",
+"a-b-testing": "missing",
+"data-visualization": "missing",
+"kpi-reporting": "missing",
+"postgresql": "matched",
+"power-bi": "missing",
+"communication": "missing",
+"airflow": "missing",
+"dbt": "missing",
+"r-lang": "missing",
+"stakeholder-management": "missing",
+"tableau": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[0]",
+"postgresql",
+"wording",
+"Built REST endpoints with Django and PostgreSQL for an order system handling 50,000 orders a day."
+],
+[
+"skills",
+"sql",
+"add",
+null
+],
+[
+"skills",
+"data-analysis",
+"add",
+null
+],
+[
+"skills",
+"pandas",
+"add",
+null
+],
+[
+"skills",
+"microsoft-excel",
+"add",
+null
+],
+[
+"skills",
+"statistics",
+"add",
+null
+],
+[
+"skills",
+"a-b-testing",
+"add",
+null
+],
+[
+"skills",
+"data-visualization",
+"add",
+null
+]
+]
+},
+{
+"jd": "01_data_analyst.txt",
+"resume": "NURSE_RESUME",
+"title": "Data Analyst",
+"company": "Northwind Retail",
+"keywords": [
+[
+"sql",
+2.14,
+"required",
+"SQL"
+],
+[
+"data-analysis",
+1.56,
+"required",
+"data analysis"
+],
+[
+"pandas",
+1.56,
+"required",
+"pandas"
+],
+[
+"python",
+1.56,
+"required",
+"Python"
+],
+[
+"microsoft-excel",
+1.3,
+"required",
+"Advanced Excel"
+],
+[
+"statistics",
+1.3,
+"required",
+"Statistics"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"a-b-testing",
+1.0,
+"normal",
+"A/B testing"
+],
+[
+"data-visualization",
+1.0,
+"normal",
+"dashboards"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"KPI reporting"
+],
+[
+"postgresql",
+1.0,
+"normal",
+"PostgreSQL"
+],
+[
+"power-bi",
+1.0,
+"normal",
+"Power BI"
+],
+[
+"communication",
+0.78,
+"required",
+"written and verbal communication"
+],
+[
+"airflow",
+0.6,
+"preferred",
+"Airflow"
+],
+[
+"dbt",
+0.6,
+"preferred",
+"dbt"
+],
+[
+"r-lang",
+0.6,
+"preferred",
+"R"
+],
+[
+"stakeholder-management",
+0.6,
+"normal",
+"stakeholders"
+],
+[
+"tableau",
+0.6,
+"preferred",
+"Tableau"
+]
+],
+"score": 6,
+"status": {
+"sql": "missing",
+"data-analysis": "missing",
+"pandas": "missing",
+"python": "missing",
+"microsoft-excel": "missing",
+"statistics": "missing",
+"bachelor-s-degree": "matched",
+"a-b-testing": "missing",
+"data-visualization": "missing",
+"kpi-reporting": "missing",
+"postgresql": "missing",
+"power-bi": "missing",
+"communication": "missing",
+"airflow": "missing",
+"dbt": "missing",
+"r-lang": "missing",
+"stakeholder-management": "missing",
+"tableau": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[2]",
+"data-visualization",
+"evidence",
+"Gave medications and kept charts up to date in the hospital EMR (data visualization)."
+],
+[
+"skills",
+"sql",
+"add",
+null
+],
+[
+"skills",
+"data-analysis",
+"add",
+null
+],
+[
+"skills",
+"pandas",
+"add",
+null
+],
+[
+"skills",
+"python",
+"add",
+null
+],
+[
+"skills",
+"microsoft-excel",
+"add",
+null
+],
+[
+"skills",
+"statistics",
+"add",
+null
+],
+[
+"skills",
+"a-b-testing",
+"add",
+null
+]
+]
+},
+{
+"jd": "01_data_analyst.txt",
+"resume": "TEACHER_RESUME",
+"title": "Data Analyst",
+"company": "Northwind Retail",
+"keywords": [
+[
+"sql",
+2.14,
+"required",
+"SQL"
+],
+[
+"data-analysis",
+1.56,
+"required",
+"data analysis"
+],
+[
+"pandas",
+1.56,
+"required",
+"pandas"
+],
+[
+"python",
+1.56,
+"required",
+"Python"
+],
+[
+"microsoft-excel",
+1.3,
+"required",
+"Advanced Excel"
+],
+[
+"statistics",
+1.3,
+"required",
+"Statistics"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"a-b-testing",
+1.0,
+"normal",
+"A/B testing"
+],
+[
+"data-visualization",
+1.0,
+"normal",
+"dashboards"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"KPI reporting"
+],
+[
+"postgresql",
+1.0,
+"normal",
+"PostgreSQL"
+],
+[
+"power-bi",
+1.0,
+"normal",
+"Power BI"
+],
+[
+"communication",
+0.78,
+"required",
+"written and verbal communication"
+],
+[
+"airflow",
+0.6,
+"preferred",
+"Airflow"
+],
+[
+"dbt",
+0.6,
+"preferred",
+"dbt"
+],
+[
+"r-lang",
+0.6,
+"preferred",
+"R"
+],
+[
+"stakeholder-management",
+0.6,
+"normal",
+"stakeholders"
+],
+[
+"tableau",
+0.6,
+"preferred",
+"Tableau"
+]
+],
+"score": 6,
+"status": {
+"sql": "missing",
+"data-analysis": "missing",
+"pandas": "missing",
+"python": "missing",
+"microsoft-excel": "missing",
+"statistics": "missing",
+"bachelor-s-degree": "matched",
+"a-b-testing": "missing",
+"data-visualization": "missing",
+"kpi-reporting": "missing",
+"postgresql": "missing",
+"power-bi": "missing",
+"communication": "missing",
+"airflow": "missing",
+"dbt": "missing",
+"r-lang": "missing",
+"stakeholder-management": "missing",
+"tableau": "missing"
+},
+"suggestions": [
+[
+"skills",
+"sql",
+"add",
+null
+],
+[
+"skills",
+"data-analysis",
+"add",
+null
+],
+[
+"skills",
+"pandas",
+"add",
+null
+],
+[
+"skills",
+"python",
+"add",
+null
+],
+[
+"skills",
+"microsoft-excel",
+"add",
+null
+],
+[
+"skills",
+"statistics",
+"add",
+null
+],
+[
+"skills",
+"a-b-testing",
+"add",
+null
+],
+[
+"skills",
+"data-visualization",
+"add",
+null
+]
+]
+},
+{
+"jd": "02_backend_python.txt",
+"resume": "DEV_RESUME",
+"title": "Senior Backend Engineer (Python/Django)",
+"company": "Brightpath Logistics",
+"keywords": [
+[
+"python",
+2.38,
+"required",
+"Python"
+],
+[
+"django",
+2.19,
+"required",
+"Django"
+],
+[
+"data-structures-and-algorithms",
+1.3,
+"required",
+"data structures"
+],
+[
+"distributed-systems",
+1.3,
+"required",
+"distributed systems"
+],
+[
+"git",
+1.3,
+"required",
+"Git"
+],
+[
+"linux",
+1.3,
+"required",
+"Linux"
+],
+[
+"pytest",
+1.3,
+"required",
+"pytest"
+],
+[
+"system-design",
+1.3,
+"required",
+"system design"
+],
+[
+"unit-testing",
+1.3,
+"required",
+"unit tests"
+],
+[
+"aws",
+1.0,
+"normal",
+"AWS"
+],
+[
+"celery",
+1.0,
+"normal",
+"Celery"
+],
+[
+"docker",
+1.0,
+"normal",
+"Docker"
+],
+[
+"github-actions",
+1.0,
+"normal",
+"GitHub Actions"
+],
+[
+"postgresql",
+1.0,
+"normal",
+"PostgreSQL"
+],
+[
+"redis",
+1.0,
+"normal",
+"Redis"
+],
+[
+"rest-apis",
+1.0,
+"normal",
+"REST APIs"
+],
+[
+"go-lang",
+0.6,
+"preferred",
+"Go"
+],
+[
+"kubernetes",
+0.6,
+"preferred",
+"Kubernetes"
+],
+[
+"mentoring",
+0.6,
+"normal",
+"mentor"
+],
+[
+"terraform",
+0.6,
+"preferred",
+"Terraform"
+]
+],
+"score": 54,
+"status": {
+"python": "matched",
+"django": "matched",
+"data-structures-and-algorithms": "missing",
+"distributed-systems": "missing",
+"git": "matched",
+"linux": "weak",
+"pytest": "matched",
+"system-design": "missing",
+"unit-testing": "missing",
+"aws": "weak",
+"celery": "missing",
+"docker": "matched",
+"github-actions": "missing",
+"postgresql": "matched",
+"redis": "weak",
+"rest-apis": "matched",
+"go-lang": "missing",
+"kubernetes": "missing",
+"mentoring": "missing",
+"terraform": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[1]",
+"unit-testing",
+"evidence",
+"Wrote pytest (unit testing) suites that raised coverage from 40% to 85%."
+],
+[
+"experience[0].bullets[0]",
+"postgresql",
+"wording",
+"Built REST endpoints with Django and PostgreSQL for an order system handling 50,000 orders a day."
+],
+[
+"skills",
+"data-structures-and-algorithms",
+"add",
+null
+],
+[
+"skills",
+"distributed-systems",
+"add",
+null
+],
+[
+"skills",
+"linux",
+"add",
+null
+],
+[
+"skills",
+"system-design",
+"add",
+null
+],
+[
+"skills",
+"aws",
+"add",
+null
+],
+[
+"skills",
+"celery",
+"add",
+null
+]
+]
+},
+{
+"jd": "02_backend_python.txt",
+"resume": "NURSE_RESUME",
+"title": "Senior Backend Engineer (Python/Django)",
+"company": "Brightpath Logistics",
+"keywords": [
+[
+"python",
+2.38,
+"required",
+"Python"
+],
+[
+"django",
+2.19,
+"required",
+"Django"
+],
+[
+"data-structures-and-algorithms",
+1.3,
+"required",
+"data structures"
+],
+[
+"distributed-systems",
+1.3,
+"required",
+"distributed systems"
+],
+[
+"git",
+1.3,
+"required",
+"Git"
+],
+[
+"linux",
+1.3,
+"required",
+"Linux"
+],
+[
+"pytest",
+1.3,
+"required",
+"pytest"
+],
+[
+"system-design",
+1.3,
+"required",
+"system design"
+],
+[
+"unit-testing",
+1.3,
+"required",
+"unit tests"
+],
+[
+"aws",
+1.0,
+"normal",
+"AWS"
+],
+[
+"celery",
+1.0,
+"normal",
+"Celery"
+],
+[
+"docker",
+1.0,
+"normal",
+"Docker"
+],
+[
+"github-actions",
+1.0,
+"normal",
+"GitHub Actions"
+],
+[
+"postgresql",
+1.0,
+"normal",
+"PostgreSQL"
+],
+[
+"redis",
+1.0,
+"normal",
+"Redis"
+],
+[
+"rest-apis",
+1.0,
+"normal",
+"REST APIs"
+],
+[
+"go-lang",
+0.6,
+"preferred",
+"Go"
+],
+[
+"kubernetes",
+0.6,
+"preferred",
+"Kubernetes"
+],
+[
+"mentoring",
+0.6,
+"normal",
+"mentor"
+],
+[
+"terraform",
+0.6,
+"preferred",
+"Terraform"
+]
+],
+"score": 0,
+"status": {
+"python": "missing",
+"django": "missing",
+"data-structures-and-algorithms": "missing",
+"distributed-systems": "missing",
+"git": "missing",
+"linux": "missing",
+"pytest": "missing",
+"system-design": "missing",
+"unit-testing": "missing",
+"aws": "missing",
+"celery": "missing",
+"docker": "missing",
+"github-actions": "missing",
+"postgresql": "missing",
+"redis": "missing",
+"rest-apis": "missing",
+"go-lang": "missing",
+"kubernetes": "missing",
+"mentoring": "missing",
+"terraform": "missing"
+},
+"suggestions": [
+[
+"skills",
+"python",
+"add",
+null
+],
+[
+"skills",
+"django",
+"add",
+null
+],
+[
+"skills",
+"data-structures-and-algorithms",
+"add",
+null
+],
+[
+"skills",
+"distributed-systems",
+"add",
+null
+],
+[
+"skills",
+"git",
+"add",
+null
+],
+[
+"skills",
+"linux",
+"add",
+null
+],
+[
+"skills",
+"pytest",
+"add",
+null
+],
+[
+"skills",
+"system-design",
+"add",
+null
+]
+]
+},
+{
+"jd": "02_backend_python.txt",
+"resume": "TEACHER_RESUME",
+"title": "Senior Backend Engineer (Python/Django)",
+"company": "Brightpath Logistics",
+"keywords": [
+[
+"python",
+2.38,
+"required",
+"Python"
+],
+[
+"django",
+2.19,
+"required",
+"Django"
+],
+[
+"data-structures-and-algorithms",
+1.3,
+"required",
+"data structures"
+],
+[
+"distributed-systems",
+1.3,
+"required",
+"distributed systems"
+],
+[
+"git",
+1.3,
+"required",
+"Git"
+],
+[
+"linux",
+1.3,
+"required",
+"Linux"
+],
+[
+"pytest",
+1.3,
+"required",
+"pytest"
+],
+[
+"system-design",
+1.3,
+"required",
+"system design"
+],
+[
+"unit-testing",
+1.3,
+"required",
+"unit tests"
+],
+[
+"aws",
+1.0,
+"normal",
+"AWS"
+],
+[
+"celery",
+1.0,
+"normal",
+"Celery"
+],
+[
+"docker",
+1.0,
+"normal",
+"Docker"
+],
+[
+"github-actions",
+1.0,
+"normal",
+"GitHub Actions"
+],
+[
+"postgresql",
+1.0,
+"normal",
+"PostgreSQL"
+],
+[
+"redis",
+1.0,
+"normal",
+"Redis"
+],
+[
+"rest-apis",
+1.0,
+"normal",
+"REST APIs"
+],
+[
+"go-lang",
+0.6,
+"preferred",
+"Go"
+],
+[
+"kubernetes",
+0.6,
+"preferred",
+"Kubernetes"
+],
+[
+"mentoring",
+0.6,
+"normal",
+"mentor"
+],
+[
+"terraform",
+0.6,
+"preferred",
+"Terraform"
+]
+],
+"score": 0,
+"status": {
+"python": "missing",
+"django": "missing",
+"data-structures-and-algorithms": "missing",
+"distributed-systems": "missing",
+"git": "missing",
+"linux": "missing",
+"pytest": "missing",
+"system-design": "missing",
+"unit-testing": "missing",
+"aws": "missing",
+"celery": "missing",
+"docker": "missing",
+"github-actions": "missing",
+"postgresql": "missing",
+"redis": "missing",
+"rest-apis": "missing",
+"go-lang": "missing",
+"kubernetes": "missing",
+"mentoring": "missing",
+"terraform": "missing"
+},
+"suggestions": [
+[
+"skills",
+"python",
+"add",
+null
+],
+[
+"skills",
+"django",
+"add",
+null
+],
+[
+"skills",
+"data-structures-and-algorithms",
+"add",
+null
+],
+[
+"skills",
+"distributed-systems",
+"add",
+null
+],
+[
+"skills",
+"git",
+"add",
+null
+],
+[
+"skills",
+"linux",
+"add",
+null
+],
+[
+"skills",
+"pytest",
+"add",
+null
+],
+[
+"skills",
+"system-design",
+"add",
+null
+]
+]
+},
+{
+"jd": "03_frontend_react.txt",
+"resume": "DEV_RESUME",
+"title": "Frontend Developer",
+"company": "Kite Learning",
+"keywords": [
+[
+"css",
+1.56,
+"required",
+"CSS"
+],
+[
+"html",
+1.56,
+"required",
+"HTML"
+],
+[
+"javascript",
+1.56,
+"required",
+"JavaScript"
+],
+[
+"graphql",
+1.3,
+"required",
+"GraphQL"
+],
+[
+"rest-apis",
+1.3,
+"required",
+"REST APIs"
+],
+[
+"web-accessibility",
+1.3,
+"required",
+"WCAG"
+],
+[
+"cypress",
+1.0,
+"normal",
+"Cypress"
+],
+[
+"figma",
+1.0,
+"normal",
+"Figma"
+],
+[
+"jest",
+1.0,
+"normal",
+"Jest"
+],
+[
+"next.js",
+1.0,
+"normal",
+"Next.js"
+],
+[
+"react",
+1.0,
+"normal",
+"React"
+],
+[
+"tailwind-css",
+1.0,
+"normal",
+"Tailwind CSS"
+],
+[
+"typescript",
+1.0,
+"normal",
+"TypeScript"
+],
+[
+"english",
+0.91,
+"required",
+"English"
+],
+[
+"communication",
+0.78,
+"required",
+"communication skills"
+],
+[
+"react-native",
+0.6,
+"preferred",
+"React Native"
+],
+[
+"redux",
+0.6,
+"preferred",
+"Redux"
+]
+],
+"score": 8,
+"status": {
+"css": "missing",
+"html": "missing",
+"javascript": "missing",
+"graphql": "missing",
+"rest-apis": "matched",
+"web-accessibility": "missing",
+"cypress": "missing",
+"figma": "missing",
+"jest": "missing",
+"next.js": "missing",
+"react": "missing",
+"tailwind-css": "missing",
+"typescript": "missing",
+"english": "missing",
+"communication": "missing",
+"react-native": "missing",
+"redux": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[0]",
+"graphql",
+"sibling",
+"Built REST endpoints with Django, GraphQL and Postgres for an order system handling 50,000 orders a day."
+],
+[
+"experience[0].bullets[1]",
+"cypress",
+"sibling",
+"Wrote pytest and Cypress suites that raised coverage from 40% to 85%."
+],
+[
+"skills",
+"css",
+"add",
+null
+],
+[
+"skills",
+"html",
+"add",
+null
+],
+[
+"skills",
+"javascript",
+"add",
+null
+],
+[
+"skills",
+"web-accessibility",
+"add",
+null
+],
+[
+"skills",
+"figma",
+"add",
+null
+],
+[
+"skills",
+"jest",
+"add",
+null
+]
+]
+},
+{
+"jd": "03_frontend_react.txt",
+"resume": "NURSE_RESUME",
+"title": "Frontend Developer",
+"company": "Kite Learning",
+"keywords": [
+[
+"css",
+1.56,
+"required",
+"CSS"
+],
+[
+"html",
+1.56,
+"required",
+"HTML"
+],
+[
+"javascript",
+1.56,
+"required",
+"JavaScript"
+],
+[
+"graphql",
+1.3,
+"required",
+"GraphQL"
+],
+[
+"rest-apis",
+1.3,
+"required",
+"REST APIs"
+],
+[
+"web-accessibility",
+1.3,
+"required",
+"WCAG"
+],
+[
+"cypress",
+1.0,
+"normal",
+"Cypress"
+],
+[
+"figma",
+1.0,
+"normal",
+"Figma"
+],
+[
+"jest",
+1.0,
+"normal",
+"Jest"
+],
+[
+"next.js",
+1.0,
+"normal",
+"Next.js"
+],
+[
+"react",
+1.0,
+"normal",
+"React"
+],
+[
+"tailwind-css",
+1.0,
+"normal",
+"Tailwind CSS"
+],
+[
+"typescript",
+1.0,
+"normal",
+"TypeScript"
+],
+[
+"english",
+0.91,
+"required",
+"English"
+],
+[
+"communication",
+0.78,
+"required",
+"communication skills"
+],
+[
+"react-native",
+0.6,
+"preferred",
+"React Native"
+],
+[
+"redux",
+0.6,
+"preferred",
+"Redux"
+]
+],
+"score": 6,
+"status": {
+"css": "missing",
+"html": "missing",
+"javascript": "missing",
+"graphql": "missing",
+"rest-apis": "missing",
+"web-accessibility": "missing",
+"cypress": "missing",
+"figma": "missing",
+"jest": "missing",
+"next.js": "missing",
+"react": "missing",
+"tailwind-css": "missing",
+"typescript": "missing",
+"english": "matched",
+"communication": "missing",
+"react-native": "missing",
+"redux": "missing"
+},
+"suggestions": [
+[
+"skills",
+"css",
+"add",
+null
+],
+[
+"skills",
+"html",
+"add",
+null
+],
+[
+"skills",
+"javascript",
+"add",
+null
+],
+[
+"skills",
+"graphql",
+"add",
+null
+],
+[
+"skills",
+"rest-apis",
+"add",
+null
+],
+[
+"skills",
+"web-accessibility",
+"add",
+null
+],
+[
+"skills",
+"cypress",
+"add",
+null
+],
+[
+"skills",
+"figma",
+"add",
+null
+]
+]
+},
+{
+"jd": "03_frontend_react.txt",
+"resume": "TEACHER_RESUME",
+"title": "Frontend Developer",
+"company": "Kite Learning",
+"keywords": [
+[
+"css",
+1.56,
+"required",
+"CSS"
+],
+[
+"html",
+1.56,
+"required",
+"HTML"
+],
+[
+"javascript",
+1.56,
+"required",
+"JavaScript"
+],
+[
+"graphql",
+1.3,
+"required",
+"GraphQL"
+],
+[
+"rest-apis",
+1.3,
+"required",
+"REST APIs"
+],
+[
+"web-accessibility",
+1.3,
+"required",
+"WCAG"
+],
+[
+"cypress",
+1.0,
+"normal",
+"Cypress"
+],
+[
+"figma",
+1.0,
+"normal",
+"Figma"
+],
+[
+"jest",
+1.0,
+"normal",
+"Jest"
+],
+[
+"next.js",
+1.0,
+"normal",
+"Next.js"
+],
+[
+"react",
+1.0,
+"normal",
+"React"
+],
+[
+"tailwind-css",
+1.0,
+"normal",
+"Tailwind CSS"
+],
+[
+"typescript",
+1.0,
+"normal",
+"TypeScript"
+],
+[
+"english",
+0.91,
+"required",
+"English"
+],
+[
+"communication",
+0.78,
+"required",
+"communication skills"
+],
+[
+"react-native",
+0.6,
+"preferred",
+"React Native"
+],
+[
+"redux",
+0.6,
+"preferred",
+"Redux"
+]
+],
+"score": 6,
+"status": {
+"css": "missing",
+"html": "missing",
+"javascript": "missing",
+"graphql": "missing",
+"rest-apis": "missing",
+"web-accessibility": "missing",
+"cypress": "missing",
+"figma": "missing",
+"jest": "missing",
+"next.js": "missing",
+"react": "missing",
+"tailwind-css": "missing",
+"typescript": "missing",
+"english": "matched",
+"communication": "missing",
+"react-native": "missing",
+"redux": "missing"
+},
+"suggestions": [
+[
+"skills",
+"css",
+"add",
+null
+],
+[
+"skills",
+"html",
+"add",
+null
+],
+[
+"skills",
+"javascript",
+"add",
+null
+],
+[
+"skills",
+"graphql",
+"add",
+null
+],
+[
+"skills",
+"rest-apis",
+"add",
+null
+],
+[
+"skills",
+"web-accessibility",
+"add",
+null
+],
+[
+"skills",
+"cypress",
+"add",
+null
+],
+[
+"skills",
+"figma",
+"add",
+null
+]
+]
+},
+{
+"jd": "04_registered_nurse.txt",
+"resume": "DEV_RESUME",
+"title": "Registered Nurse - Medical Ward",
+"company": "Evercare Hospital",
+"keywords": [
+[
+"registered-nurse",
+2.09,
+"required",
+"Registered Nurse"
+],
+[
+"nursing",
+1.3,
+"required",
+"Nursing"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"B.Sc"
+],
+[
+"bls",
+1.04,
+"required",
+"BLS"
+],
+[
+"care-planning",
+1.0,
+"normal",
+"care plans"
+],
+[
+"clinical-documentation",
+1.0,
+"normal",
+"clinical documentation"
+],
+[
+"electronic-health-records",
+1.0,
+"normal",
+"EHR"
+],
+[
+"infection-control",
+1.0,
+"normal",
+"infection control"
+],
+[
+"medication-administration",
+1.0,
+"normal",
+"Administer medications"
+],
+[
+"patient-care",
+1.0,
+"normal",
+"direct patient care"
+],
+[
+"triage",
+1.0,
+"normal",
+"Triage"
+],
+[
+"vital-signs",
+1.0,
+"normal",
+"vital signs"
+],
+[
+"attention-to-detail",
+0.94,
+"required",
+"attention to detail"
+],
+[
+"teamwork",
+0.94,
+"required",
+"teamwork"
+],
+[
+"bangla",
+0.91,
+"required",
+"Bangla"
+],
+[
+"english",
+0.91,
+"required",
+"English"
+],
+[
+"acls",
+0.48,
+"preferred",
+"ACLS"
+]
+],
+"score": 7,
+"status": {
+"registered-nurse": "missing",
+"nursing": "missing",
+"bachelor-s-degree": "matched",
+"bls": "missing",
+"care-planning": "missing",
+"clinical-documentation": "missing",
+"electronic-health-records": "missing",
+"infection-control": "missing",
+"medication-administration": "missing",
+"patient-care": "missing",
+"triage": "missing",
+"vital-signs": "missing",
+"attention-to-detail": "missing",
+"teamwork": "missing",
+"bangla": "missing",
+"english": "missing",
+"acls": "missing"
+},
+"suggestions": [
+[
+"education",
+"registered-nurse",
+"add",
+null
+],
+[
+"skills",
+"nursing",
+"add",
+null
+],
+[
+"education",
+"bls",
+"add",
+null
+],
+[
+"skills",
+"care-planning",
+"add",
+null
+],
+[
+"skills",
+"clinical-documentation",
+"add",
+null
+],
+[
+"skills",
+"electronic-health-records",
+"add",
+null
+],
+[
+"skills",
+"infection-control",
+"add",
+null
+],
+[
+"skills",
+"medication-administration",
+"add",
+null
+]
+]
+},
+{
+"jd": "04_registered_nurse.txt",
+"resume": "NURSE_RESUME",
+"title": "Registered Nurse - Medical Ward",
+"company": "Evercare Hospital",
+"keywords": [
+[
+"registered-nurse",
+2.09,
+"required",
+"Registered Nurse"
+],
+[
+"nursing",
+1.3,
+"required",
+"Nursing"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"B.Sc"
+],
+[
+"bls",
+1.04,
+"required",
+"BLS"
+],
+[
+"care-planning",
+1.0,
+"normal",
+"care plans"
+],
+[
+"clinical-documentation",
+1.0,
+"normal",
+"clinical documentation"
+],
+[
+"electronic-health-records",
+1.0,
+"normal",
+"EHR"
+],
+[
+"infection-control",
+1.0,
+"normal",
+"infection control"
+],
+[
+"medication-administration",
+1.0,
+"normal",
+"Administer medications"
+],
+[
+"patient-care",
+1.0,
+"normal",
+"direct patient care"
+],
+[
+"triage",
+1.0,
+"normal",
+"Triage"
+],
+[
+"vital-signs",
+1.0,
+"normal",
+"vital signs"
+],
+[
+"attention-to-detail",
+0.94,
+"required",
+"attention to detail"
+],
+[
+"teamwork",
+0.94,
+"required",
+"teamwork"
+],
+[
+"bangla",
+0.91,
+"required",
+"Bangla"
+],
+[
+"english",
+0.91,
+"required",
+"English"
+],
+[
+"acls",
+0.48,
+"preferred",
+"ACLS"
+]
+],
+"score": 47,
+"status": {
+"registered-nurse": "missing",
+"nursing": "matched",
+"bachelor-s-degree": "matched",
+"bls": "weak",
+"care-planning": "missing",
+"clinical-documentation": "missing",
+"electronic-health-records": "matched",
+"infection-control": "weak",
+"medication-administration": "missing",
+"patient-care": "missing",
+"triage": "missing",
+"vital-signs": "matched",
+"attention-to-detail": "missing",
+"teamwork": "weak",
+"bangla": "matched",
+"english": "matched",
+"acls": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[2]",
+"medication-administration",
+"evidence",
+"Gave medications and kept charts up to date in the hospital EMR (medication administration)."
+],
+[
+"experience[0].bullets[0]",
+"patient-care",
+"evidence",
+"Cared for 6 to 8 patients per shift on a 30-bed surgical ward (patient care)."
+],
+[
+"education",
+"registered-nurse",
+"add",
+null
+],
+[
+"skills",
+"care-planning",
+"add",
+null
+],
+[
+"skills",
+"clinical-documentation",
+"add",
+null
+],
+[
+"skills",
+"infection-control",
+"add",
+null
+],
+[
+"skills",
+"triage",
+"add",
+null
+],
+[
+"experience",
+"attention-to-detail",
+"add",
+null
+]
+]
+},
+{
+"jd": "04_registered_nurse.txt",
+"resume": "TEACHER_RESUME",
+"title": "Registered Nurse - Medical Ward",
+"company": "Evercare Hospital",
+"keywords": [
+[
+"registered-nurse",
+2.09,
+"required",
+"Registered Nurse"
+],
+[
+"nursing",
+1.3,
+"required",
+"Nursing"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"B.Sc"
+],
+[
+"bls",
+1.04,
+"required",
+"BLS"
+],
+[
+"care-planning",
+1.0,
+"normal",
+"care plans"
+],
+[
+"clinical-documentation",
+1.0,
+"normal",
+"clinical documentation"
+],
+[
+"electronic-health-records",
+1.0,
+"normal",
+"EHR"
+],
+[
+"infection-control",
+1.0,
+"normal",
+"infection control"
+],
+[
+"medication-administration",
+1.0,
+"normal",
+"Administer medications"
+],
+[
+"patient-care",
+1.0,
+"normal",
+"direct patient care"
+],
+[
+"triage",
+1.0,
+"normal",
+"Triage"
+],
+[
+"vital-signs",
+1.0,
+"normal",
+"vital signs"
+],
+[
+"attention-to-detail",
+0.94,
+"required",
+"attention to detail"
+],
+[
+"teamwork",
+0.94,
+"required",
+"teamwork"
+],
+[
+"bangla",
+0.91,
+"required",
+"Bangla"
+],
+[
+"english",
+0.91,
+"required",
+"English"
+],
+[
+"acls",
+0.48,
+"preferred",
+"ACLS"
+]
+],
+"score": 12,
+"status": {
+"registered-nurse": "missing",
+"nursing": "missing",
+"bachelor-s-degree": "matched",
+"bls": "missing",
+"care-planning": "missing",
+"clinical-documentation": "missing",
+"electronic-health-records": "missing",
+"infection-control": "missing",
+"medication-administration": "missing",
+"patient-care": "missing",
+"triage": "missing",
+"vital-signs": "missing",
+"attention-to-detail": "missing",
+"teamwork": "missing",
+"bangla": "missing",
+"english": "matched",
+"acls": "missing"
+},
+"suggestions": [
+[
+"education",
+"registered-nurse",
+"add",
+null
+],
+[
+"skills",
+"nursing",
+"add",
+null
+],
+[
+"education",
+"bls",
+"add",
+null
+],
+[
+"skills",
+"care-planning",
+"add",
+null
+],
+[
+"skills",
+"clinical-documentation",
+"add",
+null
+],
+[
+"skills",
+"electronic-health-records",
+"add",
+null
+],
+[
+"skills",
+"infection-control",
+"add",
+null
+],
+[
+"skills",
+"medication-administration",
+"add",
+null
+]
+]
+},
+{
+"jd": "05_secondary_teacher.txt",
+"resume": "DEV_RESUME",
+"title": "English Teacher (IGCSE)",
+"company": "Sunbeams School",
+"keywords": [
+[
+"cambridge-curriculum",
+2.93,
+"required",
+"IGCSE"
+],
+[
+"english",
+2.51,
+"required",
+"English"
+],
+[
+"bachelor-s-degree",
+1.36,
+"required",
+"BA"
+],
+[
+"classroom-management",
+1.2,
+"required",
+"classroom management"
+],
+[
+"master-s-degree",
+1.04,
+"required",
+"MA"
+],
+[
+"differentiated-instruction",
+1.0,
+"normal",
+"differentiated instruction"
+],
+[
+"learning-management-systems",
+1.0,
+"normal",
+"Google Classroom"
+],
+[
+"lesson-planning",
+1.0,
+"normal",
+"lesson plans"
+],
+[
+"parent-communication",
+1.0,
+"normal",
+"parents"
+],
+[
+"student-assessment",
+1.0,
+"normal",
+"assessments"
+],
+[
+"communication",
+0.78,
+"required",
+"communication"
+],
+[
+"time-management",
+0.78,
+"required",
+"time management"
+],
+[
+"english-language-teaching",
+0.6,
+"preferred",
+"CELTA"
+]
+],
+"score": 9,
+"status": {
+"cambridge-curriculum": "missing",
+"english": "missing",
+"bachelor-s-degree": "matched",
+"classroom-management": "missing",
+"master-s-degree": "missing",
+"differentiated-instruction": "missing",
+"learning-management-systems": "missing",
+"lesson-planning": "missing",
+"parent-communication": "missing",
+"student-assessment": "missing",
+"communication": "missing",
+"time-management": "missing",
+"english-language-teaching": "missing"
+},
+"suggestions": [
+[
+"skills",
+"cambridge-curriculum",
+"add",
+null
+],
+[
+"experience",
+"english",
+"add",
+null
+],
+[
+"skills",
+"classroom-management",
+"add",
+null
+],
+[
+"education",
+"master-s-degree",
+"add",
+null
+],
+[
+"skills",
+"differentiated-instruction",
+"add",
+null
+],
+[
+"skills",
+"learning-management-systems",
+"add",
+null
+],
+[
+"skills",
+"lesson-planning",
+"add",
+null
+],
+[
+"skills",
+"parent-communication",
+"add",
+null
+]
+]
+},
+{
+"jd": "05_secondary_teacher.txt",
+"resume": "NURSE_RESUME",
+"title": "English Teacher (IGCSE)",
+"company": "Sunbeams School",
+"keywords": [
+[
+"cambridge-curriculum",
+2.93,
+"required",
+"IGCSE"
+],
+[
+"english",
+2.51,
+"required",
+"English"
+],
+[
+"bachelor-s-degree",
+1.36,
+"required",
+"BA"
+],
+[
+"classroom-management",
+1.2,
+"required",
+"classroom management"
+],
+[
+"master-s-degree",
+1.04,
+"required",
+"MA"
+],
+[
+"differentiated-instruction",
+1.0,
+"normal",
+"differentiated instruction"
+],
+[
+"learning-management-systems",
+1.0,
+"normal",
+"Google Classroom"
+],
+[
+"lesson-planning",
+1.0,
+"normal",
+"lesson plans"
+],
+[
+"parent-communication",
+1.0,
+"normal",
+"parents"
+],
+[
+"student-assessment",
+1.0,
+"normal",
+"assessments"
+],
+[
+"communication",
+0.78,
+"required",
+"communication"
+],
+[
+"time-management",
+0.78,
+"required",
+"time management"
+],
+[
+"english-language-teaching",
+0.6,
+"preferred",
+"CELTA"
+]
+],
+"score": 26,
+"status": {
+"cambridge-curriculum": "missing",
+"english": "matched",
+"bachelor-s-degree": "matched",
+"classroom-management": "missing",
+"master-s-degree": "missing",
+"differentiated-instruction": "missing",
+"learning-management-systems": "missing",
+"lesson-planning": "missing",
+"parent-communication": "missing",
+"student-assessment": "missing",
+"communication": "missing",
+"time-management": "missing",
+"english-language-teaching": "missing"
+},
+"suggestions": [
+[
+"skills",
+"cambridge-curriculum",
+"add",
+null
+],
+[
+"skills",
+"classroom-management",
+"add",
+null
+],
+[
+"education",
+"master-s-degree",
+"add",
+null
+],
+[
+"skills",
+"differentiated-instruction",
+"add",
+null
+],
+[
+"skills",
+"learning-management-systems",
+"add",
+null
+],
+[
+"skills",
+"lesson-planning",
+"add",
+null
+],
+[
+"skills",
+"parent-communication",
+"add",
+null
+],
+[
+"skills",
+"student-assessment",
+"add",
+null
+]
+]
+},
+{
+"jd": "05_secondary_teacher.txt",
+"resume": "TEACHER_RESUME",
+"title": "English Teacher (IGCSE)",
+"company": "Sunbeams School",
+"keywords": [
+[
+"cambridge-curriculum",
+2.93,
+"required",
+"IGCSE"
+],
+[
+"english",
+2.51,
+"required",
+"English"
+],
+[
+"bachelor-s-degree",
+1.36,
+"required",
+"BA"
+],
+[
+"classroom-management",
+1.2,
+"required",
+"classroom management"
+],
+[
+"master-s-degree",
+1.04,
+"required",
+"MA"
+],
+[
+"differentiated-instruction",
+1.0,
+"normal",
+"differentiated instruction"
+],
+[
+"learning-management-systems",
+1.0,
+"normal",
+"Google Classroom"
+],
+[
+"lesson-planning",
+1.0,
+"normal",
+"lesson plans"
+],
+[
+"parent-communication",
+1.0,
+"normal",
+"parents"
+],
+[
+"student-assessment",
+1.0,
+"normal",
+"assessments"
+],
+[
+"communication",
+0.78,
+"required",
+"communication"
+],
+[
+"time-management",
+0.78,
+"required",
+"time management"
+],
+[
+"english-language-teaching",
+0.6,
+"preferred",
+"CELTA"
+]
+],
+"score": 54,
+"status": {
+"cambridge-curriculum": "matched",
+"english": "matched",
+"bachelor-s-degree": "matched",
+"classroom-management": "weak",
+"master-s-degree": "missing",
+"differentiated-instruction": "missing",
+"learning-management-systems": "weak",
+"lesson-planning": "missing",
+"parent-communication": "missing",
+"student-assessment": "missing",
+"communication": "missing",
+"time-management": "missing",
+"english-language-teaching": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[0]",
+"lesson-planning",
+"evidence",
+"Planned and taught weekly lessons for O Level English to classes of 35 (lesson planning)."
+],
+[
+"experience[0].bullets[2]",
+"parent-communication",
+"evidence",
+"Ran monthly parent meetings for Grade 9 (parent communication)."
+],
+[
+"experience[0].bullets[1]",
+"student-assessment",
+"evidence",
+"Marked mock exams and gave written feedback to each student (student assessment)."
+],
+[
+"skills",
+"classroom-management",
+"add",
+null
+],
+[
+"education",
+"master-s-degree",
+"add",
+null
+],
+[
+"skills",
+"differentiated-instruction",
+"add",
+null
+],
+[
+"skills",
+"learning-management-systems",
+"add",
+null
+],
+[
+"experience",
+"communication",
+"add",
+null
+]
+]
+},
+{
+"jd": "06_digital_marketing.txt",
+"resume": "DEV_RESUME",
+"title": "Digital Marketing Executive",
+"company": "Shajgoj",
+"keywords": [
+[
+"digital-marketing",
+2.38,
+"required",
+"Digital Marketing"
+],
+[
+"social-media-marketing",
+2.14,
+"required",
+"social media"
+],
+[
+"copywriting",
+1.56,
+"required",
+"copywriting"
+],
+[
+"email-marketing",
+1.36,
+"normal",
+"email campaigns"
+],
+[
+"google-sheets",
+1.3,
+"required",
+"spreadsheets"
+],
+[
+"bangla",
+1.09,
+"required",
+"Bangla"
+],
+[
+"english",
+1.09,
+"required",
+"English"
+],
+[
+"campaign-management",
+1.0,
+"normal",
+"campaigns"
+],
+[
+"canva",
+1.0,
+"normal",
+"Canva"
+],
+[
+"content-marketing",
+1.0,
+"normal",
+"content marketing"
+],
+[
+"google-ads",
+1.0,
+"normal",
+"Google Ads"
+],
+[
+"google-analytics",
+1.0,
+"normal",
+"Google Analytics"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"KPIs"
+],
+[
+"meta-ads",
+1.0,
+"normal",
+"Meta Ads"
+],
+[
+"seo",
+1.0,
+"normal",
+"SEO"
+],
+[
+"hubspot",
+0.6,
+"preferred",
+"HubSpot"
+]
+],
+"score": 0,
+"status": {
+"digital-marketing": "missing",
+"social-media-marketing": "missing",
+"copywriting": "missing",
+"email-marketing": "missing",
+"google-sheets": "missing",
+"bangla": "missing",
+"english": "missing",
+"campaign-management": "missing",
+"canva": "missing",
+"content-marketing": "missing",
+"google-ads": "missing",
+"google-analytics": "missing",
+"kpi-reporting": "missing",
+"meta-ads": "missing",
+"seo": "missing",
+"hubspot": "missing"
+},
+"suggestions": [
+[
+"skills",
+"digital-marketing",
+"add",
+null
+],
+[
+"skills",
+"social-media-marketing",
+"add",
+null
+],
+[
+"skills",
+"copywriting",
+"add",
+null
+],
+[
+"skills",
+"email-marketing",
+"add",
+null
+],
+[
+"skills",
+"google-sheets",
+"add",
+null
+],
+[
+"experience",
+"bangla",
+"add",
+null
+],
+[
+"experience",
+"english",
+"add",
+null
+],
+[
+"skills",
+"campaign-management",
+"add",
+null
+]
+]
+},
+{
+"jd": "06_digital_marketing.txt",
+"resume": "NURSE_RESUME",
+"title": "Digital Marketing Executive",
+"company": "Shajgoj",
+"keywords": [
+[
+"digital-marketing",
+2.38,
+"required",
+"Digital Marketing"
+],
+[
+"social-media-marketing",
+2.14,
+"required",
+"social media"
+],
+[
+"copywriting",
+1.56,
+"required",
+"copywriting"
+],
+[
+"email-marketing",
+1.36,
+"normal",
+"email campaigns"
+],
+[
+"google-sheets",
+1.3,
+"required",
+"spreadsheets"
+],
+[
+"bangla",
+1.09,
+"required",
+"Bangla"
+],
+[
+"english",
+1.09,
+"required",
+"English"
+],
+[
+"campaign-management",
+1.0,
+"normal",
+"campaigns"
+],
+[
+"canva",
+1.0,
+"normal",
+"Canva"
+],
+[
+"content-marketing",
+1.0,
+"normal",
+"content marketing"
+],
+[
+"google-ads",
+1.0,
+"normal",
+"Google Ads"
+],
+[
+"google-analytics",
+1.0,
+"normal",
+"Google Analytics"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"KPIs"
+],
+[
+"meta-ads",
+1.0,
+"normal",
+"Meta Ads"
+],
+[
+"seo",
+1.0,
+"normal",
+"SEO"
+],
+[
+"hubspot",
+0.6,
+"preferred",
+"HubSpot"
+]
+],
+"score": 13,
+"status": {
+"digital-marketing": "missing",
+"social-media-marketing": "missing",
+"copywriting": "missing",
+"email-marketing": "missing",
+"google-sheets": "missing",
+"bangla": "matched",
+"english": "matched",
+"campaign-management": "missing",
+"canva": "missing",
+"content-marketing": "missing",
+"google-ads": "missing",
+"google-analytics": "missing",
+"kpi-reporting": "missing",
+"meta-ads": "missing",
+"seo": "missing",
+"hubspot": "missing"
+},
+"suggestions": [
+[
+"skills",
+"digital-marketing",
+"add",
+null
+],
+[
+"skills",
+"social-media-marketing",
+"add",
+null
+],
+[
+"skills",
+"copywriting",
+"add",
+null
+],
+[
+"skills",
+"email-marketing",
+"add",
+null
+],
+[
+"skills",
+"google-sheets",
+"add",
+null
+],
+[
+"skills",
+"campaign-management",
+"add",
+null
+],
+[
+"skills",
+"canva",
+"add",
+null
+],
+[
+"skills",
+"content-marketing",
+"add",
+null
+]
+]
+},
+{
+"jd": "06_digital_marketing.txt",
+"resume": "TEACHER_RESUME",
+"title": "Digital Marketing Executive",
+"company": "Shajgoj",
+"keywords": [
+[
+"digital-marketing",
+2.38,
+"required",
+"Digital Marketing"
+],
+[
+"social-media-marketing",
+2.14,
+"required",
+"social media"
+],
+[
+"copywriting",
+1.56,
+"required",
+"copywriting"
+],
+[
+"email-marketing",
+1.36,
+"normal",
+"email campaigns"
+],
+[
+"google-sheets",
+1.3,
+"required",
+"spreadsheets"
+],
+[
+"bangla",
+1.09,
+"required",
+"Bangla"
+],
+[
+"english",
+1.09,
+"required",
+"English"
+],
+[
+"campaign-management",
+1.0,
+"normal",
+"campaigns"
+],
+[
+"canva",
+1.0,
+"normal",
+"Canva"
+],
+[
+"content-marketing",
+1.0,
+"normal",
+"content marketing"
+],
+[
+"google-ads",
+1.0,
+"normal",
+"Google Ads"
+],
+[
+"google-analytics",
+1.0,
+"normal",
+"Google Analytics"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"KPIs"
+],
+[
+"meta-ads",
+1.0,
+"normal",
+"Meta Ads"
+],
+[
+"seo",
+1.0,
+"normal",
+"SEO"
+],
+[
+"hubspot",
+0.6,
+"preferred",
+"HubSpot"
+]
+],
+"score": 6,
+"status": {
+"digital-marketing": "missing",
+"social-media-marketing": "missing",
+"copywriting": "missing",
+"email-marketing": "missing",
+"google-sheets": "missing",
+"bangla": "missing",
+"english": "matched",
+"campaign-management": "missing",
+"canva": "missing",
+"content-marketing": "missing",
+"google-ads": "missing",
+"google-analytics": "missing",
+"kpi-reporting": "missing",
+"meta-ads": "missing",
+"seo": "missing",
+"hubspot": "missing"
+},
+"suggestions": [
+[
+"skills",
+"digital-marketing",
+"add",
+null
+],
+[
+"skills",
+"social-media-marketing",
+"add",
+null
+],
+[
+"skills",
+"copywriting",
+"add",
+null
+],
+[
+"skills",
+"email-marketing",
+"add",
+null
+],
+[
+"skills",
+"google-sheets",
+"add",
+null
+],
+[
+"experience",
+"bangla",
+"add",
+null
+],
+[
+"skills",
+"campaign-management",
+"add",
+null
+],
+[
+"skills",
+"canva",
+"add",
+null
+]
+]
+},
+{
+"jd": "07_accountant.txt",
+"resume": "DEV_RESUME",
+"title": "Accounts Executive",
+"company": "Meghna Agro Ltd.",
+"keywords": [
+[
+"accounting",
+4.12,
+"required",
+"Accounts"
+],
+[
+"microsoft-excel",
+1.56,
+"required",
+"Microsoft Excel"
+],
+[
+"tally",
+1.56,
+"required",
+"Tally ERP"
+],
+[
+"master-s-degree",
+1.04,
+"required",
+"Master's degree"
+],
+[
+"auditing",
+1.0,
+"normal",
+"audit"
+],
+[
+"budgeting",
+1.0,
+"normal",
+"budgets"
+],
+[
+"financial-analysis",
+1.0,
+"normal",
+"financial statements"
+],
+[
+"ifrs",
+1.0,
+"normal",
+"IFRS"
+],
+[
+"payroll",
+1.0,
+"normal",
+"payroll"
+],
+[
+"report-writing",
+1.0,
+"normal",
+"reports"
+],
+[
+"taxation",
+1.0,
+"normal",
+"VAT"
+],
+[
+"acca",
+0.48,
+"preferred",
+"ACCA"
+],
+[
+"chartered-accountant",
+0.48,
+"preferred",
+"Chartered Accountant"
+]
+],
+"score": 0,
+"status": {
+"accounting": "missing",
+"microsoft-excel": "missing",
+"tally": "missing",
+"master-s-degree": "missing",
+"auditing": "missing",
+"budgeting": "missing",
+"financial-analysis": "missing",
+"ifrs": "missing",
+"payroll": "missing",
+"report-writing": "missing",
+"taxation": "missing",
+"acca": "missing",
+"chartered-accountant": "missing"
+},
+"suggestions": [
+[
+"skills",
+"accounting",
+"add",
+null
+],
+[
+"skills",
+"microsoft-excel",
+"add",
+null
+],
+[
+"skills",
+"tally",
+"add",
+null
+],
+[
+"education",
+"master-s-degree",
+"add",
+null
+],
+[
+"skills",
+"auditing",
+"add",
+null
+],
+[
+"skills",
+"budgeting",
+"add",
+null
+],
+[
+"skills",
+"financial-analysis",
+"add",
+null
+],
+[
+"skills",
+"ifrs",
+"add",
+null
+]
+]
+},
+{
+"jd": "07_accountant.txt",
+"resume": "NURSE_RESUME",
+"title": "Accounts Executive",
+"company": "Meghna Agro Ltd.",
+"keywords": [
+[
+"accounting",
+4.12,
+"required",
+"Accounts"
+],
+[
+"microsoft-excel",
+1.56,
+"required",
+"Microsoft Excel"
+],
+[
+"tally",
+1.56,
+"required",
+"Tally ERP"
+],
+[
+"master-s-degree",
+1.04,
+"required",
+"Master's degree"
+],
+[
+"auditing",
+1.0,
+"normal",
+"audit"
+],
+[
+"budgeting",
+1.0,
+"normal",
+"budgets"
+],
+[
+"financial-analysis",
+1.0,
+"normal",
+"financial statements"
+],
+[
+"ifrs",
+1.0,
+"normal",
+"IFRS"
+],
+[
+"payroll",
+1.0,
+"normal",
+"payroll"
+],
+[
+"report-writing",
+1.0,
+"normal",
+"reports"
+],
+[
+"taxation",
+1.0,
+"normal",
+"VAT"
+],
+[
+"acca",
+0.48,
+"preferred",
+"ACCA"
+],
+[
+"chartered-accountant",
+0.48,
+"preferred",
+"Chartered Accountant"
+]
+],
+"score": 0,
+"status": {
+"accounting": "missing",
+"microsoft-excel": "missing",
+"tally": "missing",
+"master-s-degree": "missing",
+"auditing": "missing",
+"budgeting": "missing",
+"financial-analysis": "missing",
+"ifrs": "missing",
+"payroll": "missing",
+"report-writing": "missing",
+"taxation": "missing",
+"acca": "missing",
+"chartered-accountant": "missing"
+},
+"suggestions": [
+[
+"skills",
+"accounting",
+"add",
+null
+],
+[
+"skills",
+"microsoft-excel",
+"add",
+null
+],
+[
+"skills",
+"tally",
+"add",
+null
+],
+[
+"education",
+"master-s-degree",
+"add",
+null
+],
+[
+"skills",
+"auditing",
+"add",
+null
+],
+[
+"skills",
+"budgeting",
+"add",
+null
+],
+[
+"skills",
+"financial-analysis",
+"add",
+null
+],
+[
+"skills",
+"ifrs",
+"add",
+null
+]
+]
+},
+{
+"jd": "07_accountant.txt",
+"resume": "TEACHER_RESUME",
+"title": "Accounts Executive",
+"company": "Meghna Agro Ltd.",
+"keywords": [
+[
+"accounting",
+4.12,
+"required",
+"Accounts"
+],
+[
+"microsoft-excel",
+1.56,
+"required",
+"Microsoft Excel"
+],
+[
+"tally",
+1.56,
+"required",
+"Tally ERP"
+],
+[
+"master-s-degree",
+1.04,
+"required",
+"Master's degree"
+],
+[
+"auditing",
+1.0,
+"normal",
+"audit"
+],
+[
+"budgeting",
+1.0,
+"normal",
+"budgets"
+],
+[
+"financial-analysis",
+1.0,
+"normal",
+"financial statements"
+],
+[
+"ifrs",
+1.0,
+"normal",
+"IFRS"
+],
+[
+"payroll",
+1.0,
+"normal",
+"payroll"
+],
+[
+"report-writing",
+1.0,
+"normal",
+"reports"
+],
+[
+"taxation",
+1.0,
+"normal",
+"VAT"
+],
+[
+"acca",
+0.48,
+"preferred",
+"ACCA"
+],
+[
+"chartered-accountant",
+0.48,
+"preferred",
+"Chartered Accountant"
+]
+],
+"score": 0,
+"status": {
+"accounting": "missing",
+"microsoft-excel": "missing",
+"tally": "missing",
+"master-s-degree": "missing",
+"auditing": "missing",
+"budgeting": "missing",
+"financial-analysis": "missing",
+"ifrs": "missing",
+"payroll": "missing",
+"report-writing": "missing",
+"taxation": "missing",
+"acca": "missing",
+"chartered-accountant": "missing"
+},
+"suggestions": [
+[
+"skills",
+"accounting",
+"add",
+null
+],
+[
+"skills",
+"microsoft-excel",
+"add",
+null
+],
+[
+"skills",
+"tally",
+"add",
+null
+],
+[
+"education",
+"master-s-degree",
+"add",
+null
+],
+[
+"skills",
+"auditing",
+"add",
+null
+],
+[
+"skills",
+"budgeting",
+"add",
+null
+],
+[
+"skills",
+"financial-analysis",
+"add",
+null
+],
+[
+"skills",
+"ifrs",
+"add",
+null
+]
+]
+},
+{
+"jd": "08_supply_chain.txt",
+"resume": "DEV_RESUME",
+"title": "Supply Chain Coordinator",
+"company": "Apex Garments",
+"keywords": [
+[
+"supply-chain-management",
+3.04,
+"required",
+"Supply Chain"
+],
+[
+"procurement",
+2.14,
+"required",
+"procurement"
+],
+[
+"negotiation",
+1.28,
+"required",
+"negotiate"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"documentation",
+1.0,
+"normal",
+"documentation"
+],
+[
+"import-and-export",
+1.0,
+"normal",
+"customs clearance"
+],
+[
+"inventory-management",
+1.0,
+"normal",
+"inventory"
+],
+[
+"logistics",
+1.0,
+"normal",
+"logistics"
+],
+[
+"merchandising",
+1.0,
+"normal",
+"merchandising"
+],
+[
+"microsoft-excel",
+1.0,
+"normal",
+"Excel"
+],
+[
+"report-writing",
+1.0,
+"normal",
+"reports"
+],
+[
+"sap",
+1.0,
+"normal",
+"SAP"
+],
+[
+"vendor-management",
+1.0,
+"normal",
+"vendor relationships"
+],
+[
+"problem-solving",
+0.94,
+"required",
+"problem solving"
+]
+],
+"score": 7,
+"status": {
+"supply-chain-management": "missing",
+"procurement": "missing",
+"negotiation": "missing",
+"bachelor-s-degree": "matched",
+"documentation": "missing",
+"import-and-export": "missing",
+"inventory-management": "missing",
+"logistics": "missing",
+"merchandising": "missing",
+"microsoft-excel": "missing",
+"report-writing": "missing",
+"sap": "missing",
+"vendor-management": "missing",
+"problem-solving": "missing"
+},
+"suggestions": [
+[
+"skills",
+"supply-chain-management",
+"add",
+null
+],
+[
+"skills",
+"procurement",
+"add",
+null
+],
+[
+"experience",
+"negotiation",
+"add",
+null
+],
+[
+"skills",
+"documentation",
+"add",
+null
+],
+[
+"skills",
+"import-and-export",
+"add",
+null
+],
+[
+"skills",
+"inventory-management",
+"add",
+null
+],
+[
+"skills",
+"logistics",
+"add",
+null
+],
+[
+"skills",
+"merchandising",
+"add",
+null
+]
+]
+},
+{
+"jd": "08_supply_chain.txt",
+"resume": "NURSE_RESUME",
+"title": "Supply Chain Coordinator",
+"company": "Apex Garments",
+"keywords": [
+[
+"supply-chain-management",
+3.04,
+"required",
+"Supply Chain"
+],
+[
+"procurement",
+2.14,
+"required",
+"procurement"
+],
+[
+"negotiation",
+1.28,
+"required",
+"negotiate"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"documentation",
+1.0,
+"normal",
+"documentation"
+],
+[
+"import-and-export",
+1.0,
+"normal",
+"customs clearance"
+],
+[
+"inventory-management",
+1.0,
+"normal",
+"inventory"
+],
+[
+"logistics",
+1.0,
+"normal",
+"logistics"
+],
+[
+"merchandising",
+1.0,
+"normal",
+"merchandising"
+],
+[
+"microsoft-excel",
+1.0,
+"normal",
+"Excel"
+],
+[
+"report-writing",
+1.0,
+"normal",
+"reports"
+],
+[
+"sap",
+1.0,
+"normal",
+"SAP"
+],
+[
+"vendor-management",
+1.0,
+"normal",
+"vendor relationships"
+],
+[
+"problem-solving",
+0.94,
+"required",
+"problem solving"
+]
+],
+"score": 7,
+"status": {
+"supply-chain-management": "missing",
+"procurement": "missing",
+"negotiation": "missing",
+"bachelor-s-degree": "matched",
+"documentation": "missing",
+"import-and-export": "missing",
+"inventory-management": "missing",
+"logistics": "missing",
+"merchandising": "missing",
+"microsoft-excel": "missing",
+"report-writing": "missing",
+"sap": "missing",
+"vendor-management": "missing",
+"problem-solving": "missing"
+},
+"suggestions": [
+[
+"skills",
+"supply-chain-management",
+"add",
+null
+],
+[
+"skills",
+"procurement",
+"add",
+null
+],
+[
+"experience",
+"negotiation",
+"add",
+null
+],
+[
+"skills",
+"documentation",
+"add",
+null
+],
+[
+"skills",
+"import-and-export",
+"add",
+null
+],
+[
+"skills",
+"inventory-management",
+"add",
+null
+],
+[
+"skills",
+"logistics",
+"add",
+null
+],
+[
+"skills",
+"merchandising",
+"add",
+null
+]
+]
+},
+{
+"jd": "08_supply_chain.txt",
+"resume": "TEACHER_RESUME",
+"title": "Supply Chain Coordinator",
+"company": "Apex Garments",
+"keywords": [
+[
+"supply-chain-management",
+3.04,
+"required",
+"Supply Chain"
+],
+[
+"procurement",
+2.14,
+"required",
+"procurement"
+],
+[
+"negotiation",
+1.28,
+"required",
+"negotiate"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"documentation",
+1.0,
+"normal",
+"documentation"
+],
+[
+"import-and-export",
+1.0,
+"normal",
+"customs clearance"
+],
+[
+"inventory-management",
+1.0,
+"normal",
+"inventory"
+],
+[
+"logistics",
+1.0,
+"normal",
+"logistics"
+],
+[
+"merchandising",
+1.0,
+"normal",
+"merchandising"
+],
+[
+"microsoft-excel",
+1.0,
+"normal",
+"Excel"
+],
+[
+"report-writing",
+1.0,
+"normal",
+"reports"
+],
+[
+"sap",
+1.0,
+"normal",
+"SAP"
+],
+[
+"vendor-management",
+1.0,
+"normal",
+"vendor relationships"
+],
+[
+"problem-solving",
+0.94,
+"required",
+"problem solving"
+]
+],
+"score": 7,
+"status": {
+"supply-chain-management": "missing",
+"procurement": "missing",
+"negotiation": "missing",
+"bachelor-s-degree": "matched",
+"documentation": "missing",
+"import-and-export": "missing",
+"inventory-management": "missing",
+"logistics": "missing",
+"merchandising": "missing",
+"microsoft-excel": "missing",
+"report-writing": "missing",
+"sap": "missing",
+"vendor-management": "missing",
+"problem-solving": "missing"
+},
+"suggestions": [
+[
+"skills",
+"supply-chain-management",
+"add",
+null
+],
+[
+"skills",
+"procurement",
+"add",
+null
+],
+[
+"experience",
+"negotiation",
+"add",
+null
+],
+[
+"skills",
+"documentation",
+"add",
+null
+],
+[
+"skills",
+"import-and-export",
+"add",
+null
+],
+[
+"skills",
+"inventory-management",
+"add",
+null
+],
+[
+"skills",
+"logistics",
+"add",
+null
+],
+[
+"skills",
+"merchandising",
+"add",
+null
+]
+]
+},
+{
+"jd": "09_ml_engineer.txt",
+"resume": "DEV_RESUME",
+"title": "Machine Learning Engineer, NLP",
+"company": "Banglalink Digital",
+"keywords": [
+[
+"machine-learning",
+2.61,
+"required",
+"Machine Learning"
+],
+[
+"natural-language-processing",
+2.19,
+"required",
+"NLP"
+],
+[
+"python",
+1.56,
+"required",
+"Python"
+],
+[
+"sql",
+1.56,
+"required",
+"SQL"
+],
+[
+"deep-learning",
+1.3,
+"required",
+"deep learning"
+],
+[
+"statistics",
+1.3,
+"required",
+"statistics"
+],
+[
+"master-s-degree",
+1.04,
+"required",
+"MSc"
+],
+[
+"ph.d",
+1.04,
+"required",
+"Ph.D"
+],
+[
+"a-b-testing",
+1.0,
+"normal",
+"A/B testing"
+],
+[
+"airflow",
+1.0,
+"normal",
+"Airflow"
+],
+[
+"apache-spark",
+1.0,
+"normal",
+"Apache Spark"
+],
+[
+"aws",
+1.0,
+"normal",
+"AWS"
+],
+[
+"docker",
+1.0,
+"normal",
+"Docker"
+],
+[
+"etl",
+1.0,
+"normal",
+"data pipelines"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"metrics"
+],
+[
+"kubernetes",
+1.0,
+"normal",
+"Kubernetes"
+],
+[
+"large-language-models",
+1.0,
+"normal",
+"large language models"
+],
+[
+"mlops",
+1.0,
+"normal",
+"MLOps"
+],
+[
+"pytorch",
+1.0,
+"normal",
+"PyTorch"
+],
+[
+"computer-vision",
+0.6,
+"preferred",
+"computer vision"
+],
+[
+"customer-service",
+0.4,
+"normal",
+"customer support"
+]
+],
+"score": 13,
+"status": {
+"machine-learning": "missing",
+"natural-language-processing": "missing",
+"python": "matched",
+"sql": "missing",
+"deep-learning": "missing",
+"statistics": "missing",
+"master-s-degree": "missing",
+"ph.d": "missing",
+"a-b-testing": "missing",
+"airflow": "missing",
+"apache-spark": "missing",
+"aws": "weak",
+"docker": "matched",
+"etl": "missing",
+"kpi-reporting": "missing",
+"kubernetes": "missing",
+"large-language-models": "missing",
+"mlops": "missing",
+"pytorch": "missing",
+"computer-vision": "missing",
+"customer-service": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[0]",
+"sql",
+"evidence",
+"Built REST endpoints with Django and Postgres (SQL) for an order system handling 50,000 orders a day."
+],
+[
+"skills",
+"machine-learning",
+"add",
+null
+],
+[
+"skills",
+"natural-language-processing",
+"add",
+null
+],
+[
+"skills",
+"deep-learning",
+"add",
+null
+],
+[
+"skills",
+"statistics",
+"add",
+null
+],
+[
+"education",
+"master-s-degree",
+"add",
+null
+],
+[
+"education",
+"ph.d",
+"add",
+null
+],
+[
+"skills",
+"a-b-testing",
+"add",
+null
+]
+]
+},
+{
+"jd": "09_ml_engineer.txt",
+"resume": "NURSE_RESUME",
+"title": "Machine Learning Engineer, NLP",
+"company": "Banglalink Digital",
+"keywords": [
+[
+"machine-learning",
+2.61,
+"required",
+"Machine Learning"
+],
+[
+"natural-language-processing",
+2.19,
+"required",
+"NLP"
+],
+[
+"python",
+1.56,
+"required",
+"Python"
+],
+[
+"sql",
+1.56,
+"required",
+"SQL"
+],
+[
+"deep-learning",
+1.3,
+"required",
+"deep learning"
+],
+[
+"statistics",
+1.3,
+"required",
+"statistics"
+],
+[
+"master-s-degree",
+1.04,
+"required",
+"MSc"
+],
+[
+"ph.d",
+1.04,
+"required",
+"Ph.D"
+],
+[
+"a-b-testing",
+1.0,
+"normal",
+"A/B testing"
+],
+[
+"airflow",
+1.0,
+"normal",
+"Airflow"
+],
+[
+"apache-spark",
+1.0,
+"normal",
+"Apache Spark"
+],
+[
+"aws",
+1.0,
+"normal",
+"AWS"
+],
+[
+"docker",
+1.0,
+"normal",
+"Docker"
+],
+[
+"etl",
+1.0,
+"normal",
+"data pipelines"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"metrics"
+],
+[
+"kubernetes",
+1.0,
+"normal",
+"Kubernetes"
+],
+[
+"large-language-models",
+1.0,
+"normal",
+"large language models"
+],
+[
+"mlops",
+1.0,
+"normal",
+"MLOps"
+],
+[
+"pytorch",
+1.0,
+"normal",
+"PyTorch"
+],
+[
+"computer-vision",
+0.6,
+"preferred",
+"computer vision"
+],
+[
+"customer-service",
+0.4,
+"normal",
+"customer support"
+]
+],
+"score": 0,
+"status": {
+"machine-learning": "missing",
+"natural-language-processing": "missing",
+"python": "missing",
+"sql": "missing",
+"deep-learning": "missing",
+"statistics": "missing",
+"master-s-degree": "missing",
+"ph.d": "missing",
+"a-b-testing": "missing",
+"airflow": "missing",
+"apache-spark": "missing",
+"aws": "missing",
+"docker": "missing",
+"etl": "missing",
+"kpi-reporting": "missing",
+"kubernetes": "missing",
+"large-language-models": "missing",
+"mlops": "missing",
+"pytorch": "missing",
+"computer-vision": "missing",
+"customer-service": "missing"
+},
+"suggestions": [
+[
+"skills",
+"machine-learning",
+"add",
+null
+],
+[
+"skills",
+"natural-language-processing",
+"add",
+null
+],
+[
+"skills",
+"python",
+"add",
+null
+],
+[
+"skills",
+"sql",
+"add",
+null
+],
+[
+"skills",
+"deep-learning",
+"add",
+null
+],
+[
+"skills",
+"statistics",
+"add",
+null
+],
+[
+"education",
+"master-s-degree",
+"add",
+null
+],
+[
+"education",
+"ph.d",
+"add",
+null
+]
+]
+},
+{
+"jd": "09_ml_engineer.txt",
+"resume": "TEACHER_RESUME",
+"title": "Machine Learning Engineer, NLP",
+"company": "Banglalink Digital",
+"keywords": [
+[
+"machine-learning",
+2.61,
+"required",
+"Machine Learning"
+],
+[
+"natural-language-processing",
+2.19,
+"required",
+"NLP"
+],
+[
+"python",
+1.56,
+"required",
+"Python"
+],
+[
+"sql",
+1.56,
+"required",
+"SQL"
+],
+[
+"deep-learning",
+1.3,
+"required",
+"deep learning"
+],
+[
+"statistics",
+1.3,
+"required",
+"statistics"
+],
+[
+"master-s-degree",
+1.04,
+"required",
+"MSc"
+],
+[
+"ph.d",
+1.04,
+"required",
+"Ph.D"
+],
+[
+"a-b-testing",
+1.0,
+"normal",
+"A/B testing"
+],
+[
+"airflow",
+1.0,
+"normal",
+"Airflow"
+],
+[
+"apache-spark",
+1.0,
+"normal",
+"Apache Spark"
+],
+[
+"aws",
+1.0,
+"normal",
+"AWS"
+],
+[
+"docker",
+1.0,
+"normal",
+"Docker"
+],
+[
+"etl",
+1.0,
+"normal",
+"data pipelines"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"metrics"
+],
+[
+"kubernetes",
+1.0,
+"normal",
+"Kubernetes"
+],
+[
+"large-language-models",
+1.0,
+"normal",
+"large language models"
+],
+[
+"mlops",
+1.0,
+"normal",
+"MLOps"
+],
+[
+"pytorch",
+1.0,
+"normal",
+"PyTorch"
+],
+[
+"computer-vision",
+0.6,
+"preferred",
+"computer vision"
+],
+[
+"customer-service",
+0.4,
+"normal",
+"customer support"
+]
+],
+"score": 0,
+"status": {
+"machine-learning": "missing",
+"natural-language-processing": "missing",
+"python": "missing",
+"sql": "missing",
+"deep-learning": "missing",
+"statistics": "missing",
+"master-s-degree": "missing",
+"ph.d": "missing",
+"a-b-testing": "missing",
+"airflow": "missing",
+"apache-spark": "missing",
+"aws": "missing",
+"docker": "missing",
+"etl": "missing",
+"kpi-reporting": "missing",
+"kubernetes": "missing",
+"large-language-models": "missing",
+"mlops": "missing",
+"pytorch": "missing",
+"computer-vision": "missing",
+"customer-service": "missing"
+},
+"suggestions": [
+[
+"skills",
+"machine-learning",
+"add",
+null
+],
+[
+"skills",
+"natural-language-processing",
+"add",
+null
+],
+[
+"skills",
+"python",
+"add",
+null
+],
+[
+"skills",
+"sql",
+"add",
+null
+],
+[
+"skills",
+"deep-learning",
+"add",
+null
+],
+[
+"skills",
+"statistics",
+"add",
+null
+],
+[
+"education",
+"master-s-degree",
+"add",
+null
+],
+[
+"education",
+"ph.d",
+"add",
+null
+]
+]
+},
+{
+"jd": "10_hr_recruiter.txt",
+"resume": "DEV_RESUME",
+"title": "HR Executive (Recruitment)",
+"company": "Pathao Ltd.",
+"keywords": [
+[
+"recruitment",
+2.93,
+"required",
+"recruitment"
+],
+[
+"microsoft-office",
+1.56,
+"required",
+"MS Office"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"data-visualization",
+1.0,
+"normal",
+"dashboards"
+],
+[
+"employee-relations",
+1.0,
+"normal",
+"employee relations"
+],
+[
+"hris",
+1.0,
+"normal",
+"Workday"
+],
+[
+"onboarding",
+1.0,
+"normal",
+"onboarding"
+],
+[
+"payroll",
+1.0,
+"normal",
+"payroll processing"
+],
+[
+"report-writing",
+1.0,
+"normal",
+"reports"
+],
+[
+"attention-to-detail",
+0.94,
+"required",
+"attention to detail"
+],
+[
+"communication",
+0.94,
+"required",
+"communication"
+],
+[
+"time-management",
+0.94,
+"required",
+"time management"
+],
+[
+"leadership",
+0.6,
+"normal",
+"leadership"
+],
+[
+"mba",
+0.48,
+"preferred",
+"MBA"
+]
+],
+"score": 7,
+"status": {
+"recruitment": "missing",
+"microsoft-office": "missing",
+"bachelor-s-degree": "matched",
+"data-visualization": "missing",
+"employee-relations": "missing",
+"hris": "missing",
+"onboarding": "missing",
+"payroll": "missing",
+"report-writing": "missing",
+"attention-to-detail": "missing",
+"communication": "missing",
+"time-management": "missing",
+"leadership": "missing",
+"mba": "missing"
+},
+"suggestions": [
+[
+"skills",
+"recruitment",
+"add",
+null
+],
+[
+"skills",
+"microsoft-office",
+"add",
+null
+],
+[
+"skills",
+"data-visualization",
+"add",
+null
+],
+[
+"skills",
+"employee-relations",
+"add",
+null
+],
+[
+"skills",
+"hris",
+"add",
+null
+],
+[
+"skills",
+"onboarding",
+"add",
+null
+],
+[
+"skills",
+"payroll",
+"add",
+null
+],
+[
+"skills",
+"report-writing",
+"add",
+null
+]
+]
+},
+{
+"jd": "10_hr_recruiter.txt",
+"resume": "NURSE_RESUME",
+"title": "HR Executive (Recruitment)",
+"company": "Pathao Ltd.",
+"keywords": [
+[
+"recruitment",
+2.93,
+"required",
+"recruitment"
+],
+[
+"microsoft-office",
+1.56,
+"required",
+"MS Office"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"data-visualization",
+1.0,
+"normal",
+"dashboards"
+],
+[
+"employee-relations",
+1.0,
+"normal",
+"employee relations"
+],
+[
+"hris",
+1.0,
+"normal",
+"Workday"
+],
+[
+"onboarding",
+1.0,
+"normal",
+"onboarding"
+],
+[
+"payroll",
+1.0,
+"normal",
+"payroll processing"
+],
+[
+"report-writing",
+1.0,
+"normal",
+"reports"
+],
+[
+"attention-to-detail",
+0.94,
+"required",
+"attention to detail"
+],
+[
+"communication",
+0.94,
+"required",
+"communication"
+],
+[
+"time-management",
+0.94,
+"required",
+"time management"
+],
+[
+"leadership",
+0.6,
+"normal",
+"leadership"
+],
+[
+"mba",
+0.48,
+"preferred",
+"MBA"
+]
+],
+"score": 7,
+"status": {
+"recruitment": "missing",
+"microsoft-office": "missing",
+"bachelor-s-degree": "matched",
+"data-visualization": "missing",
+"employee-relations": "missing",
+"hris": "missing",
+"onboarding": "missing",
+"payroll": "missing",
+"report-writing": "missing",
+"attention-to-detail": "missing",
+"communication": "missing",
+"time-management": "missing",
+"leadership": "missing",
+"mba": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[2]",
+"data-visualization",
+"evidence",
+"Gave medications and kept charts up to date in the hospital EMR (data visualization)."
+],
+[
+"skills",
+"recruitment",
+"add",
+null
+],
+[
+"skills",
+"microsoft-office",
+"add",
+null
+],
+[
+"skills",
+"employee-relations",
+"add",
+null
+],
+[
+"skills",
+"hris",
+"add",
+null
+],
+[
+"skills",
+"onboarding",
+"add",
+null
+],
+[
+"skills",
+"payroll",
+"add",
+null
+],
+[
+"skills",
+"report-writing",
+"add",
+null
+]
+]
+},
+{
+"jd": "10_hr_recruiter.txt",
+"resume": "TEACHER_RESUME",
+"title": "HR Executive (Recruitment)",
+"company": "Pathao Ltd.",
+"keywords": [
+[
+"recruitment",
+2.93,
+"required",
+"recruitment"
+],
+[
+"microsoft-office",
+1.56,
+"required",
+"MS Office"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"data-visualization",
+1.0,
+"normal",
+"dashboards"
+],
+[
+"employee-relations",
+1.0,
+"normal",
+"employee relations"
+],
+[
+"hris",
+1.0,
+"normal",
+"Workday"
+],
+[
+"onboarding",
+1.0,
+"normal",
+"onboarding"
+],
+[
+"payroll",
+1.0,
+"normal",
+"payroll processing"
+],
+[
+"report-writing",
+1.0,
+"normal",
+"reports"
+],
+[
+"attention-to-detail",
+0.94,
+"required",
+"attention to detail"
+],
+[
+"communication",
+0.94,
+"required",
+"communication"
+],
+[
+"time-management",
+0.94,
+"required",
+"time management"
+],
+[
+"leadership",
+0.6,
+"normal",
+"leadership"
+],
+[
+"mba",
+0.48,
+"preferred",
+"MBA"
+]
+],
+"score": 7,
+"status": {
+"recruitment": "missing",
+"microsoft-office": "missing",
+"bachelor-s-degree": "matched",
+"data-visualization": "missing",
+"employee-relations": "missing",
+"hris": "missing",
+"onboarding": "missing",
+"payroll": "missing",
+"report-writing": "missing",
+"attention-to-detail": "missing",
+"communication": "missing",
+"time-management": "missing",
+"leadership": "missing",
+"mba": "missing"
+},
+"suggestions": [
+[
+"skills",
+"recruitment",
+"add",
+null
+],
+[
+"skills",
+"microsoft-office",
+"add",
+null
+],
+[
+"skills",
+"data-visualization",
+"add",
+null
+],
+[
+"skills",
+"employee-relations",
+"add",
+null
+],
+[
+"skills",
+"hris",
+"add",
+null
+],
+[
+"skills",
+"onboarding",
+"add",
+null
+],
+[
+"skills",
+"payroll",
+"add",
+null
+],
+[
+"skills",
+"report-writing",
+"add",
+null
+]
+]
+},
+{
+"jd": "demo_jd.txt",
+"resume": "DEV_RESUME",
+"title": "Data Analyst",
+"company": "Northwind Retail",
+"keywords": [
+[
+"sql",
+2.14,
+"required",
+"SQL"
+],
+[
+"data-analysis",
+1.56,
+"required",
+"data analysis"
+],
+[
+"pandas",
+1.56,
+"required",
+"pandas"
+],
+[
+"python",
+1.56,
+"required",
+"Python"
+],
+[
+"microsoft-excel",
+1.3,
+"required",
+"Advanced Excel"
+],
+[
+"statistics",
+1.3,
+"required",
+"Statistics"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"a-b-testing",
+1.0,
+"normal",
+"A/B testing"
+],
+[
+"data-visualization",
+1.0,
+"normal",
+"dashboards"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"KPI reporting"
+],
+[
+"postgresql",
+1.0,
+"normal",
+"PostgreSQL"
+],
+[
+"power-bi",
+1.0,
+"normal",
+"Power BI"
+],
+[
+"communication",
+0.78,
+"required",
+"written and verbal communication"
+],
+[
+"airflow",
+0.6,
+"preferred",
+"Airflow"
+],
+[
+"dbt",
+0.6,
+"preferred",
+"dbt"
+],
+[
+"r-lang",
+0.6,
+"preferred",
+"R"
+],
+[
+"stakeholder-management",
+0.6,
+"normal",
+"stakeholders"
+],
+[
+"tableau",
+0.6,
+"preferred",
+"Tableau"
+]
+],
+"score": 20,
+"status": {
+"sql": "missing",
+"data-analysis": "missing",
+"pandas": "missing",
+"python": "matched",
+"microsoft-excel": "missing",
+"statistics": "missing",
+"bachelor-s-degree": "matched",
+"a-b-testing": "missing",
+"data-visualization": "missing",
+"kpi-reporting": "missing",
+"postgresql": "matched",
+"power-bi": "missing",
+"communication": "missing",
+"airflow": "missing",
+"dbt": "missing",
+"r-lang": "missing",
+"stakeholder-management": "missing",
+"tableau": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[0]",
+"postgresql",
+"wording",
+"Built REST endpoints with Django and PostgreSQL for an order system handling 50,000 orders a day."
+],
+[
+"skills",
+"sql",
+"add",
+null
+],
+[
+"skills",
+"data-analysis",
+"add",
+null
+],
+[
+"skills",
+"pandas",
+"add",
+null
+],
+[
+"skills",
+"microsoft-excel",
+"add",
+null
+],
+[
+"skills",
+"statistics",
+"add",
+null
+],
+[
+"skills",
+"a-b-testing",
+"add",
+null
+],
+[
+"skills",
+"data-visualization",
+"add",
+null
+]
+]
+},
+{
+"jd": "demo_jd.txt",
+"resume": "NURSE_RESUME",
+"title": "Data Analyst",
+"company": "Northwind Retail",
+"keywords": [
+[
+"sql",
+2.14,
+"required",
+"SQL"
+],
+[
+"data-analysis",
+1.56,
+"required",
+"data analysis"
+],
+[
+"pandas",
+1.56,
+"required",
+"pandas"
+],
+[
+"python",
+1.56,
+"required",
+"Python"
+],
+[
+"microsoft-excel",
+1.3,
+"required",
+"Advanced Excel"
+],
+[
+"statistics",
+1.3,
+"required",
+"Statistics"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"a-b-testing",
+1.0,
+"normal",
+"A/B testing"
+],
+[
+"data-visualization",
+1.0,
+"normal",
+"dashboards"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"KPI reporting"
+],
+[
+"postgresql",
+1.0,
+"normal",
+"PostgreSQL"
+],
+[
+"power-bi",
+1.0,
+"normal",
+"Power BI"
+],
+[
+"communication",
+0.78,
+"required",
+"written and verbal communication"
+],
+[
+"airflow",
+0.6,
+"preferred",
+"Airflow"
+],
+[
+"dbt",
+0.6,
+"preferred",
+"dbt"
+],
+[
+"r-lang",
+0.6,
+"preferred",
+"R"
+],
+[
+"stakeholder-management",
+0.6,
+"normal",
+"stakeholders"
+],
+[
+"tableau",
+0.6,
+"preferred",
+"Tableau"
+]
+],
+"score": 6,
+"status": {
+"sql": "missing",
+"data-analysis": "missing",
+"pandas": "missing",
+"python": "missing",
+"microsoft-excel": "missing",
+"statistics": "missing",
+"bachelor-s-degree": "matched",
+"a-b-testing": "missing",
+"data-visualization": "missing",
+"kpi-reporting": "missing",
+"postgresql": "missing",
+"power-bi": "missing",
+"communication": "missing",
+"airflow": "missing",
+"dbt": "missing",
+"r-lang": "missing",
+"stakeholder-management": "missing",
+"tableau": "missing"
+},
+"suggestions": [
+[
+"experience[0].bullets[2]",
+"data-visualization",
+"evidence",
+"Gave medications and kept charts up to date in the hospital EMR (data visualization)."
+],
+[
+"skills",
+"sql",
+"add",
+null
+],
+[
+"skills",
+"data-analysis",
+"add",
+null
+],
+[
+"skills",
+"pandas",
+"add",
+null
+],
+[
+"skills",
+"python",
+"add",
+null
+],
+[
+"skills",
+"microsoft-excel",
+"add",
+null
+],
+[
+"skills",
+"statistics",
+"add",
+null
+],
+[
+"skills",
+"a-b-testing",
+"add",
+null
+]
+]
+},
+{
+"jd": "demo_jd.txt",
+"resume": "TEACHER_RESUME",
+"title": "Data Analyst",
+"company": "Northwind Retail",
+"keywords": [
+[
+"sql",
+2.14,
+"required",
+"SQL"
+],
+[
+"data-analysis",
+1.56,
+"required",
+"data analysis"
+],
+[
+"pandas",
+1.56,
+"required",
+"pandas"
+],
+[
+"python",
+1.56,
+"required",
+"Python"
+],
+[
+"microsoft-excel",
+1.3,
+"required",
+"Advanced Excel"
+],
+[
+"statistics",
+1.3,
+"required",
+"Statistics"
+],
+[
+"bachelor-s-degree",
+1.04,
+"required",
+"Bachelor's degree"
+],
+[
+"a-b-testing",
+1.0,
+"normal",
+"A/B testing"
+],
+[
+"data-visualization",
+1.0,
+"normal",
+"dashboards"
+],
+[
+"kpi-reporting",
+1.0,
+"normal",
+"KPI reporting"
+],
+[
+"postgresql",
+1.0,
+"normal",
+"PostgreSQL"
+],
+[
+"power-bi",
+1.0,
+"normal",
+"Power BI"
+],
+[
+"communication",
+0.78,
+"required",
+"written and verbal communication"
+],
+[
+"airflow",
+0.6,
+"preferred",
+"Airflow"
+],
+[
+"dbt",
+0.6,
+"preferred",
+"dbt"
+],
+[
+"r-lang",
+0.6,
+"preferred",
+"R"
+],
+[
+"stakeholder-management",
+0.6,
+"normal",
+"stakeholders"
+],
+[
+"tableau",
+0.6,
+"preferred",
+"Tableau"
+]
+],
+"score": 6,
+"status": {
+"sql": "missing",
+"data-analysis": "missing",
+"pandas": "missing",
+"python": "missing",
+"microsoft-excel": "missing",
+"statistics": "missing",
+"bachelor-s-degree": "matched",
+"a-b-testing": "missing",
+"data-visualization": "missing",
+"kpi-reporting": "missing",
+"postgresql": "missing",
+"power-bi": "missing",
+"communication": "missing",
+"airflow": "missing",
+"dbt": "missing",
+"r-lang": "missing",
+"stakeholder-management": "missing",
+"tableau": "missing"
+},
+"suggestions": [
+[
+"skills",
+"sql",
+"add",
+null
+],
+[
+"skills",
+"data-analysis",
+"add",
+null
+],
+[
+"skills",
+"pandas",
+"add",
+null
+],
+[
+"skills",
+"python",
+"add",
+null
+],
+[
+"skills",
+"microsoft-excel",
+"add",
+null
+],
+[
+"skills",
+"statistics",
+"add",
+null
+],
+[
+"skills",
+"a-b-testing",
+"add",
+null
+],
+[
+"skills",
+"data-visualization",
+"add",
+null
+]
+]
+}
+]
+}

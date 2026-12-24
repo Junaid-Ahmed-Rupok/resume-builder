@@ -30,7 +30,7 @@ function boot(platform) {
       saveFile: async (name, text) => { sent.push({ type: "file", name, text }); return true; },
     };
   }
-  for (const f of ["render.js", "i18n.js", "samples.js", "app.js"]) w.eval(fs.readFileSync(path.join(DIR, f), "utf8"));
+  for (const f of ["render.js", "i18n.js", "samples.js", "skills.js", "tailor.js", "app.js"]) w.eval(fs.readFileSync(path.join(DIR, f), "utf8"));
   const $ = (s) => w.document.querySelector(s);
   const $$ = (s) => [...w.document.querySelectorAll(s)];
   const click = (text) => {
@@ -135,4 +135,45 @@ test("Bangla screens, and restoring a backup", async () => {
   await sleep(100);
   assert.deepEqual(app.$$(".card-title").map((x) => x.textContent), ["Old"]);
   assert.deepEqual(app.errors, []);
+});
+
+test("Tailor to a job: paste a post, get a tailored copy, tick what's true, save the PDF", async () => {
+  const app = boot("android");
+  const post = fs.readFileSync(path.join(__dirname, "..", "..", "apps", "tailoring", "demo_jd.txt"), "utf8");
+  app.click("Tailor to a job");
+  app.click("Make my tailored CV");
+  assert.ok(app.$("#toast").textContent.includes("Paste the job post first"));
+  app.type("#jd-text", post);
+  app.click("Make my tailored CV");
+  assert.ok(app.$(".match-card").textContent.includes("Data Analyst at Northwind Retail"));
+  const before = parseInt(app.$(".mn.before strong").textContent, 10);
+  const now = () => parseInt(app.$("#match-now").textContent, 10);
+  assert.ok(now() >= before);
+  const store = () => JSON.parse(app.w.localStorage.getItem("seamline.offline.v1"));
+  const tailored = store().resumes[0];
+  assert.equal(tailored.title, "Data Analyst at Northwind Retail");
+  assert.equal(tailored.doc.basics.name, "Ayesha Rahman");
+  // Ticking a skill the person says they have adds it and raises the match.
+  const skill = app.$$(".opt input").find((x) => x.id.startsWith("opt-k"));
+  assert.ok(skill, "no skill to tick");
+  const was = now();
+  skill.checked = true;
+  skill.dispatchEvent(new app.w.Event("change"));
+  assert.ok(now() > was);
+  assert.ok(store().resumes[0].doc.skills[0].items.length > tailored.doc.skills[0].items.length);
+  app.click("Save PDF");
+  await sleep(20);
+  assert.equal(app.sent.at(-1).type, "print");
+  app.click("Back");
+  assert.ok(app.$(".chip.job"));
+  assert.deepEqual(app.errors, []);
+});
+
+test("Tailor to a job: a post with no skills says so", () => {
+  const app = boot("browser");
+  app.click("Tailor to a job");
+  app.type("#jd-text", "আমরা লোক নিচ্ছি");
+  app.click("Make my tailored CV");
+  assert.ok(app.$("#toast").textContent.includes("couldn't find any skills"));
+  assert.ok(app.$("#jd-text"));
 });

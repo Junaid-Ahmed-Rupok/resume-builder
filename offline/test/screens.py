@@ -50,6 +50,17 @@ with sync_playwright() as p:
     phone.wait_for_timeout(500)
     phone.screenshot(path=OUT / "phone-5-bangla-preview.png")
 
+    # Tailor to a job: paste a post and get the tailored copy.
+    post = (BUILDER.parent.parent / "apps" / "tailoring" / "demo_jd.txt").read_text(encoding="utf-8")
+    tail = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2, locale="en-US")
+    watch(tail)
+    tail.goto(URL)
+    tail.get_by_role("button", name="Tailor to a job", exact=True).click()
+    tail.fill("#jd-text", post)
+    tail.get_by_role("button", name="Make my tailored CV").click()
+    tail.wait_for_timeout(300)
+    tail.screenshot(path=OUT / "phone-6-tailored.png", full_page=True)
+
     desk = browser.new_page(viewport={"width": 1366, "height": 800}, locale="en-US")
     watch(desk)
     desk.goto(URL)
