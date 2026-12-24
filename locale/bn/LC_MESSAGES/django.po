@@ -46,47 +46,140 @@ msgstr "শর্তাবলি"
 msgid "Resumes that fit the job, and academic CVs that build themselves. Free to download. Made in Dhaka."
 msgstr "চাকরির সাথে মানানসই রেজিউমি, আর নিজে থেকেই গড়ে ওঠা একাডেমিক সিভি। ডাউনলোড ফ্রি। ঢাকায় তৈরি।"
 
+msgid "One life of work, cut to fit every job."
+msgstr "আপনার কাজের গল্প একটাই। প্রতিটি চাকরিতে মানিয়ে নিন।"
+
+msgid "Paste a job post. See which words your resume is missing, reword your own bullets to fit, and download the PDF free."
+msgstr "চাকরির বিজ্ঞপ্তি পেস্ট করুন। রেজিউমিতে কোন শব্দগুলো নেই দেখুন, নিজের লেখাই একটু গুছিয়ে নিন, আর ফ্রিতে পিডিএফ ডাউনলোড করুন।"
+
+msgid "Bring in my old resume"
+msgstr "আমার পুরোনো রেজিউমি আনুন"
+
+msgid "Start from scratch"
+msgstr "নতুন করে শুরু করুন"
+
+msgid "No sign-up. No card. Nothing that renews."
+msgstr "সাইন-আপ নেই। কার্ড নেই। নিজে থেকে টাকা কাটার কিছু নেই।"
+
+msgid "Woven for:"
+msgstr "যে চাকরির জন্য:"
+
+msgid "Pause motion"
+msgstr "নড়াচড়া থামান"
+
+msgid "Play motion"
+msgstr "আবার চালান"
+
+msgid "Watch a resume pull itself straight"
+msgstr "দেখুন, রেজিউমি কীভাবে গুছিয়ে ওঠে"
+
+msgid "Loose threads mean a poor match. Accept an edit that's true and they fall into line. This is the real tool, on a sample resume."
+msgstr "সুতা এলোমেলো মানে মিল কম। যে পরিবর্তনটি সত্য সেটি নিন, সুতা সোজা হয়ে যাবে। এটি আসল টুল, একটি নমুনা রেজিউমির ওপর চলছে।"
+
+msgid "From old resume to sent, in one sitting"
+msgstr "পুরোনো রেজিউমি থেকে আবেদন, এক বসাতেই"
+
+msgid "Bring in what you have"
+msgstr "যা আছে তাই আনুন"
+
+msgid "Drop in a PDF or Word file, or paste the text. It lands in the right boxes, and anything we can't place is shown to you."
+msgstr "পিডিএফ বা ওয়ার্ড ফাইল দিন, অথবা লেখা পেস্ট করুন। সব ঠিক ঘরে বসে যাবে, আর যা বসানো যায়নি তা আপনাকে দেখানো হবে।"
+
+msgid "Fix the weak spots"
+msgstr "দুর্বল জায়গা ঠিক করুন"
+
+msgid "The resume check reads along as you type and says what to change first: a missing number, a soft opening, a line that runs too long."
+msgstr "লেখার সাথে সাথে রেজিউমি যাচাই হয়, আর আগে কী বদলাবেন তা বলে দেয়: কোথাও সংখ্যা নেই, শুরুটা দুর্বল, বা লাইনটা বেশি লম্বা।"
+
+msgid "Fit it to the job"
+msgstr "চাকরির সাথে মিলিয়ে নিন"
+
+msgid "Paste the job post. Accept only the edits that are true for you. We never add skills or numbers you didn't give us."
+msgstr "চাকরির বিজ্ঞপ্তি পেস্ট করুন। শুধু আপনার ক্ষেত্রে সত্য এমন পরিবর্তন নিন। আপনি দেননি এমন দক্ষতা বা সংখ্যা আমরা কখনও যোগ করি না।"
+
+msgid "Seven layouts, eight colours"
+msgstr "সাতটি লেআউট, আটটি রং"
+
+msgid "Pay once, or not at all"
+msgstr "একবার দিন, নয়তো একেবারেই না"
+
+msgid "Building and downloading is free. Premium is a pass you buy once: it runs for 30 days or a year, then simply ends. We never keep your card, so there's nothing to cancel."
+msgstr "তৈরি আর ডাউনলোড ফ্রি। প্রিমিয়াম একবার কেনা একটি পাস: ৩০ দিন বা এক বছর চলে, তারপর নিজেই শেষ। আপনার কার্ডের তথ্য আমরা রাখি না, তাই বাতিল করারও কিছু নেই।"
+
+msgid "The next job post is already open in another tab"
+msgstr "পরের চাকরির বিজ্ঞপ্তি তো পাশের ট্যাবেই খোলা"
+
+msgid "Resume examples"
+msgstr "রেজিউমির উদাহরণ"
+
+msgid "Free tools"
+msgstr "ফ্রি টুল"
+
+msgid "Pay with bKash"
+msgstr "বিকাশে পেমেন্ট করুন"
+
+msgid "One payment. It never renews."
+msgstr "একবারই পেমেন্ট। নিজে থেকে আর কখনও টাকা কাটবে না।"
+
+msgid "Open bKash and pay"
+msgstr "বিকাশ অ্যাপ খুলে পেমেন্ট করুন"
+
+msgid "Tap <strong>%(action)s</strong> and enter this number:"
+msgstr "<strong>%(action)s</strong> চেপে এই নম্বরটি দিন:"
+
+msgid "Amount"
+msgstr "পরিমাণ"
+
+msgid "Copy the TrxID"
+msgstr "TrxID কপি করুন"
+
+msgid "bKash shows it when the payment goes through, and sends it by SMS. It's 10 letters and numbers."
+msgstr "পেমেন্ট হয়ে গেলে বিকাশ এটি দেখায়, এসএমএসেও পাঠায়। ১০টি অক্ষর ও সংখ্যা।"
+
+msgid "Tell us it's paid"
+msgstr "আমাদের জানান"
+
+msgid "Last 4 digits of the number you paid from"
+msgstr "যে নম্বর থেকে দিয়েছেন তার শেষ ৪টি সংখ্যা"
+
+msgid "Switch Premium on"
+msgstr "প্রিমিয়াম চালু করুন"
+
+msgid "Send the TrxID"
+msgstr "TrxID পাঠান"
+
+msgid "Premium starts right away while we check the payment with bKash."
+msgstr "আমরা বিকাশে পেমেন্ট মিলিয়ে দেখার মধ্যেই প্রিমিয়াম চালু হয়ে যায়।"
+
+msgid "We check each payment by hand, usually the same day."
+msgstr "প্রতিটি পেমেন্ট আমরা নিজে মিলিয়ে দেখি, সাধারণত একই দিনে।"
+
+msgid "We never ask for your bKash PIN or a code."
+msgstr "আমরা কখনও আপনার বিকাশ পিন বা কোনো কোড চাই না।"
+
+msgid "Premium is on"
+msgstr "প্রিমিয়াম চালু আছে"
+
+msgid "Thank you. We're checking your payment"
+msgstr "ধন্যবাদ। আপনার পেমেন্ট মিলিয়ে দেখছি"
+
+msgid "Premium is already on, so carry on working. A person matches your TrxID with bKash, usually the same day, and your days start counting then."
+msgstr "প্রিমিয়াম এর মধ্যেই চালু, কাজ চালিয়ে যান। একজন মানুষ আপনার TrxID বিকাশের সাথে মিলিয়ে দেখেন, সাধারণত একই দিনে। দিন গোনা তখনই শুরু হয়।"
+
+msgid "A person matches your TrxID with bKash, usually the same day. Premium switches on as soon as it matches. This page updates by itself."
+msgstr "একজন মানুষ আপনার TrxID বিকাশের সাথে মিলিয়ে দেখেন, সাধারণত একই দিনে। মিললেই প্রিমিয়াম চালু হবে। এই পাতা নিজে থেকেই হালনাগাদ হয়।"
+
+msgid "You're on the free plan"
+msgstr "আপনি ফ্রি প্ল্যানে আছেন"
+
 msgid "Job resume"
 msgstr "চাকরির রেজিউমি"
-
-msgid "Tailor your resume to any job in 60 seconds."
-msgstr "৬০ সেকেন্ডে যেকোনো চাকরির জন্য আপনার রেজিউমি মানিয়ে নিন।"
-
-msgid "Paste the job description. See which keywords you're missing. Accept only the edits that are true for you, and save a version for that job."
-msgstr "চাকরির বিজ্ঞপ্তি পেস্ট করুন। কোন কিওয়ার্ড বাদ পড়েছে দেখুন। শুধু আপনার ক্ষেত্রে সত্য এমন পরিবর্তনগুলোই নিন, আর সেই চাকরির জন্য একটি সংস্করণ সেভ করুন।"
-
-msgid "Start free, no sign-up"
-msgstr "ফ্রিতে শুরু করুন, সাইন-আপ লাগবে না"
 
 msgid "See templates"
 msgstr "টেমপ্লেট দেখুন"
 
-msgid "Free PDF download"
-msgstr "ফ্রি পিডিএফ ডাউনলোড"
-
-msgid "No email wall"
-msgstr "ইমেইল দিতে হবে না"
-
-msgid "Your academic CV, from BibTeX to PDF in minutes."
-msgstr "BibTeX থেকে পিডিএফ, কয়েক মিনিটে আপনার একাডেমিক সিভি।"
-
 msgid "Import publications from a BibTeX file or your ORCID iD. Pick APA or IEEE. Your name is highlighted in every author list, and long CVs paginate cleanly."
 msgstr "BibTeX ফাইল বা ORCID iD থেকে প্রকাশনা আনুন। APA বা IEEE বেছে নিন। প্রতিটি লেখক তালিকায় আপনার নাম হাইলাইট থাকে, আর লম্বা সিভিও পরিষ্কারভাবে পৃষ্ঠায় ভাগ হয়।"
-
-msgid "Import my publications"
-msgstr "আমার প্রকাশনা আনুন"
-
-msgid "See a sample CV"
-msgstr "একটি নমুনা সিভি দেখুন"
-
-msgid "BibTeX and ORCID import"
-msgstr "BibTeX ও ORCID থেকে আনা"
-
-msgid "APA 7 and IEEE"
-msgstr "APA 7 ও IEEE"
-
-msgid "Tailor to a program or professor"
-msgstr "প্রোগ্রাম বা অধ্যাপকের সাথে মিলিয়ে নিন"
 
 msgid "Paste a job post"
 msgstr "চাকরির বিজ্ঞপ্তি পেস্ট করুন"
@@ -102,39 +195,6 @@ msgstr "সাজিয়ে দেখান"
 
 msgid "On your CV"
 msgstr "আপনার সিভিতে"
-
-msgid "Free download, really"
-msgstr "সত্যিই ফ্রি ডাউনলোড"
-
-msgid "Edits you can stand behind"
-msgstr "যে পরিবর্তনের দায় আপনি নিতে পারেন"
-
-msgid "Suggestions reword what you wrote. They never invent skills or numbers."
-msgstr "পরামর্শগুলো আপনার লেখাই নতুন করে বলে। কোনো দক্ষতা বা সংখ্যা বানিয়ে দেয় না।"
-
-msgid "One small credit line"
-msgstr "ছোট্ট একটি কৃতজ্ঞতা লাইন"
-
-msgid "How it works"
-msgstr "যেভাবে কাজ করে"
-
-msgid "One resume, a version for every job"
-msgstr "একটি রেজিউমি, প্রতিটি চাকরির জন্য আলাদা সংস্করণ"
-
-msgid "Write it once"
-msgstr "একবার লিখুন"
-
-msgid "Paste a job description"
-msgstr "চাকরির বিজ্ঞপ্তি পেস্ট করুন"
-
-msgid "Save the version, download"
-msgstr "সংস্করণ সেভ করুন, ডাউনলোড করুন"
-
-msgid "Clean layouts that read well by people and by hiring software"
-msgstr "পরিষ্কার লেআউট, যা মানুষ ও নিয়োগ সফটওয়্যার দুজনেই সহজে পড়ে"
-
-msgid "Free to use. Premium is priced for where you live."
-msgstr "ব্যবহার ফ্রি। প্রিমিয়ামের দাম আপনার দেশ অনুযায়ী।"
 
 msgid "See pricing"
 msgstr "মূল্য দেখুন"

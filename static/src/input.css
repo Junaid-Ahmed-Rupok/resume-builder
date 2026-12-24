@@ -15,18 +15,33 @@
 @font-face { font-family: "Noto Sans Bengali"; font-weight: 400; font-display: swap; src: url("../fonts/web/NotoSansBengali-Regular.woff2") format("woff2"); unicode-range: U+0980-09FF, U+200C-200D, U+25CC; }
 @font-face { font-family: "Noto Sans Bengali"; font-weight: 700; font-display: swap; src: url("../fonts/web/NotoSansBengali-Bold.woff2") format("woff2"); unicode-range: U+0980-09FF, U+200C-200D, U+25CC; }
 
+/* Headings: Anek, one family drawn for both Latin and Bangla (Ek Type, OFL) */
+@font-face { font-family: "Anek"; font-weight: 100 800; font-display: swap; src: url("../fonts/web/AnekLatin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+200E-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Anek"; font-weight: 100 800; font-display: swap; src: url("../fonts/web/AnekBangla.woff2") format("woff2"); unicode-range: U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC; }
+
 @theme {
+  --font-display: "Anek", "Inter", "Noto Sans Bengali", ui-sans-serif, sans-serif;
   --font-sans: "Inter", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 
-  /* Primary: indigo, for the job-resume side and all main actions */
-  --color-primary-50: #EEF2FF;
-  --color-primary-100: #E0E7FF;
-  --color-primary-200: #C7D2FE;
-  --color-primary-500: #6366F1;
-  --color-primary-600: #4F46E5;
-  --color-primary-700: #4338CA;
-  --color-primary-800: #3730A3;
-  --color-primary-900: #312E81;
+  /* Primary: indigo, the dye Bengal was known for. 950 is the vat: hero, closing band, preview desk. */
+  --color-primary-50: #F1F1FD;
+  --color-primary-100: #E2E1FB;
+  --color-primary-200: #CBC9F6;
+  --color-primary-300: #A9A5F0;
+  --color-primary-500: #6A62E6;
+  --color-primary-600: #4338C9;
+  --color-primary-700: #352CA6;
+  --color-primary-800: #28217F;
+  --color-primary-900: #1C185C;
+  --color-primary-950: #13103F;
+
+  /* Marigold: the one bright thread. It marks what fits the job, and the main button on indigo. */
+  --color-marigold-200: #FFE3A3;
+  --color-marigold-300: #FFCC5C;
+  --color-marigold-400: #FFB627;
+
+  /* Muslin: the pale cloth behind quiet sections */
+  --color-muslin: #F4F5FB;
 
   /* Accent: teal, for the academic-CV side. Buttons use 700 (600 fails AA with white text) */
   --color-accent-50: #F0FDFA;
@@ -73,6 +88,8 @@
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-white text-ink-900 font-sans antialiased; }
+  /* .doc is the resume itself, which keeps its own type */
+  :where(h1, h2, h3):not(:where(.doc, .doc *)) { font-family: var(--font-display); letter-spacing: -0.015em; }
   :focus-visible { outline: 2px solid var(--color-primary-600); outline-offset: 2px; border-radius: 4px; }
   [x-cloak] { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
@@ -85,9 +102,12 @@
 @utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold transition-colors duration-150; }
 @utility btn-primary { @apply btn bg-primary-600 text-white shadow-sm hover:bg-primary-700; }
 @utility btn-accent { @apply btn bg-accent-700 text-white shadow-sm hover:bg-accent-800; }
+@utility btn-gold { @apply btn bg-marigold-400 text-primary-950 hover:bg-marigold-300; }
+@utility btn-dark-ghost { @apply btn border border-primary-300/60 text-white hover:bg-white/10; }
 @utility btn-ghost { @apply btn border border-ink-300 bg-white text-ink-900 hover:bg-ink-50; }
 @utility btn-sm { @apply min-h-9 px-3 text-xs; }
 @utility card { @apply rounded-lg border border-ink-200 bg-white shadow-soft; }
+@utility display { @apply font-display font-bold text-balance; letter-spacing: -0.025em; line-height: 1.02; }
 @utility input { @apply w-full rounded-md border border-ink-500 bg-white px-3 py-2 text-base text-ink-900 placeholder:text-ink-500; }
 @utility label { @apply mb-1 block text-sm font-medium text-ink-700; }
 @utility eyebrow { @apply text-sm font-medium text-primary-700; }
@@ -99,6 +119,39 @@
 @utility diff-del { @apply rounded-sm bg-removed-bg px-0.5 text-removed-fg line-through; }
 @utility kw { @apply rounded-sm bg-suggest-bg px-0.5 text-suggest-fg underline decoration-dotted decoration-2 underline-offset-2; }
 @utility paper { @apply bg-white shadow-paper; }
+
+/* Bangla letters are taller and hang from a bar, so big headings need more room between lines */
+:lang(bn) .display { line-height: 1.28; letter-spacing: 0; }
+html:lang(bn) .loom h1.display { font-size: clamp(2.3rem, 5.4vw, 4.1rem); }
+
+/* Site header: white on most pages, indigo above the home page's loom */
+.site-header { --hover: var(--color-primary-50); background: rgb(255 255 255 / 0.92); border-bottom: 1px solid var(--color-ink-200); color: var(--color-ink-900); backdrop-filter: blur(10px); }
+.site-header[data-tone="dark"] { --hover: rgb(255 255 255 / 0.1); background: rgb(19 16 63 / 0.94); border-color: rgb(169 165 240 / 0.22); color: #fff; }
+.site-header .nav-link:hover { background: var(--hover); }
+.site-header .is-active { box-shadow: inset 0 -2px var(--color-marigold-400); border-radius: 0; }
+.site-header .nav-cta { background: var(--color-primary-600); color: #fff; }
+.site-header[data-tone="dark"] .nav-cta { background: #fff; color: var(--color-primary-900); }
+.site-header .nav-drawer { border-top: 1px solid rgb(169 165 240 / 0.3); }
+
+/* ---------- The loom: threads weave a resume, unravel, and weave it again for another job.
+   static/js/loom.js draws the threads and moves the rows; without it the sheet just shows. ---------- */
+.loom { position: relative; isolation: isolate; overflow: hidden; background: var(--color-primary-950); color: #fff; }
+.loom > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.loom-sheet { position: relative; background: #fff; color: #1e1b4b; border-radius: 3px; padding: 1.6rem 1.5rem 1.7rem; font-size: 0.75rem; line-height: 1.45;
+  box-shadow: 0 0 0 1px rgb(169 165 240 / 0.35), 0 30px 80px rgb(5 3 30 / 0.55); }
+.loom-row { will-change: clip-path; padding-block: 0.16rem; }
+.loom-row mark { background: linear-gradient(var(--color-marigold-300), var(--color-marigold-300)) 0 100% / 100% 0.42em no-repeat; color: inherit; font-weight: 600; }
+.loom-row--head { margin-top: 0.7rem; font-weight: 700; color: var(--color-primary-700); border-bottom: 1px solid var(--color-primary-200); }
+
+/* A match score as cloth: loose threads at 0, straight and even at 100 (loom.js) */
+.weave { display: block; width: 100%; height: 3.5rem; }
+
+/* Template rail: slides sideways, one sheet at a time */
+.rail { display: flex; gap: 1.75rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 1rem max(1rem, calc((100vw - 72rem) / 2 + 1.5rem)) 2rem; scrollbar-width: thin; scrollbar-color: var(--color-primary-300) transparent; }
+.rail > * { flex: 0 0 min(72vw, 19rem); scroll-snap-align: center; }
+
+/* The desk under the live preview: warp threads on indigo */
+.desk { background: repeating-linear-gradient(90deg, rgb(169 165 240 / 0.07) 0 1px, transparent 1px 7px), var(--color-primary-950); }
 
 /* Live preview sheet: real paper size with the same margins as the PDF, and a
    dashed line where each page ends (the PDF also avoids splitting entries). */

@@ -5,10 +5,9 @@
   <div class="flex items-center justify-between gap-3">
     <p class="truncate text-sm font-semibold">{{ title|default:"Your job post" }}</p>
     <div class="flex shrink-0 items-center gap-2 text-sm"><span class="text-ink-700">Match</span>
-      <span class="rounded-md bg-ink-100 px-2 py-0.5 font-bold tabular-nums" x-text="after ? '{{ after }}' : '{{ score }}'">{{ score }}</span><span class="text-ink-700">/ 100</span></div>
+      <span class="rounded-md bg-ink-100 px-2 py-0.5 font-display text-lg font-bold tabular-nums" x-text="after ? '{{ after }}' : '{{ score }}'">{{ score }}</span><span class="text-ink-700">/ 100</span></div>
   </div>
-  <div class="mt-3 h-2 rounded-full bg-ink-100" role="progressbar" aria-label="Keyword match" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="after ? {{ after }} : {{ score }}">
-    <div class="h-2 rounded-full bg-primary-600 transition-[width] duration-500" style="width:{{ score }}%" :style="'width:' + (after ? {{ after }} : {{ score }}) + '%'"></div></div>
+  <canvas class="weave mt-3" data-score="{{ score }}" :data-score="after ? {{ after }} : {{ score }}" role="img" aria-label="Threads that straighten as the match gets better"></canvas>
   <div class="mt-4 flex flex-wrap gap-2">
     {% for k in matched %}<span class="chip-match">{% icon "circle-check" "size-3.5" %}{{ k }}</span>{% endfor %}
     {% for k in weak %}<span class="chip-weak">{% icon "circle-alert" "size-3.5" %}{{ k }}</span>{% endfor %}

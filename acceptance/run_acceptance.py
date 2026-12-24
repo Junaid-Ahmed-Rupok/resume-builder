@@ -50,6 +50,10 @@ CASES = [
     ("minimal", "en", INDUSTRY_SAMPLE),
     ("minimal", "bn", BD_SAMPLE),
     ("bd", "bn", BD_SAMPLE),
+    ("bold", "en", INDUSTRY_SAMPLE),
+    ("bold", "bn", BD_SAMPLE),
+    ("sidebar", "en", INDUSTRY_SAMPLE),
+    ("sidebar", "bn", BD_SAMPLE),
     ("academic", "en+bn", ACADEMIC_SAMPLE),
 ]
 SIZES = ["A4", "Letter"]

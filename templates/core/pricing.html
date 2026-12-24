@@ -1,82 +1,64 @@
 {% extends "layout.html" %}{% load ui i18n %}
 {% block title %}Pricing · {{ SITE_NAME }}{% endblock %}
-{% block meta_description %}Free to build and download. One Premium plan, priced for where you live.{% endblock %}
+{% block meta_description %}Free to build and download. Premium is a pass you buy once, priced for where you live. It never renews.{% endblock %}
 {% block main %}
-<div class="container-page py-14" x-data="{ region: '{{ region }}', yearly: true }">
-  <div class="text-center">
-    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl text-balance">Free to use. One Premium plan, priced for where you live.</h1>
-    <p class="mx-auto mt-3 max-w-2xl text-ink-700">We set the price from your country, so it's fair in Dhaka and in Denver. We guessed your region; change it if we got it wrong.</p>
-  </div>
+<div class="container-page py-16" x-data="{ region: '{{ region }}', plan: 'month' }">
+  <h1 class="display max-w-3xl text-4xl sm:text-6xl">Pay once, or not at all</h1>
+  <p class="mt-5 max-w-2xl text-lg text-ink-700">Job searches end, and so does our Premium pass. You buy 30 days or a year, use it, and nothing is ever charged again.</p>
 
-  <ul class="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2 text-sm" aria-label="Our promises">
-    <li class="chip bg-match-bg text-match-fg">{% icon "lock-open" "size-3.5" %}Free download, no email wall</li>
-    <li class="chip bg-match-bg text-match-fg">{% icon "hand-coins" "size-3.5" %}No hidden fees</li>
-    <li class="chip bg-match-bg text-match-fg">{% icon "shield-check" "size-3.5" %}We never sell your data</li>
-    <li class="chip bg-match-bg text-match-fg">{% icon "trash-2" "size-3.5" %}Delete your account any time</li>
-  </ul>
+  <label class="mt-8 flex flex-wrap items-center gap-2 text-sm"><span class="text-ink-700">Showing prices for</span>
+    <select x-model="region" class="max-w-full rounded-md border border-ink-500 bg-white px-2 py-2 text-sm font-medium">
+      {% for key, p in prices.items %}<option value="{{ key }}" {% if key == region %}selected{% endif %}>{{ p.label }}</option>{% endfor %}
+    </select>
+  </label>
 
-  <div class="mt-8 flex flex-col items-center gap-4">
-    <label class="flex flex-wrap items-center justify-center gap-2 text-sm"><span class="text-ink-700">Showing prices for</span>
-      <select x-model="region" class="max-w-full rounded-md border border-ink-500 px-2 py-1.5 text-sm font-medium">
-        {% for key, p in prices.items %}<option value="{{ key }}">{{ p.label }}</option>{% endfor %}
-      </select>
-    </label>
-    <div role="radiogroup" aria-label="Billing period" class="inline-flex rounded-full border border-ink-200 p-1 text-sm font-semibold">
-      <button role="radio" :aria-checked="!yearly" @click="yearly=false" class="rounded-full px-4 py-1.5" :class="!yearly ? 'bg-ink-900 text-white' : 'text-ink-700'">Monthly</button>
-      <button role="radio" :aria-checked="yearly" @click="yearly=true" class="rounded-full px-4 py-1.5" :class="yearly ? 'bg-ink-900 text-white' : 'text-ink-700'">Yearly <span class="ml-1 text-xs" :class="yearly ? 'text-accent-100' : 'text-accent-700'">save about 30%</span></button>
-    </div>
-  </div>
-
-  <div class="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
-    <section class="card p-7" aria-labelledby="plan-free">
-      <h2 id="plan-free" class="text-lg font-semibold">Free</h2>
-      <p class="mt-3"><span class="text-4xl font-bold">{% if region == "bd" %}৳০{% else %}$0{% endif %}</span><span class="text-ink-700"> forever</span></p>
-      <p class="mt-2 text-sm text-ink-700">Everything you need to make and download one good resume or CV.</p>
-      <a href="{% url 'documents:editor' %}" class="btn-ghost mt-6 w-full">Start free</a>
-      <ul class="mt-6 space-y-2.5 text-sm">
-        {% for f in free %}<li class="flex gap-2">{% icon "check" "size-4 mt-0.5 shrink-0 text-accent-700" %}<span>{{ f }}</span></li>{% endfor %}
+  <div class="mt-8 grid overflow-hidden rounded-lg ring-1 ring-ink-200 lg:grid-cols-[1fr_1.35fr]">
+    <section class="bg-white p-7 sm:p-9" aria-labelledby="plan-free">
+      <h2 id="plan-free" class="text-2xl font-bold">Free</h2>
+      <p class="mt-1 text-ink-700">One good resume or CV, start to finish.</p>
+      <a href="{% url 'documents:editor' %}" class="btn-ghost mt-6 w-full">Build my resume</a>
+      <ul class="mt-7 space-y-3 text-sm">
+        {% for f in free %}<li class="flex gap-2.5">{% icon "check" "size-4 mt-0.5 shrink-0 text-accent-700" %}<span>{{ f }}</span></li>{% endfor %}
       </ul>
     </section>
-    <section class="card relative p-7 ring-2 ring-primary-600" aria-labelledby="plan-premium">
-      <span class="absolute -top-3 left-7 chip bg-primary-600 text-white">Premium</span>
-      <h2 id="plan-premium" class="text-lg font-semibold">Premium</h2>
-      {% for key, p in prices.items %}
-      <div class="mt-3" x-show="region === '{{ key }}'" {% if key != region %}x-cloak{% endif %}>
-        <span class="text-4xl font-bold" x-text="yearly ? '{{ p.yearly }}' : '{{ p.monthly }}'">{{ p.yearly }}</span>
-        <span class="text-ink-700" x-text="yearly ? ' a year' : ' a month'"> a year</span>
-        {% if not p.available %}<span class="ml-2 chip bg-weak-bg text-weak-fg">{% icon "clock-3" "size-3.5" %}Coming soon</span>{% endif %}
+
+    <section class="bg-primary-950 p-7 text-white sm:p-9" aria-labelledby="plan-premium">
+      <h2 id="plan-premium" class="text-2xl font-bold">Premium pass</h2>
+      <p class="mt-1 text-primary-100">For when you're applying to more than one place.</p>
+      {% if is_premium %}
+      <p class="mt-6 flex flex-wrap items-center gap-3 rounded-md bg-white/10 px-4 py-3 font-semibold">You have Premium <a class="font-normal underline" href="{% url 'billing:account' %}">See when it ends</a></p>
+      {% endif %}
+      <div role="radiogroup" aria-label="How long" class="mt-6 grid gap-3 sm:grid-cols-2">
+        {% for key, plan in plans.items %}
+        <button type="button" role="radio" :aria-checked="plan === '{{ key }}'" @click="plan = '{{ key }}'" class="rounded-md border-2 p-4 text-left transition-colors" :class="plan === '{{ key }}' ? 'border-marigold-400 bg-white/10' : 'border-primary-300/40 hover:border-primary-200'">
+          <span class="block text-sm text-primary-100">{{ plan.name }}</span>
+          {% for r in plan.prices %}<span x-show="region === '{{ r.region }}'" {% if r.region != region %}x-cloak{% endif %} class="mt-1 block font-display text-4xl font-bold">{{ r.price }}</span>{% endfor %}
+          <span class="mt-1 block text-sm text-primary-100">{% if key == "year" %}about 30% less per month{% else %}for one round of applications{% endif %}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% for r in regions %}
+      <div x-show="region === '{{ r.region }}'" {% if r.region != region %}x-cloak{% endif %} class="mt-5">
+        {% if r.on_sale %}
+          <a :href="'/premium/buy/' + plan + '/?region={{ r.region }}'" href="/premium/buy/month/?region={{ r.region }}" class="btn-gold min-h-13 w-full text-base">{% if is_premium %}Add more time{% else %}Get Premium{% endif %}</a>
+          <p class="mt-3 text-sm text-primary-100">{% if r.region == "bd" %}Pay with bKash. {% else %}Pay by card. Tax is added where the law asks for it, and shown before you pay. {% endif %}Doesn't renew.</p>
+        {% else %}
+          <button class="btn-gold min-h-13 w-full text-base opacity-60" disabled>Get Premium</button>
+          <p class="mt-3 text-sm text-primary-100">Payments open very soon here. Everything in Free works today.</p>
+        {% endif %}
       </div>
       {% endfor %}
-      <p class="mt-2 text-sm text-ink-700">For a serious job search or an application season.</p>
-      {% if is_premium %}
-        <p class="mt-6 rounded-md bg-match-bg px-3 py-2 text-center text-sm font-semibold text-match-fg">You have Premium</p>
-      {% else %}
-        <div x-show="region === 'bd'" {% if region != 'bd' %}x-cloak{% endif %}>
-          <p class="mt-6 rounded-md bg-weak-bg px-3 py-2 text-sm text-weak-fg">Paying in taka (bKash, Nagad, local cards) is coming soon. The Free plan is yours meanwhile.</p>
-        </div>
-        <div x-show="region !== 'bd'" {% if region == 'bd' %}x-cloak{% endif %}>
-          {% if payments_open %}
-          <a href="{% url 'account_signup' %}?next=/pricing/" class="btn-primary mt-6 w-full">Go Premium</a>
-          {% else %}
-          <button class="btn-primary mt-6 w-full opacity-60" disabled aria-describedby="pay-soon">Go Premium</button>
-          <p id="pay-soon" class="mt-2 text-center text-xs text-ink-700">Payments open very soon. Everything in Free works today.</p>
-          {% endif %}
-        </div>
-      {% endif %}
-      <ul class="mt-6 space-y-2.5 text-sm">
-        <li class="flex gap-2 font-medium">{% icon "check" "size-4 mt-0.5 shrink-0 text-primary-700" %}Everything in Free, plus:</li>
-        {% for f in premium_features %}<li class="flex gap-2">{% icon "check" "size-4 mt-0.5 shrink-0 text-primary-700" %}<span>{{ f }}</span></li>{% endfor %}
+      <p class="mt-7 text-sm font-semibold">Everything in Free, and:</p>
+      <ul class="mt-3 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+        {% for f in premium_features %}<li class="flex gap-2.5">{% icon "check" "size-4 mt-0.5 shrink-0 text-marigold-300" %}<span>{{ f }}</span></li>{% endfor %}
       </ul>
     </section>
   </div>
 
-  <div class="mx-auto mt-10 max-w-3xl text-sm text-ink-700">
-    <h2 class="text-base font-semibold text-ink-900">Good to know</h2>
-    <ul class="mt-3 list-disc space-y-2 pl-5">
-      <li>The price you see is the price you pay. Your payment partner adds sales tax or VAT (value-added tax) where the law requires it, and shows it before you pay.</li>
-      <li>Cancel any time from your account. You keep Premium until the end of the period you paid for.</li>
-      <li>If you cancel, your documents stay in your account, and you can still download them with the free templates.</li>
-    </ul>
+  <div class="mt-16 grid gap-10 sm:grid-cols-3">
+    <div><h2 class="text-lg font-bold">When the pass ends</h2><p class="mt-2 text-sm text-ink-700">Your documents stay in your account. You can open them and download with the free templates, for free, for as long as you like.</p></div>
+    <div><h2 class="text-lg font-bold">Buying again early</h2><p class="mt-2 text-sm text-ink-700">A new pass adds its days to the end of the one you have, so you never lose time.</p></div>
+    <div><h2 class="text-lg font-bold">Why prices differ</h2><p class="mt-2 text-sm text-ink-700">A price that's small in Denver can be a day's pay in Dhaka. We guessed your region; change it above if we got it wrong.</p></div>
   </div>
 </div>
 {% endblock %}

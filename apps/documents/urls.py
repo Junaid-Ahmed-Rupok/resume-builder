@@ -8,6 +8,7 @@ urlpatterns = [
     path("editor/", views.editor, name="editor"),
     path("editor/<uuid:pk>/", views.editor, name="edit"),
     path("editor/preview/", views.preview, name="preview"),
+    path("editor/import/", views.import_resume, name="import_resume"),
     path("documents/claim/", views.claim, name="claim"),
     path("documents/<uuid:pk>/save/", views.save, name="save"),
     path("documents/<uuid:pk>/delete/", views.delete, name="delete"),

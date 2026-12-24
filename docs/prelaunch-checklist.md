@@ -38,7 +38,8 @@ Tick every line on the real server before taking any payment, even in beta.
       (run with `DJANGO_SETTINGS_MODULE=config.settings`).
 - [ ] UptimeRobot monitor on `/healthz` is green and sends you email.
 
-## Payments (after Step 9)
-- [ ] Sandbox: a test purchase unlocks Premium at once; cancelling locks it at the period end.
+## Payments (docs/first-sale.md)
+- [ ] bKash: pay yourself ৳99 from another number, send the TrxID, approve it in the admin, see Premium turn on.
+- [ ] Polar: in Polar's sandbox, a test purchase unlocks Premium at once and a refund takes it back.
 - [ ] Sending the same webhook twice changes nothing the second time.
 - [ ] A webhook with a wrong signature is refused.

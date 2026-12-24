@@ -24,10 +24,13 @@ SCHEMA_VERSION = 1
 CITE_STYLES = ("apa", "ieee")
 DOC_TYPES = ("industry", "academic")
 TEMPLATES_BY_TYPE = {
-    "industry": [("modern", "Modern"), ("classic", "Classic"), ("minimal", "Minimal"), ("bd", "Bangladesh")],
+    "industry": [("modern", "Modern"), ("classic", "Classic"), ("minimal", "Minimal"), ("bd", "Bangladesh"),
+                 ("bold", "Bold"), ("sidebar", "Sidebar")],
     "academic": [("academic", "Academic")],
 }
 LANGS = ("en", "bn")
+# Colour themes, the same eight as the offline apps. "" keeps the template's own colour.
+ACCENTS = ("#4338CA", "#006A4E", "#E11D48", "#C2410C", "#0F766E", "#9333EA", "#2563EB", "#1F2937")
 
 MAX_STR = 2_000          # any one field
 MAX_LIST = 60            # entries in a section
@@ -136,7 +139,7 @@ SECTIONS = {"industry": INDUSTRY_SECTIONS, "academic": ACADEMIC_SECTIONS}
 
 
 def editor_schema(doc_type: str) -> dict:
-    return {"doc_type": doc_type, "sections": SECTIONS[doc_type], "templates": TEMPLATES_BY_TYPE[doc_type]}
+    return {"doc_type": doc_type, "accents": ACCENTS, "sections": SECTIONS[doc_type], "templates": TEMPLATES_BY_TYPE[doc_type]}
 
 
 def blank_document(doc_type: str) -> dict:
@@ -281,6 +284,7 @@ def clean_document(raw: Any) -> dict:
                 if any(entry.values()):
                     cleaned.append(entry)
             out[s["key"]] = cleaned
+    out["accent"] = doc.get("accent") if doc.get("accent") in ACCENTS else ""
     if doc_type == "academic":
         out["cite_style"] = doc.get("cite_style") if doc.get("cite_style") in CITE_STYLES else "apa"
     # Bangla name on the Bangladesh template.

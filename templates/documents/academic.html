@@ -32,10 +32,10 @@
   </header>
   {% if doc.research_interests %}<section class="section"><h2 class="sec-title">{{ "Research Interests"|doclabel:doc.lang }}</h2><p>{{ doc.research_interests|join:"; " }}</p></section>{% endif %}
   {% if doc.appointments %}<section class="section"><h2 class="sec-title">{{ "Academic Appointments"|doclabel:doc.lang }}</h2>
-    {% for a in doc.appointments %}<div class="entry"><table class="line"><tr><td><span class="role">{{ a.role }}</span>, {{ a.org }}</td><td class="r">{{ a.start|docdate:doc.lang }} – {{ a.end|docdate:doc.lang }}</td></tr></table></div>{% endfor %}
+    {% for a in doc.appointments %}<div class="entry"><table class="line"><tr><td><span class="role">{{ a.role }}</span>, {{ a.org }}</td><td class="r">{% docspan a.start a.end doc.lang %}</td></tr></table></div>{% endfor %}
   </section>{% endif %}
   {% if doc.education %}<section class="section"><h2 class="sec-title">{{ "Education"|doclabel:doc.lang }}</h2>
-    {% for e in doc.education %}<div class="entry"><table class="line"><tr><td><span class="role">{{ e.degree }}</span>, {{ e.school }}, {{ e.location }}</td><td class="r">{{ e.start|docdate:doc.lang }} – {{ e.end|docdate:doc.lang }}</td></tr></table>{% if e.details %}<p>{{ e.details }}</p>{% endif %}</div>{% endfor %}
+    {% for e in doc.education %}<div class="entry"><table class="line"><tr><td><span class="role">{{ e.degree }}</span>, {{ e.school }}, {{ e.location }}</td><td class="r">{% docspan e.start e.end doc.lang %}</td></tr></table>{% if e.details %}<p>{{ e.details }}</p>{% endif %}</div>{% endfor %}
   </section>{% endif %}
   {% if pubs_grouped %}<section class="section"><h2 class="sec-title">{{ "Publications"|doclabel:doc.lang }}</h2>
     {% for group in pubs_grouped %}<h3 class="sub-title">{{ group.label|doclabel:doc.lang }}</h3>

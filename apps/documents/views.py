@@ -23,7 +23,7 @@ from django.views.decorators.http import require_GET, require_POST
 from apps.exports.models import ExportJob
 from apps.exports.pdf import render_document_html
 from apps.exports.samples import ACADEMIC_SAMPLE, INDUSTRY_SAMPLE
-from apps.exports.tasks import run_export
+from apps.exports.tasks import clear_old_exports, run_export
 
 from .limits import anon_key, ensure_anon, limited, new_anon_key
 from .models import Document
@@ -138,6 +138,7 @@ def editor(request, pk=None):
             "canImport": can_import_publications(request.user),
             "canProgram": can_tailor_program(request.user),
             "urls": {
+                "importResume": reverse("documents:import_resume"),
                 "claim": reverse("documents:claim"),
                 "program": reverse("tailoring:program"),
                 "importBibtex": reverse("scholar:import_bibtex"),
@@ -170,6 +171,32 @@ def preview(request):
         return _error(request, exc.message, exc.status)
     html = render_document_html(template, doc, show_footer=show_footer_for(request.user))
     return render(request, "documents/_preview.html", {"doc_html": mark_safe(html), "page_size": page_size})  # noqa: S308 - template output, autoescaped
+
+
+# ---------------------------------------------------------------------------
+# Bring in an old resume
+# ---------------------------------------------------------------------------
+
+@require_POST
+def import_resume(request):
+    """An old resume (PDF, Word or pasted text) as an editor document. The file is read and forgotten."""
+    from .importer import CannotRead, read_file, read_text
+
+    if limited(request, "import-resume", anon_rate=settings.RATELIMIT_IMPORT, user_rate=settings.RATELIMIT_IMPORT):
+        return JsonResponse({"error": "That's a lot of files in a minute. Wait a moment and try again."}, status=429)
+    upload = request.FILES.get("file")
+    try:
+        if upload:
+            if upload.size > settings.MAX_RESUME_FILE_BYTES:
+                raise CannotRead(f"That file is over {settings.MAX_RESUME_FILE_BYTES // 1_000_000} MB (megabytes). "
+                                 "Copy the text out of it and paste it instead.")
+            text = read_file(upload.name, upload.read())
+        else:
+            text = request.POST.get("text", "")
+        result = read_text(text)
+    except CannotRead as exc:
+        return JsonResponse({"error": str(exc)}, status=400)
+    return JsonResponse({"doc": clean_document(result["doc"]), "leftover": result["leftover"]})
 
 
 # ---------------------------------------------------------------------------
@@ -209,6 +236,8 @@ def export_start(request):
             "error": f"The {names.get(template, template)} template is part of Premium. You can preview it as much "
                      f"as you like, or switch to {' or '.join(free)} to download free.",
             "premium": True}, status=403)
+    if settings.HUEY.get("immediate"):  # no background worker (free hosting), so nothing else tidies up
+        clear_old_exports()
     user = request.user if request.user.is_authenticated else None
     key = "" if user else (anon_key(request) or new_anon_key(request))
     job = ExportJob.objects.create(owner=user, owner_key=key, template=template, page_size=page_size,

@@ -1,0 +1,29 @@
+{% extends "layout.html" %}{% load ui i18n %}
+{% block title %}Pay with bKash · {{ SITE_NAME }}{% endblock %}
+{% block page_head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<div class="container-page max-w-5xl py-14">
+  <h1 class="display text-4xl sm:text-5xl">{% translate "Pay with bKash" %}</h1>
+  <p class="mt-4 text-lg text-ink-700">{{ plan_info.name }}, <strong class="text-ink-900">{{ price }}</strong>. {% translate "One payment. It never renews." %}</p>
+  <div class="mt-10 grid gap-10 md:grid-cols-2">
+    <ol class="space-y-6">
+      <li><h2 class="text-lg font-bold">1. {% translate "Open bKash and pay" %}</h2>
+        <p class="mt-2 text-ink-700">{% blocktranslate %}Tap <strong>{{ action }}</strong> and enter this number:{% endblocktranslate %}</p>
+        <div class="mt-3 flex items-center gap-3" x-data="{ copied: false }"><span class="select-all rounded-md bg-primary-50 px-4 py-3 font-display text-2xl font-bold tabular-nums text-primary-900">{{ number }}</span>
+          <button type="button" class="btn-ghost btn-sm" @click="navigator.clipboard.writeText('{{ number|escapejs }}'); copied = true">{% icon "copy" "size-4" %}<span x-text="copied ? 'Copied' : 'Copy'">Copy</span></button></div>
+        <p class="mt-3 text-ink-700">{% translate "Amount" %}: <strong class="text-ink-900">{{ price }}</strong></p></li>
+      <li><h2 class="text-lg font-bold">2. {% translate "Copy the TrxID" %}</h2><p class="mt-2 text-ink-700">{% translate "bKash shows it when the payment goes through, and sends it by SMS. It's 10 letters and numbers." %}</p></li>
+    </ol>
+    <form method="post" class="rounded-md bg-muslin p-6 sm:p-8">{% csrf_token %}<input type="hidden" name="region" value="bd">
+      <h2 class="text-lg font-bold">3. {% translate "Tell us it's paid" %}</h2>
+      {% if error %}<p role="alert" class="mt-4 flex items-start gap-2 rounded-md bg-miss-bg px-3 py-2 text-sm text-miss-fg">{% icon "circle-alert" "size-4 mt-0.5 shrink-0" %}{{ error }}</p>{% endif %}
+      <label class="label mt-5" for="trx">TrxID</label>
+      <input class="input font-semibold uppercase tracking-wide" id="trx" name="trx" value="{{ trx }}" required autocomplete="off" maxlength="20" placeholder="CLO7X9K2QP">
+      <label class="label mt-4" for="payer">{% translate "Last 4 digits of the number you paid from" %}</label>
+      <input class="input" id="payer" name="payer" value="{{ payer }}" required inputmode="numeric" maxlength="14" autocomplete="off" placeholder="1234">
+      <button class="btn-primary mt-6 min-h-13 w-full text-base">{% if hours %}{% translate "Switch Premium on" %}{% else %}{% translate "Send the TrxID" %}{% endif %}</button>
+      <p class="mt-3 text-sm text-ink-700">{% if hours %}{% translate "Premium starts right away while we check the payment with bKash." %}{% else %}{% translate "We check each payment by hand, usually the same day." %}{% endif %} {% translate "We never ask for your bKash PIN or a code." %}</p>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -14,6 +14,7 @@ urlpatterns = [
     path("", include("apps.tailoring.urls")),
     path("", include("apps.jobs.urls")),
     path("", include("apps.scholar.urls")),
+    path("", include("apps.billing.urls")),
     path("pricing/", views.pricing, name="pricing"),
     path("templates/", views.template_gallery, name="templates"),
     path("why-us/", views.why, name="why"),

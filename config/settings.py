@@ -17,10 +17,15 @@ DEBUG = env.bool("DJANGO_DEBUG", default=False)
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
+# Render.com sets this to the site's own address (your-app.onrender.com).
+if _render_host := env("RENDER_EXTERNAL_HOSTNAME", default=""):
+    ALLOWED_HOSTS.append(_render_host)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{_render_host}")
 SITE_NAME = env("SITE_NAME", default="Seamline")
 # Shown on the privacy and terms pages. Use an address you check; never a personal phone number.
 CONTACT_EMAIL = env("CONTACT_EMAIL", default="hello@example.com")
 LEGAL_NAME = env("LEGAL_NAME", default="[Your full legal name]")
+HOSTING_NAME = env("HOSTING_NAME", default="Oracle Cloud")  # named on the privacy page; must be true
 LEGAL_UPDATED = env("LEGAL_UPDATED", default="[date you publish]")
 
 INSTALLED_APPS = [
@@ -44,9 +49,12 @@ INSTALLED_APPS = [
     "apps.documents",
     "apps.jobs",
     "apps.scholar",
+    "apps.billing",
 ]
 
 MIDDLEWARE = [
+    "apps.core.middleware.LiveCheckMiddleware",
+    "apps.core.middleware.ForwardedAddressMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -142,6 +150,7 @@ EXPORT_KEEP_MINUTES = env.int("EXPORT_KEEP_MINUTES", default=60)
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "resume"}}
 RATELIMIT_USE_CACHE = "default"
 # Behind Cloudflare + Nginx in production, set this to HTTP_CF_CONNECTING_IP (Step 12).
+TRUST_FORWARDED_FOR = env.bool("TRUST_FORWARDED_FOR", default=False)  # Render: True
 RATELIMIT_IP_META_KEY = env("RATELIMIT_IP_META_KEY", default="REMOTE_ADDR")
 
 # Background queue: SQLite-backed Huey, so no Redis and no polling of Neon
@@ -165,11 +174,28 @@ MAX_BIBTEX_BYTES = env.int("MAX_BIBTEX_BYTES", default=500_000)
 MAX_DOC_BYTES = env.int("MAX_DOC_BYTES", default=300_000)  # one posted resume or CV as JSON
 RATELIMIT_EXPORT = env("RATELIMIT_EXPORT", default="20/h")  # PDF exports per browser or user
 RATELIMIT_IMPORT = env.str("RATELIMIT_IMPORT", default="10/m")
+MAX_RESUME_FILE_BYTES = env.int("MAX_RESUME_FILE_BYTES", default=4_000_000)  # an old resume to bring in
 RATELIMIT_TAILOR = env("RATELIMIT_TAILOR", default="20/m")  # job-post analyses per browser or user
 DATA_UPLOAD_MAX_MEMORY_SIZE = 1_000_000
 
-# Turned on in Step 9 once the payment provider approves the account.
+# ----- Payments (docs/first-sale.md). The master switch, then one block per way to pay. -----
 PAYMENTS_OPEN = env.bool("PAYMENTS_OPEN", default=False)
+# bKash, for Bangladesh. The buyer pays this number and types the TrxID; you approve it in the admin.
+BKASH_NUMBER = env("BKASH_NUMBER", default="")
+BKASH_ACTION = env("BKASH_ACTION", default="Payment")  # what the buyer taps in the bKash app: Payment or Send Money
+BKASH_PROVISIONAL_HOURS = env.int("BKASH_PROVISIONAL_HOURS", default=24)  # Premium while you check; 0 = off
+# Polar, for cards everywhere else. Each value is "checkout link|product id".
+POLAR_WEBHOOK_SECRET = env("POLAR_WEBHOOK_SECRET", default="")
+POLAR_PRODUCTS = {}
+for _region in ("high", "low"):
+    for _plan in ("month", "year"):
+        _link, _, _pid = env(f"POLAR_{_region}_{_plan}".upper(), default="").partition("|")
+        if _link.strip().startswith("https://") and _pid.strip():
+            POLAR_PRODUCTS[(_region, _plan)] = (_link.strip(), _pid.strip())
+# Where to tell you about a new payment. Both are optional; use at least one.
+OWNER_EMAIL = env("OWNER_EMAIL", default="")
+TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", default="")
+TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID", default="")
 MAINTENANCE_MODE = env.bool("MAINTENANCE_MODE", default=False)
 # Local testing only: treat every signed-in account as Premium. Ignored unless DEBUG is on.
 PREMIUM_FOR_EVERYONE = DEBUG and env.bool("PREMIUM_FOR_EVERYONE", default=False)
@@ -258,4 +284,10 @@ ACCOUNT_LOGOUT_REDIRECT_URL = "home"
 
 # Email: printed to the terminal on your laptop. A real sender is set up in Step 12.
 EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = env("EMAIL_HOST", default="localhost")
+EMAIL_PORT = env.int("EMAIL_PORT", default=25)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=False)
+EMAIL_TIMEOUT = 8
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=f"{SITE_NAME} <no-reply@localhost>")

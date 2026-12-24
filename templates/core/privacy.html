@@ -15,6 +15,8 @@
     <li><strong>Error reports</strong>: if the site breaks, a technical report (which page, the error, your browser type) goes to our error-tracking service, Sentry. We remove what you typed, your cookies and your IP address from these reports before they are sent.</li>
   </ul>
 
+  <p><strong>An old resume you bring in</strong> is read on our server to fill in the editor. The file and its text are not stored.</p>
+
   <h2>With an account</h2>
   <ul>
     <li><strong>Your email address</strong> and a securely hashed password, or your Google account's email and name if you sign in with Google. We don't receive your Google password or your contacts.</li>
@@ -23,7 +25,7 @@
   </ul>
 
   <h2>Payments</h2>
-  <p>Premium is sold through a payment partner that acts as the merchant of record. You pay on their page; we never see or store your card or bank details. We receive only what we need to switch Premium on: your plan, its status and renewal date.</p>
+  <p>Card payments go through Polar, a payment partner that acts as the merchant of record. You pay on their page; we never see or store your card or bank details. We receive only what we need to switch Premium on: which pass you bought, the order number and the email you typed there. If you pay with bKash, we keep the TrxID and the last 4 digits of the number you paid from, to match your payment. We never ask for a PIN or a code.</p>
 
   <h2>Cookies</h2>
   <p>We use only cookies the site needs to work: sign-in session, security token (CSRF, cross-site request forgery protection), your language choice and the browser ID above. No advertising or tracking cookies.</p>
@@ -31,11 +33,11 @@
   <h2>Who processes data for us</h2>
   <p>These providers store or process data on our behalf and may not use it for anything else:</p>
   <ul>
-    <li>Oracle Cloud: the server that runs the site.</li>
+    <li>{{ hosting_name }}: the server that runs the site.</li>
     <li>Neon: the database that holds accounts and saved documents.</li>
     <li>Cloudflare: secure connections (HTTPS), file storage for PDFs, and encrypted backups.</li>
     <li>Sentry: error reports, with what you typed removed.</li>
-    <li>Our payment partner (the merchant of record): payments, if you buy Premium. We never see or store your card.</li>
+    <li>Polar (the merchant of record): card payments, if you buy Premium. We never see or store your card.</li>
     <li>Our email provider: sign-in and account emails.</li>
   </ul>
   <p>If a provider changes, we update this list before the change.</p>

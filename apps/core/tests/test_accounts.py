@@ -100,7 +100,7 @@ def test_delete_account_needs_matching_email(client, user):
 def test_bangla_interface(client, db):
     client.post("/i18n/setlang/", {"language": "bn", "next": "/"})
     html = client.get("/").content.decode()
-    assert "৬০ সেকেন্ডে" in html and 'lang="bn"' in html
+    assert "কাজের গল্প" in html and 'lang="bn"' in html
 
 
 def test_bangla_dates_and_headings():
@@ -108,3 +108,9 @@ def test_bangla_dates_and_headings():
     assert date_text("Summer school", "bn") == "Summer school"
     assert date_text("২০২০", "en") == "2020"
     assert heading("Skills", "bn") == "দক্ষতা" and heading("Skills", "en") == "Skills"
+
+
+@pytest.mark.parametrize("url", ["/accounts/signup/", "/accounts/login/", "/accounts/password/reset/"])
+def test_account_pages_have_the_site_around_them(client, db, url):
+    html = client.get(url).content.decode()
+    assert '<main id="main">' in html and 'aria-label="Main"' in html and "never need an account" in html

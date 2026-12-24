@@ -13,14 +13,24 @@ a CV that builds itself from BibTeX or ORCID (Open Researcher and Contributor ID
 publications formatted in APA (American Psychological Association) or IEEE (Institute of Electrical
 and Electronics Engineers) style and your name in bold.
 
-- Five templates (Modern, Classic, Minimal, Bangladesh, Academic), in English and Bangla
+- Brings in an old resume from PDF, Word or pasted text
+- Resume check that says what to fix first, as you type
+- Seven templates in eight colours, in English and Bangla
 - Free PDF download, no account needed; Word (.docx) export with Premium
 - Job tracker, cover letters, and a saved version of your resume for each job
-- Regional pricing for Bangladesh and the rest of the world
+- Premium is a pass that never renews: bKash in Bangladesh, cards (through Polar) everywhere else
 - Apps for Android phones and Windows PCs that work offline (see [Apps](#apps-for-android-and-windows))
 
 Django 5.2 LTS (long-term support), PostgreSQL, HTMX, Tailwind CSS (standalone CLI, no Node.js),
 WeasyPrint for PDFs, Huey for background jobs. Runs in Docker.
+
+![Seamline's home page: threads weaving a resume](docs/screenshots/site-home.png)
+
+![The editor, with the resume check](docs/screenshots/site-editor.png)
+
+**Put it online for free and make a first sale:** [docs/first-sale.md](docs/first-sale.md)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Junaid-Ahmed-Rupok/resume-builder)
 
 ## What the PDFs look like
 
@@ -41,7 +51,7 @@ Top row: Modern, Classic and Minimal. Bottom row: the Bangladesh template, Moder
 </tr>
 </table>
 
-To add pictures of the site's own pages, run the site and then `python scripts/take_screenshots.py`. It saves them to `docs/screenshots/site-*.png`.
+To redo the pictures of the site, run it and then `python scripts/take_screenshots.py`. It saves them to `docs/screenshots/site-*.png`.
 
 ## Start (Windows, see the Step 2 guide for the full walkthrough)
 
@@ -69,8 +79,10 @@ python scripts/check_contrast.py                            # colour contrast
 - `config/` settings and URLs. All secrets come from environment variables; `.env` is never committed.
 - `apps/core/` home page, health check, maintenance mode, `{% icon %}` tag, mockup renderer.
 - `apps/tailoring/engine.py` interface for `analyze_jd`, `score_match`, `suggest_bullet_edits` (built in Step 4).
+- `apps/billing/` Premium passes: bKash (approved by hand), Polar webhook, admin.
+- `apps/documents/importer.py` reads an old resume into the editor.
 - `apps/exports/` PDF rendering (`pdf.py`), background task (`tasks.py`), sample documents.
-- `templates/documents/` the five document templates (Modern, Classic, Minimal, Bangladesh, Academic).
+- `templates/documents/` the seven document templates.
 - `templates/mockups/` the Step 3 screen designs.
 - `static/` Tailwind source, print CSS, fonts, icons, vendored Alpine.js and htmx.
 - `docs/design-system.md` colours, contrast results, type, components.

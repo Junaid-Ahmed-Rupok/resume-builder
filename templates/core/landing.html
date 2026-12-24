@@ -1,56 +1,57 @@
 {% extends "layout.html" %}{% load static ui i18n %}
-{% block title %}{{ SITE_NAME }}: tailor your resume to any job, free to download{% endblock %}
-{% block page_head %}<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"4..","swap":true,"error":false},{"code":"...","swap":false,"error":true}],"includeIndicatorStyles":false}'>{% endblock %}
-{% block page_scripts %}<script defer src="{% static 'vendor/htmx-2.0.4.min.js' %}"></script>
+{% block title %}{{ SITE_NAME }}: a resume builder that fits your resume to each job, free to download{% endblock %}
+{% block meta_description %}Paste a job post and see how well your resume fits. Bring in your old resume, fix what's weak, download a free PDF. No sign-up, nothing that renews.{% endblock %}
+{% block header_tone %}dark{% endblock %}
+{% block page_head %}<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"4..","swap":true,"error":false},{"code":"...","swap":false,"error":true}],"includeIndicatorStyles":false}'>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"{{ SITE_NAME }}","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":["en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>{% endblock %}
+{% block page_scripts %}<script defer src="{% static 'vendor/htmx-2.0.4.min.js' %}"></script><script defer src="{% static 'js/loom.js' %}"></script>
 <script>
   // "Try it on my resume": carry the pasted job post into the editor's Tailor panel.
   function seamlineCarryJd() { try { sessionStorage.setItem("seamline.jd", document.getElementById("demo-jd").value); } catch (e) {} }
 </script>{% endblock %}
 {% block main %}
-<section x-data="{ mode: 'job' }" class="relative overflow-hidden">
-  <div class="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[34rem] bg-gradient-to-b from-primary-50 to-white" :class="mode === 'academic' ? 'from-accent-50' : 'from-primary-50'"></div>
-  <div class="container-page pt-10 pb-16 lg:pt-16">
-    {# Mode toggle: a real tab list, keyboard reachable, state shown by text and weight, not colour alone #}
-    <div class="flex justify-center lg:justify-start">
-      <div role="tablist" aria-label="What are you making?" class="inline-flex rounded-full border border-ink-200 bg-white p-1 shadow-soft">
-        <button role="tab" :aria-selected="mode === 'job'" @click="mode = 'job'" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors" :class="mode === 'job' ? 'bg-primary-600 text-white' : 'text-ink-700 hover:text-ink-900'">{% icon "briefcase" "size-4" %}{% translate "Job resume" %}</button>
-        <button role="tab" :aria-selected="mode === 'academic'" @click="mode = 'academic'" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors" :class="mode === 'academic' ? 'bg-accent-700 text-white' : 'text-ink-700 hover:text-ink-900'">{% icon "graduation-cap" "size-4" %}{% translate "Academic CV" %}</button>
+{# ---------- Hero: threads weave one person's resume, then weave it again for the next job ---------- #}
+<section class="loom" data-loom>
+  <div class="container-page grid items-center gap-12 pt-12 pb-20 lg:min-h-[44rem] lg:grid-cols-[1.12fr_1fr] lg:gap-20 lg:py-16">
+    <div>
+      <h1 class="display text-[clamp(2.9rem,7.4vw,5.4rem)]">{% translate "One life of work, cut to fit every job." %}</h1>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-primary-100">{% translate "Paste a job post. See which words your resume is missing, reword your own bullets to fit, and download the PDF free." %}</p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="{% url 'documents:editor' %}?import=1" class="btn-gold min-h-13 px-6 text-base">{% icon "upload" "size-4" %}{% translate "Bring in my old resume" %}</a>
+        <a href="{% url 'documents:editor' %}" class="btn-dark-ghost min-h-13 px-6 text-base">{% translate "Start from scratch" %}</a>
+      </div>
+      <p class="mt-5 text-sm text-primary-200">{% translate "No sign-up. No card. Nothing that renews." %}</p>
+    </div>
+    <div class="mx-auto w-full max-w-[25rem] pl-8 lg:mx-0 lg:max-w-none lg:pl-0">
+      <p class="mb-3 text-sm text-primary-200"><span>{% translate "Woven for:" %}</span> <strong class="font-semibold text-marigold-300" data-loom-job>{{ loom_jobs.0.job }}</strong></p>
+      <div class="loom-sheet" role="img" aria-label="Ayesha's resume. Her experience stays the same while the wording changes to fit three different jobs." data-jobs="{{ loom_json }}">
+        {% for row in loom_rows %}<div class="loom-row {{ row.cls }}" data-row="{{ row.key }}">{{ row.html }}</div>
+        {% endfor %}
       </div>
     </div>
+  </div>
+  <button type="button" data-loom-pause data-pause="{% translate 'Pause motion' %}" data-play="{% translate 'Play motion' %}" hidden class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded px-3 py-2 text-xs text-primary-200 hover:text-white">{% translate "Pause motion" %}</button>
+</section>
 
-    <div class="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-      {# ----- Job copy ----- #}
-      <div x-show="mode === 'job'" class="animate-slide-in text-center lg:text-left">
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl text-balance">{% translate "Tailor your resume to any job in 60 seconds." %}</h1>
-        <p class="mt-5 text-lg text-ink-700 text-pretty">{% translate "Paste the job description. See which keywords you're missing. Accept only the edits that are true for you, and save a version for that job." %}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-          <a href="{% url 'documents:editor' %}" class="btn-primary text-base px-6">{% translate "Start free, no sign-up" %} {% icon "arrow-right" "size-4" %}</a>
-          <a href="/templates/" class="btn-ghost text-base px-6">{% translate "See templates" %}</a>
-        </div>
-        <ul class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-ink-700 lg:justify-start">
-          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "Free PDF download" %}</li>
-          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "No email wall" %}</li>
-          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}English and বাংলা</li>
-        </ul>
+{# ---------- Try it ---------- #}
+<section id="try" class="bg-muslin py-20" x-data="{ mode: 'job' }">
+  <div class="container-page grid gap-10 [&>*]:min-w-0 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+    <div>
+      <h2 class="display text-4xl sm:text-5xl">{% translate "Watch a resume pull itself straight" %}</h2>
+      <p class="mt-5 max-w-md text-ink-700">{% translate "Loose threads mean a poor match. Accept an edit that's true and they fall into line. This is the real tool, on a sample resume." %}</p>
+      <div role="tablist" aria-label="What are you making?" class="mt-8 inline-flex rounded-md bg-white p-1 ring-1 ring-ink-200">
+        <button role="tab" :aria-selected="mode === 'job'" @click="mode = 'job'" class="flex items-center gap-2 rounded px-4 py-2.5 text-sm font-semibold" :class="mode === 'job' ? 'bg-primary-900 text-white' : 'text-ink-700 hover:text-ink-900'">{% icon "briefcase" "size-4" %}{% translate "Job resume" %}</button>
+        <button role="tab" :aria-selected="mode === 'academic'" @click="mode = 'academic'" class="flex items-center gap-2 rounded px-4 py-2.5 text-sm font-semibold" :class="mode === 'academic' ? 'bg-accent-700 text-white' : 'text-ink-700 hover:text-ink-900'">{% icon "graduation-cap" "size-4" %}{% translate "Academic CV" %}</button>
       </div>
-      {# ----- Academic copy ----- #}
-      <div x-show="mode === 'academic'" x-cloak class="animate-slide-in text-center lg:text-left">
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl text-balance">{% translate "Your academic CV, from BibTeX to PDF in minutes." %}</h1>
-        <p class="mt-5 text-lg text-ink-700 text-pretty">{% translate "Import publications from a BibTeX file or your ORCID iD. Pick APA or IEEE. Your name is highlighted in every author list, and long CVs paginate cleanly." %}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-          <a href="{% url 'documents:editor' %}?type=academic" class="btn-accent text-base px-6">{% translate "Import my publications" %} {% icon "arrow-right" "size-4" %}</a>
-          <a href="/templates/" class="btn-ghost text-base px-6">{% translate "See a sample CV" %}</a>
-        </div>
-        <ul class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-ink-700 lg:justify-start">
-          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "BibTeX and ORCID import" %}</li>
-          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "APA 7 and IEEE" %}</li>
-          <li class="flex items-center gap-1.5">{% icon "check" "size-4 text-accent-700" %}{% translate "Tailor to a program or professor" %}</li>
-        </ul>
+      <div x-show="mode === 'academic'" x-cloak class="mt-6 max-w-md">
+        <p class="text-ink-700">{% translate "Import publications from a BibTeX file or your ORCID iD. Pick APA or IEEE. Your name is highlighted in every author list, and long CVs paginate cleanly." %}</p>
+        <a href="{% url 'documents:editor' %}?type=academic" class="btn-accent mt-5">{% translate "Build my academic CV" %}</a>
       </div>
-
-      {# ----- Job demo: the real tailoring loop on the sample resume ----- #}
-      <div x-show="mode === 'job'" class="animate-slide-in">
-        <div class="card p-5 sm:p-6">
+    </div>
+    <div>
+{# ----- Job demo: the real tailoring loop on the sample resume ----- #}
+      <div x-show="mode === 'job'" >
+        <div class="rounded-md bg-white p-5 shadow-lift sm:p-7">
           <form hx-post="{% url 'tailoring:demo' %}" hx-target="#demo-out" hx-swap="outerHTML" hx-disabled-elt="find button">{% csrf_token %}
             <label for="demo-jd" class="label">{% translate "Paste a job post" %}</label>
             <textarea id="demo-jd" name="jd" rows="4" maxlength="20000" class="input text-sm">{{ demo_jd }}</textarea>
@@ -63,7 +64,6 @@
         </div>
         <p class="mt-3 text-center text-xs text-ink-700">This runs on a sample resume (Ayesha, a data analyst). Highlights are underlined, not just coloured.</p>
       </div>
-
       {# ----- Academic demo: paste BibTeX, see formatted references ----- #}
       <div x-show="mode === 'academic'" x-cloak class="animate-slide-in">
         <form class="card overflow-hidden" hx-post="{% url 'scholar:demo' %}" hx-target="#bib-out" hx-swap="outerHTML" hx-trigger="submit, change from:find input[name=style]">{% csrf_token %}
@@ -97,51 +97,57 @@
   </div>
 </section>
 
-{# ----- Honesty strip ----- #}
-<section class="border-y border-ink-200 bg-ink-50">
-  <div class="container-page grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
-    <div class="flex gap-3">{% icon "download" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">{% translate "Free download, really" %}</p><p class="mt-1 text-sm text-ink-700">Make and download your PDF without paying. No trial that ends at the download button.</p></div></div>
-    <div class="flex gap-3">{% icon "lock-open" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">{% translate "No email wall" %}</p><p class="mt-1 text-sm text-ink-700">Your draft stays in your browser. Make an account only if you want it saved online.</p></div></div>
-    <div class="flex gap-3">{% icon "shield-check" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">{% translate "Edits you can stand behind" %}</p><p class="mt-1 text-sm text-ink-700">{% translate "Suggestions reword what you wrote. They never invent skills or numbers." %}</p></div></div>
-    <div class="flex gap-3">{% icon "heart" "size-6 shrink-0 text-primary-700" %}<div><p class="font-semibold">{% translate "One small credit line" %}</p><p class="mt-1 text-sm text-ink-700">Free PDFs carry a tiny “Made with {{ SITE_NAME }}” line. Premium removes it.</p></div></div>
-  </div>
-</section>
-
-{# ----- How it works ----- #}
-<section class="container-page py-20">
-  <p class="eyebrow text-center">{% translate "How it works" %}</p>
-  <h2 class="mt-2 text-center text-3xl font-bold tracking-tight">{% translate "One resume, a version for every job" %}</h2>
-  <ol class="mt-12 grid gap-6 md:grid-cols-3">
-    <li class="card p-6"><span class="flex size-9 items-center justify-center rounded-full bg-primary-50 font-bold text-primary-800">1</span><p class="mt-4 font-semibold">{% translate "Write it once" %}</p><p class="mt-1 text-sm text-ink-700">Fill in your experience, or paste an old resume. The preview updates as you type.</p></li>
-    <li class="card p-6"><span class="flex size-9 items-center justify-center rounded-full bg-primary-50 font-bold text-primary-800">2</span><p class="mt-4 font-semibold">{% translate "Paste a job description" %}</p><p class="mt-1 text-sm text-ink-700">See matched, missing and weak keywords, then accept, edit or reject each suggested bullet.</p></li>
-    <li class="card p-6"><span class="flex size-9 items-center justify-center rounded-full bg-primary-50 font-bold text-primary-800">3</span><p class="mt-4 font-semibold">{% translate "Save the version, download" %}</p><p class="mt-1 text-sm text-ink-700">Each job gets its own named version, and the job tracker remembers which one you sent.</p></li>
+{# ---------- What happens, in order ---------- #}
+<section class="container-page py-24">
+  <h2 class="display max-w-2xl text-4xl sm:text-5xl">{% translate "From old resume to sent, in one sitting" %}</h2>
+  <ol class="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-3">
+    <li class="border-t-2 border-primary-600 pt-5"><h3 class="text-xl font-bold">1. {% translate "Bring in what you have" %}</h3><p class="mt-2 text-ink-700">{% translate "Drop in a PDF or Word file, or paste the text. It lands in the right boxes, and anything we can't place is shown to you." %}</p></li>
+    <li class="border-t-2 border-primary-600 pt-5"><h3 class="text-xl font-bold">2. {% translate "Fix the weak spots" %}</h3><p class="mt-2 text-ink-700">{% translate "The resume check reads along as you type and says what to change first: a missing number, a soft opening, a line that runs too long." %}</p></li>
+    <li class="border-t-2 border-marigold-400 pt-5"><h3 class="text-xl font-bold">3. {% translate "Fit it to the job" %}</h3><p class="mt-2 text-ink-700">{% translate "Paste the job post. Accept only the edits that are true for you. We never add skills or numbers you didn't give us." %}</p></li>
   </ol>
 </section>
 
-{# ----- Templates strip ----- #}
-<section class="bg-ink-50 py-20">
-  <div class="container-page">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div><p class="eyebrow">{% translate "Templates" %}</p><h2 class="mt-2 text-3xl font-bold tracking-tight">{% translate "Clean layouts that read well by people and by hiring software" %}</h2></div>
-      <a href="/templates/" class="btn-ghost">All templates {% icon "arrow-right" "size-4" %}</a>
-    </div>
-    <div class="mt-10 grid grid-cols-2 gap-5 md:grid-cols-5">
-      {% for t in templates %}
-      <figure class="group">
-        <div class="overflow-hidden rounded-md paper ring-1 ring-ink-200 transition-transform duration-200 group-hover:-translate-y-1"><img src="{% static t.img %}" alt="{{ t.name }} template preview" class="w-full" loading="lazy" width="909" height="1286"></div>
-        <figcaption class="mt-3 text-sm"><span class="font-semibold">{{ t.name }}</span><span class="block text-ink-700">{{ t.tag }}</span></figcaption>
-      </figure>
-      {% endfor %}
-    </div>
+{# ---------- Templates ---------- #}
+<section class="bg-primary-50 py-20">
+  <div class="container-page flex flex-wrap items-end justify-between gap-4">
+    <h2 class="display max-w-xl text-4xl sm:text-5xl">{% translate "Seven layouts, eight colours" %}</h2>
+    <a href="/templates/" class="btn-ghost">{% translate "See templates" %}</a>
+  </div>
+  <div class="rail mt-8" tabindex="0" role="region" aria-label="Templates">
+    {% for t in templates %}
+    <a href="{% url 'documents:editor' %}?{% if t.academic %}type=academic&amp;{% endif %}template={{ t.key }}" class="group block">
+      <span class="block overflow-hidden rounded-sm bg-white shadow-paper transition-transform duration-300 ease-out-soft group-hover:-translate-y-2"><img src="{% static t.img %}" alt="" class="w-full" loading="lazy" width="909" height="1286"></span>
+      <span class="mt-4 block font-display text-lg font-bold">{{ t.name }}</span><span class="block text-sm text-ink-700">{{ t.tag }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{# ---------- Price ---------- #}
+<section class="container-page grid gap-12 py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+  <div>
+    <h2 class="display text-4xl sm:text-5xl">{% translate "Pay once, or not at all" %}</h2>
+    <p class="mt-5 max-w-md text-ink-700">{% translate "Building and downloading is free. Premium is a pass you buy once: it runs for 30 days or a year, then simply ends. We never keep your card, so there's nothing to cancel." %}</p>
+    <a href="/pricing/" class="btn-primary mt-7">{% translate "See pricing" %}</a>
+  </div>
+  <div>
+    <table class="w-full text-left text-sm">
+      <caption class="mb-4 text-left text-ink-700">What happens after you pay for the shortest plan</caption>
+      <tbody class="divide-y divide-ink-200 border-y border-ink-200">
+        <tr><th scope="row" class="py-4 pr-4 align-top text-base font-bold text-primary-700">{{ SITE_NAME }}</th><td class="py-4"><strong class="font-semibold">{{ loom_price.month }} once, for 30 days.</strong> Then it ends.</td></tr>
+        <tr><th scope="row" class="py-4 pr-4 align-top font-medium">Zety</th><td class="py-4 text-ink-700">$1.95 for 14 days, then $25.95 every 4 weeks until you cancel</td></tr>
+        <tr><th scope="row" class="py-4 pr-4 align-top font-medium">Resume.io</th><td class="py-4 text-ink-700">$2.95 for 7 days, then $29.95 every 4 weeks until you cancel</td></tr>
+      </tbody>
+    </table>
+    <p class="mt-3 text-xs text-ink-700">Their prices as shown on their own pages on {{ compare_checked }}. <a class="underline" href="{% url 'why' %}">Sources and full comparison</a></p>
   </div>
 </section>
 
 {# ----- Bangla ----- #}
-<section class="container-page py-20">
+<section class="container-page pb-24">
   <div class="grid items-center gap-10 md:grid-cols-2">
     <div lang="bn">
-      <p class="text-sm font-medium text-accent-700">বাংলায়ও</p>
-      <h2 class="mt-2 text-3xl font-bold leading-snug">বাংলা আর ইংরেজি, একই রিজিউমে</h2>
+      <h2 class="display text-4xl leading-snug sm:text-5xl">বাংলা আর ইংরেজি, একই রিজিউমে</h2>
       <p class="mt-4 text-ink-700 leading-relaxed">পুরো সাইট বাংলায় ব্যবহার করা যায়। বাংলাদেশি ফরম্যাটের টেমপ্লেটে ছবি আর ব্যক্তিগত তথ্যের অংশ রাখা বা বাদ দেওয়া আপনার ইচ্ছা।</p>
       <p class="mt-4 text-sm text-ink-700" lang="en">Bangla interface, a Bangladesh-format template with an optional photo and personal details, and fonts that render যুক্তাক্ষর correctly in the PDF.</p>
     </div>
@@ -149,18 +155,10 @@
   </div>
 </section>
 
-{# ----- Pricing teaser ----- #}
-<section class="bg-primary-900 text-white">
-  <div class="container-page flex flex-col items-center gap-6 py-16 text-center">
-    <h2 class="text-3xl font-bold tracking-tight">{% translate "Free to use. Premium is priced for where you live." %}</h2>
-    <p class="max-w-2xl text-primary-100">One Premium plan. Prices are lower in lower-income countries, and Bangladesh pricing (৳99 a month) is coming soon.</p>
-    <a href="/pricing/" class="btn bg-white text-primary-900 hover:bg-primary-50 px-6">{% translate "See pricing" %}</a>
-  </div>
-</section>
 
 {# ----- FAQ ----- #}
 <section class="container-page max-w-3xl py-20">
-  <h2 class="text-3xl font-bold tracking-tight text-center">{% translate "Questions" %}</h2>
+  <h2 class="text-3xl font-bold tracking-tight ">{% translate "Questions" %}</h2>
   <div class="mt-10 divide-y divide-ink-200 border-y border-ink-200">
     {% for q, a in faq %}
     <details class="group py-4">
@@ -170,4 +168,13 @@
     {% endfor %}
   </div>
 </section>
+
+{# ---------- Close ---------- #}
+<section class="loom" data-loom>
+  <div class="container-page py-28 text-center">
+    <h2 class="display mx-auto max-w-2xl text-4xl sm:text-6xl">{% translate "The next job post is already open in another tab" %}</h2>
+    <a href="{% url 'documents:editor' %}?import=1" class="btn-gold mt-9 min-h-13 px-7 text-base">{% translate "Bring in my old resume" %}</a>
+  </div>
+</section>
 {% endblock %}
+{% block footer_gap %}{% endblock %}
