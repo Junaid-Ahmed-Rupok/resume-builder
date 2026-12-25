@@ -184,6 +184,13 @@ textarea.input { resize: vertical; line-height: 1.5; }
 .t-hero p { margin-top: 8px; opacity: .88; font-size: 15px; }
 select.input { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
 textarea.jd { min-height: 260px; font-size: 15px; }
+.box-head { display: flex; align-items: center; gap: 10px; }
+.step { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--violet); }
+.box-job .step { background: var(--red); }
+.box-person { border-left: 6px solid var(--violet); }
+.box-job { border-left: 6px solid var(--red); }
+.small-select { min-height: 44px; font-size: 14px; font-weight: 600; }
+@media (min-width: 1000px) { .tailor-main { max-width: 1180px; } .tailor-main .form { max-width: none; grid-template-columns: 1fr 1fr; } .tailor-main .form > .t-hero, .tailor-main .form > .btn.big { grid-column: 1 / -1; } .tailor-main .form > .match-card, .tailor-main .form > .t-card:not(.box-person):not(.box-job), .tailor-main .form > .center-row { grid-column: 1 / -1; } }
 .match-card { padding: 18px 16px; border-radius: var(--radius); color: #fff; background: radial-gradient(100% 120% at 100% 0%, var(--green-2), transparent 60%), linear-gradient(150deg, var(--green), var(--green-dark)); box-shadow: var(--shadow); }
 .match-card .kicker { margin-bottom: 10px; }
 .match-nums { display: flex; align-items: center; gap: 16px; }

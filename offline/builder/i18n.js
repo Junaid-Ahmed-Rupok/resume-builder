@@ -3,10 +3,19 @@
 (function (root) {
   "use strict";
   var en = {
+    personTitle: "About you",
+    personHint: "Paste your CV, or write your details: name, contact, jobs with dates, education, skills. Use headings like Experience, Education and Skills.",
+    personPlaceholder: "Name: Your Name\nJob title\nCity | you@example.com | 01XXX-XXXXXX\n\nExperience\nRole | Company | Jan 2023 - Present\n- What you did\n\nEducation\nB.Sc. in ..., University | 2019 - 2023\n\nSkills\nExcel, SQL, Python",
+    personFromSaved: "Fill from a saved CV",
+    jobTitleBox: "About the job",
+    personEmpty: "Add your details first.",
+    personTooShort: "Add a few more details about you: at least your name, a job or your education, and your skills.",
+    leftoverTitle: "Lines I couldn't place",
+    leftoverNote: "These aren't in the CV. Add them in the editor if you need them.",
     tailorTitle: "Tailor to a job",
     tailorDesc: "Paste a job post and get a CV made for that role, ready to save as a PDF.",
     tailorHeading: "Make a CV for one job",
-    tailorIntro: "Paste the job post. Seamline puts the parts of your CV that fit the post first, uses the post's words for things you've already done, and asks before adding anything new.",
+    tailorIntro: "Give Seamline two things: your details and the job post. It builds a CV that puts what fits the post first, uses the post's words for things you've already done, and asks before adding anything new.",
     tailorBase: "Start from",
     tailorSample: "The sample resume (Ayesha Rahman)",
     tailorPaste: "Job post",
@@ -170,10 +179,19 @@
   };
 
   var bn = {
+    personTitle: "আপনার তথ্য",
+    personHint: "আপনার সিভি পেস্ট করুন, অথবা তথ্য লিখুন: নাম, যোগাযোগ, তারিখসহ চাকরি, শিক্ষা, দক্ষতা। Experience, Education, Skills-এর মতো শিরোনাম দিন।",
+    personPlaceholder: "Name: আপনার নাম\nপদবি\nশহর | you@example.com | 01XXX-XXXXXX\n\nExperience\nপদ | প্রতিষ্ঠান | Jan 2023 - Present\n- যা করেছেন\n\nEducation\nB.Sc. in ..., University | 2019 - 2023\n\nSkills\nExcel, SQL, Python",
+    personFromSaved: "সেভ করা সিভি থেকে নিন",
+    jobTitleBox: "চাকরির তথ্য",
+    personEmpty: "আগে আপনার তথ্য দিন।",
+    personTooShort: "আপনার সম্পর্কে আরও কিছু তথ্য দিন: অন্তত নাম, একটি চাকরি বা শিক্ষা, আর দক্ষতা।",
+    leftoverTitle: "যে লাইনগুলো বসাতে পারিনি",
+    leftoverNote: "এগুলো সিভিতে নেই। দরকার হলে এডিটরে যোগ করুন।",
     tailorTitle: "চাকরি অনুযায়ী সিভি",
     tailorDesc: "চাকরির বিজ্ঞপ্তি পেস্ট করুন, ওই পদের জন্য বানানো সিভি পান, পিডিএফ সেভ করুন।",
     tailorHeading: "একটি চাকরির জন্য সিভি বানান",
-    tailorIntro: "চাকরির বিজ্ঞপ্তি পেস্ট করুন। Seamline আপনার সিভির যে অংশগুলো বিজ্ঞপ্তির সাথে মেলে সেগুলো আগে রাখে, আপনি যা করেছেন তার জন্য বিজ্ঞপ্তির শব্দ ব্যবহার করে, আর নতুন কিছু যোগ করার আগে আপনাকে জিজ্ঞেস করে।",
+    tailorIntro: "Seamline-কে দুটি জিনিস দিন: আপনার তথ্য আর চাকরির বিজ্ঞপ্তি। এটি এমন সিভি বানায় যেখানে বিজ্ঞপ্তির সাথে মেলা অংশ আগে থাকে, আপনি যা করেছেন তার জন্য বিজ্ঞপ্তির শব্দ ব্যবহার হয়, আর নতুন কিছু যোগ করার আগে আপনাকে জিজ্ঞেস করে।",
     tailorBase: "যে রিজিউমে থেকে শুরু",
     tailorSample: "নমুনা রিজিউমে (Ayesha Rahman)",
     tailorPaste: "চাকরির বিজ্ঞপ্তি",

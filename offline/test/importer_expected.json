@@ -1,0 +1,717 @@
+{
+"pasted": {
+"text": "CURRICULUM VITAE\nTANVIR HASAN\nDhaka, Bangladesh | tanvir@example.com | +880 1711-223344 | linkedin.com/in/tanvirh\nCareer Objective\nTo work as an engineer in a\ngrowing company.\nWork Experience:\nKite Payments Ltd.\nSoftware Engineer\nApril 2023 - Present\n- Built an API for payouts\n- Cut response time\n  from 480 to 140 ms\nMeghna Logistics, Dhaka\nJunior Developer (07/2021 - 03/2023)\n- Wrote a tracking service.\nEducation\nB.Sc. in CSE, Khulna University of Engineering & Technology\n2017 - 2021\nCGPA: 3.55 out of 4.00\nSkills\nPython, Django, SQL\nReferences\nDr. X, KUET",
+"expected": {
+"doc": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Tanvir Hasan",
+"headline": "",
+"email": "tanvir@example.com",
+"phone": "+880 1711-223344",
+"location": "Dhaka, Bangladesh",
+"links": [
+{
+"label": "linkedin.com/in/tanvirh",
+"url": "https://linkedin.com/in/tanvirh"
+}
+],
+"summary": "To work as an engineer in a growing company."
+},
+"experience": [
+{
+"role": "Software Engineer",
+"company": "Kite Payments Ltd.",
+"location": "",
+"start": "April 2023",
+"end": "Present",
+"bullets": [
+"Built an API for payouts",
+"Cut response time from 480 to 140 ms"
+]
+},
+{
+"role": "Junior Developer",
+"company": "Meghna Logistics",
+"location": "Dhaka",
+"start": "07/2021",
+"end": "03/2023",
+"bullets": [
+"Wrote a tracking service."
+]
+}
+],
+"education": [
+{
+"degree": "B.Sc. in CSE",
+"school": "Khulna University of Engineering & Technology",
+"location": "",
+"start": "2017",
+"end": "2021",
+"details": "CGPA: 3.55 out of 4.00"
+}
+],
+"projects": [],
+"skills": [
+{
+"group": "Skills",
+"items": [
+"Python",
+"Django",
+"SQL"
+]
+}
+],
+"languages": [],
+"personal": []
+},
+"leftover": [
+"References",
+"Dr. X, KUET"
+]
+}
+},
+"bangla": {
+"text": "সাদিয়া আক্তার\nমিরপুর, ঢাকা | sadia@example.com | 01911-223344\n\nক্যারিয়ারের লক্ষ্য\nএকটি প্রতিষ্ঠানে হিসাবরক্ষক হিসেবে কাজ করতে চাই যেখানে দক্ষতা কাজে লাগাতে পারব।\n\nপেশাগত অভিজ্ঞতা\nহিসাব সহকারী | রূপসা ট্রেডার্স | 2022 - Present\n• দৈনিক হিসাব Tally-তে লিখেছি\n• মাসিক ভ্যাট রিটার্ন তৈরি করেছি\n\nশিক্ষাগত যোগ্যতা\nবি.কম (অনার্স), হিসাববিজ্ঞান | ঢাকা কলেজ | 2021\n\nদক্ষতা\nTally, Excel, ভ্যাট রিটার্ন\n",
+"expected": {
+"doc": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "bn",
+"basics": {
+"name": "সাদিয়া আক্তার",
+"headline": "",
+"email": "sadia@example.com",
+"phone": "01911-223344",
+"location": "মিরপুর, ঢাকা",
+"links": [],
+"summary": "একটি প্রতিষ্ঠানে হিসাবরক্ষক হিসেবে কাজ করতে চাই যেখানে দক্ষতা কাজে লাগাতে পারব।"
+},
+"experience": [
+{
+"role": "হিসাব সহকারী",
+"company": "রূপসা ট্রেডার্স",
+"location": "",
+"start": "2022",
+"end": "Present",
+"bullets": [
+"দৈনিক হিসাব Tally-তে লিখেছি",
+"মাসিক ভ্যাট রিটার্ন তৈরি করেছি"
+]
+}
+],
+"education": [
+{
+"degree": "বি.কম (অনার্স), হিসাববিজ্ঞান",
+"school": "ঢাকা কলেজ",
+"location": "",
+"start": "",
+"end": "2021",
+"details": ""
+}
+],
+"projects": [],
+"skills": [
+{
+"group": "Skills",
+"items": [
+"Tally",
+"Excel",
+"ভ্যাট রিটার্ন"
+]
+}
+],
+"languages": [],
+"personal": []
+},
+"leftover": []
+}
+},
+"notes": {
+"text": "Name: Rafiq Islam\nJunior Data Analyst\nMirpur, Dhaka | rafiq.islam@example.com | +880 1812-345678 | github.com/rafiq-example\n\nAbout me\nI like turning messy spreadsheets into clear reports. Comfortable with Excel and SQL, learning Python.\n\nExperience\nData Intern | Grameen Foods Ltd. | Dhaka | Jan 2024 - Jun 2024\n- Cleaned weekly sales data for 40 shops in Excel\n- Built a Power BI dashboard the sales team used every Monday\n- Wrote SQL queries to check stock levels\n\nEducation\nB.Sc. in Statistics, Jahangirnagar University | 2019 - 2023\nCGPA 3.41 / 4.00\n\nSkills\nAnalysis: Excel, SQL, Power BI\nProgramming: Python (pandas), R\n\nLanguages\nBangla (native), English (fluent)\n",
+"expected": {
+"doc": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Name: Rafiq Islam",
+"headline": "Junior Data Analyst",
+"email": "rafiq.islam@example.com",
+"phone": "+880 1812-345678",
+"location": "Mirpur, Dhaka",
+"links": [
+{
+"label": "github.com/rafiq-example",
+"url": "https://github.com/rafiq-example"
+}
+],
+"summary": "I like turning messy spreadsheets into clear reports. Comfortable with Excel and SQL, learning Python."
+},
+"experience": [
+{
+"role": "Data Intern",
+"company": "Grameen Foods Ltd.",
+"location": "Dhaka",
+"start": "Jan 2024",
+"end": "Jun 2024",
+"bullets": [
+"Cleaned weekly sales data for 40 shops in Excel",
+"Built a Power BI dashboard the sales team used every Monday",
+"Wrote SQL queries to check stock levels"
+]
+}
+],
+"education": [
+{
+"degree": "B.Sc. in Statistics",
+"school": "Jahangirnagar University",
+"location": "",
+"start": "2019",
+"end": "2023",
+"details": "CGPA 3.41 / 4.00"
+}
+],
+"projects": [],
+"skills": [
+{
+"group": "Analysis",
+"items": [
+"Excel",
+"SQL",
+"Power BI"
+]
+},
+{
+"group": "Programming",
+"items": [
+"Python (pandas)",
+"R"
+]
+}
+],
+"languages": [
+"Bangla (native)",
+"English (fluent)"
+],
+"personal": []
+},
+"leftover": []
+}
+},
+"plain": {
+"text": "NUSRAT JAHAN\nStaff Nurse\nChattogram, Bangladesh\nnusrat.j@example.com\n01711-998877\n\nProfessional Summary\nRegistered nurse with four years on surgical and medical wards. Calm under pressure and careful with charts.\n\nWork Experience\nCity General Hospital, Chattogram\nStaff Nurse\nMarch 2021 - Present\n• Cared for 6 to 8 patients per shift on a 30-bed surgical ward.\n• Recorded vitals every four hours and escalated warning signs.\n• Trained three new nurses on the hospital EMR.\n\nLifeline Clinic\nAssistant Nurse (2019 - 2021)\n• Dressed wounds and gave injections in the outpatient clinic.\n\nEducation\nDiploma in Nursing Science and Midwifery\nChittagong Nursing College, 2019\n\nSkills\nBLS, Infection control, Wound care, Patient education\n\nCertifications\nBLS certified, 2023\n\nReferences\nAvailable on request\n",
+"expected": {
+"doc": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Nusrat Jahan",
+"headline": "Staff Nurse",
+"email": "nusrat.j@example.com",
+"phone": "01711-998877",
+"location": "Chattogram, Bangladesh",
+"links": [],
+"summary": "Registered nurse with four years on surgical and medical wards. Calm under pressure and careful with charts."
+},
+"experience": [
+{
+"role": "Staff Nurse",
+"company": "City General Hospital",
+"location": "Chattogram",
+"start": "March 2021",
+"end": "Present",
+"bullets": [
+"Cared for 6 to 8 patients per shift on a 30-bed surgical ward.",
+"Recorded vitals every four hours and escalated warning signs.",
+"Trained three new nurses on the hospital EMR."
+]
+},
+{
+"role": "Assistant Nurse",
+"company": "Lifeline Clinic",
+"location": "",
+"start": "2019",
+"end": "2021",
+"bullets": [
+"Dressed wounds and gave injections in the outpatient clinic."
+]
+}
+],
+"education": [
+{
+"degree": "Diploma in Nursing Science and Midwifery",
+"school": "Chittagong Nursing College",
+"location": "",
+"start": "",
+"end": "2019",
+"details": ""
+}
+],
+"projects": [],
+"skills": [
+{
+"group": "Skills",
+"items": [
+"BLS",
+"Infection control",
+"Wound care",
+"Patient education"
+]
+}
+],
+"languages": [],
+"personal": []
+},
+"leftover": [
+"Certifications",
+"BLS certified, 2023",
+"References",
+"Available on request"
+]
+}
+},
+"pdf-modern": {
+"text": "Ayesha Rahman\nData Analyst\nayesha.rahman@example.com · +880 1700-000000 · Dhaka, Bangladesh · linkedin.com/in/ayesha-example ·\ngithub.com/ayesha-example\nSUMMARY\nData analyst with 3 years of experience turning messy sales and operations data into dashboards that\nmanagers actually use. Comfortable with SQL, Python and Power BI, and happiest when a report\nreplaces a weekly spreadsheet chore.\nEXPERIENCE\nData Analyst · Northwind Retail Ltd., Dhaka\tMar 2023 – Present\n• Built a Power BI sales dashboard used by 40 regional managers, replacing 6 weekly Excel reports.\n• Wrote SQL queries to clean 2 million transaction records, cutting month-end reporting from 3 days to\n4 hours.\n• Analysed customer churn with Python (pandas) and presented findings that shaped a loyalty pilot.\n• Worked with the IT team to document data definitions for 120 fields.\nJunior Business Analyst · Brightpath Logistics, Chattogram\tJan 2022 – Feb 2023\n• Tracked delivery delays across 18 routes and flagged the 3 causing most late shipments.\n• Automated a daily stock report with Python, saving the operations team about 5 hours a week.\n• Prepared weekly KPI summaries for senior management.\nPROJECTS\nDhaka Air Quality Tracker\tgithub.com/ayesha-example/aqi\n• Collected public air-quality readings and built a small Streamlit app showing daily trends.\nEDUCATION\nB.Sc. in Statistics · University of Dhaka\t2017 – 2021\nCGPA 3.62 / 4.00\nSKILLS\nAnalysis\tSQL, Python (pandas), Excel, A/B testing, Statistics\nVisualisation\tPower BI, Tableau, Matplotlib\nWays of working\tStakeholder communication, Documentation, Agile\nLanguages\tEnglish (fluent), Bangla (native)\nMade with Seamline",
+"expected": {
+"doc": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Ayesha Rahman",
+"headline": "Data Analyst",
+"email": "ayesha.rahman@example.com",
+"phone": "+880 1700-000000",
+"location": "Dhaka, Bangladesh",
+"links": [
+{
+"label": "linkedin.com/in/ayesha-example",
+"url": "https://linkedin.com/in/ayesha-example"
+},
+{
+"label": "github.com/ayesha-example",
+"url": "https://github.com/ayesha-example"
+}
+],
+"summary": "Data analyst with 3 years of experience turning messy sales and operations data into dashboards that managers actually use. Comfortable with SQL, Python and Power BI, and happiest when a report replaces a weekly spreadsheet chore."
+},
+"experience": [
+{
+"role": "Data Analyst",
+"company": "Northwind Retail Ltd.",
+"location": "Dhaka",
+"start": "Mar 2023",
+"end": "Present",
+"bullets": [
+"Built a Power BI sales dashboard used by 40 regional managers, replacing 6 weekly Excel reports.",
+"Wrote SQL queries to clean 2 million transaction records, cutting month-end reporting from 3 days to 4 hours.",
+"Analysed customer churn with Python (pandas) and presented findings that shaped a loyalty pilot.",
+"Worked with the IT team to document data definitions for 120 fields."
+]
+},
+{
+"role": "Junior Business Analyst",
+"company": "Brightpath Logistics",
+"location": "Chattogram",
+"start": "Jan 2022",
+"end": "Feb 2023",
+"bullets": [
+"Tracked delivery delays across 18 routes and flagged the 3 causing most late shipments.",
+"Automated a daily stock report with Python, saving the operations team about 5 hours a week.",
+"Prepared weekly KPI summaries for senior management."
+]
+}
+],
+"education": [
+{
+"degree": "B.Sc. in Statistics",
+"school": "University of Dhaka",
+"location": "",
+"start": "2017",
+"end": "2021",
+"details": "CGPA 3.62 / 4.00"
+}
+],
+"projects": [
+{
+"name": "Dhaka Air Quality Tracker",
+"link": "github.com/ayesha-example/aqi",
+"bullets": [
+"Collected public air-quality readings and built a small Streamlit app showing daily trends."
+]
+}
+],
+"skills": [
+{
+"group": "Analysis",
+"items": [
+"SQL",
+"Python (pandas)",
+"Excel",
+"A/B testing",
+"Statistics"
+]
+},
+{
+"group": "Visualisation",
+"items": [
+"Power BI",
+"Tableau",
+"Matplotlib"
+]
+},
+{
+"group": "Ways of working",
+"items": [
+"Stakeholder communication",
+"Documentation",
+"Agile"
+]
+},
+{
+"group": "Languages",
+"items": [
+"English (fluent)",
+"Bangla (native)"
+]
+}
+],
+"languages": [],
+"personal": []
+},
+"leftover": []
+}
+},
+"pdf-classic": {
+"text": "Ayesha Rahman\nData Analyst\nayesha.rahman@example.com · +880 1700-000000 · Dhaka, Bangladesh · linkedin.com/in/ayesha-example ·\ngithub.com/ayesha-example\nProfile\nData analyst with 3 years of experience turning messy sales and operations data into dashboards\nthat managers actually use. Comfortable with SQL, Python and Power BI, and happiest when a\nreport replaces a weekly spreadsheet chore.\nProfessional Experience\nNorthwind Retail Ltd., Dhaka\tMar 2023 – Present\nData Analyst\n• Built a Power BI sales dashboard used by 40 regional managers, replacing 6 weekly Excel reports.\n• Wrote SQL queries to clean 2 million transaction records, cutting month-end reporting from 3\ndays to 4 hours.\n• Analysed customer churn with Python (pandas) and presented findings that shaped a loyalty pilot.\n• Worked with the IT team to document data definitions for 120 fields.\nBrightpath Logistics, Chattogram\tJan 2022 – Feb 2023\nJunior Business Analyst\n• Tracked delivery delays across 18 routes and flagged the 3 causing most late shipments.\n• Automated a daily stock report with Python, saving the operations team about 5 hours a week.\n• Prepared weekly KPI summaries for senior management.\nEducation\nUniversity of Dhaka, Dhaka\t2017 – 2021\nB.Sc. in Statistics; CGPA 3.62 / 4.00\nProjects\nDhaka Air Quality Tracker (github.com/ayesha-example/aqi)\n• Collected public air-quality readings and built a small Streamlit app showing daily trends.\nSkills\nAnalysis: SQL, Python (pandas), Excel, A/B testing, Statistics\nVisualisation: Power BI, Tableau, Matplotlib\nWays of working: Stakeholder communication, Documentation, Agile\nLanguages: English (fluent), Bangla (native)\nMade with Seamline",
+"expected": {
+"doc": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Ayesha Rahman",
+"headline": "Data Analyst",
+"email": "ayesha.rahman@example.com",
+"phone": "+880 1700-000000",
+"location": "Dhaka, Bangladesh",
+"links": [
+{
+"label": "linkedin.com/in/ayesha-example",
+"url": "https://linkedin.com/in/ayesha-example"
+},
+{
+"label": "github.com/ayesha-example",
+"url": "https://github.com/ayesha-example"
+}
+],
+"summary": "Data analyst with 3 years of experience turning messy sales and operations data into dashboards that managers actually use. Comfortable with SQL, Python and Power BI, and happiest when a report replaces a weekly spreadsheet chore."
+},
+"experience": [
+{
+"role": "Data Analyst",
+"company": "Northwind Retail Ltd.",
+"location": "Dhaka",
+"start": "Mar 2023",
+"end": "Present",
+"bullets": [
+"Built a Power BI sales dashboard used by 40 regional managers, replacing 6 weekly Excel reports.",
+"Wrote SQL queries to clean 2 million transaction records, cutting month-end reporting from 3 days to 4 hours.",
+"Analysed customer churn with Python (pandas) and presented findings that shaped a loyalty pilot.",
+"Worked with the IT team to document data definitions for 120 fields."
+]
+},
+{
+"role": "Junior Business Analyst",
+"company": "Brightpath Logistics",
+"location": "Chattogram",
+"start": "Jan 2022",
+"end": "Feb 2023",
+"bullets": [
+"Tracked delivery delays across 18 routes and flagged the 3 causing most late shipments.",
+"Automated a daily stock report with Python, saving the operations team about 5 hours a week.",
+"Prepared weekly KPI summaries for senior management."
+]
+}
+],
+"education": [
+{
+"degree": "B.Sc. in Statistics; CGPA 3.62 / 4.00",
+"school": "University of Dhaka, Dhaka",
+"location": "",
+"start": "2017",
+"end": "2021",
+"details": ""
+}
+],
+"projects": [
+{
+"name": "Dhaka Air Quality Tracker",
+"link": "github.com/ayesha-example/aqi",
+"bullets": [
+"Collected public air-quality readings and built a small Streamlit app showing daily trends."
+]
+}
+],
+"skills": [
+{
+"group": "Analysis",
+"items": [
+"SQL",
+"Python (pandas)",
+"Excel",
+"A/B testing",
+"Statistics"
+]
+},
+{
+"group": "Visualisation",
+"items": [
+"Power BI",
+"Tableau",
+"Matplotlib"
+]
+},
+{
+"group": "Ways of working",
+"items": [
+"Stakeholder communication",
+"Documentation",
+"Agile"
+]
+},
+{
+"group": "Languages",
+"items": [
+"English (fluent)",
+"Bangla (native)"
+]
+}
+],
+"languages": [],
+"personal": []
+},
+"leftover": []
+}
+},
+"pdf-minimal": {
+"text": "Ayesha Rahman\nData Analyst\nayesha.rahman@example.com · +880 1700-000000 · Dhaka, Bangladesh · linkedin.com/in/ayesha-example · github.com/\nayesha-example\nA B O U T\nData analyst with 3 years of experience turning messy sales and operations data into dashboards that\nmanagers actually use. Comfortable with SQL, Python and Power BI, and happiest when a report replaces a\nweekly spreadsheet chore.\nE X P E R I E N C E\nMar 2023 – Present\tData Analyst, Northwind Retail Ltd.\n• Built a Power BI sales dashboard used by 40 regional managers, replacing 6\nweekly Excel reports.\n• Wrote SQL queries to clean 2 million transaction records, cutting month-end\nreporting from 3 days to 4 hours.\n• Analysed customer churn with Python (pandas) and presented findings that\nshaped a loyalty pilot.\n• Worked with the IT team to document data definitions for 120 fields.\nJan 2022 – Feb 2023\tJunior Business Analyst, Brightpath Logistics\n• Tracked delivery delays across 18 routes and flagged the 3 causing most late\nshipments.\n• Automated a daily stock report with Python, saving the operations team about 5\nhours a week.\n• Prepared weekly KPI summaries for senior management.\nE D U CAT I O N\n2017 – 2021\tB.Sc. in Statistics, University of Dhaka\nCGPA 3.62 / 4.00\nP R O J E C T S\ngithub.com/ayesha-\tDhaka Air Quality Tracker\nexample/aqi\t• Collected public air-quality readings and built a small Streamlit app showing daily\ntrends.\nS K I L L S\nAnalysis\tSQL, Python (pandas), Excel, A/B testing, Statistics\nVisualisation\tPower BI, Tableau, Matplotlib\nWays of working\tStakeholder communication, Documentation, Agile\nMade with Seamline",
+"expected": {
+"doc": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Ayesha Rahman",
+"headline": "Data Analyst",
+"email": "ayesha.rahman@example.com",
+"phone": "+880 1700-000000",
+"location": "Dhaka, Bangladesh",
+"links": [
+{
+"label": "linkedin.com/in/ayesha-example",
+"url": "https://linkedin.com/in/ayesha-example"
+},
+{
+"label": "github.com/",
+"url": "https://github.com/"
+}
+],
+"summary": "Data analyst with 3 years of experience turning messy sales and operations data into dashboards that managers actually use. Comfortable with SQL, Python and Power BI, and happiest when a report replaces a weekly spreadsheet chore."
+},
+"experience": [
+{
+"role": "Data Analyst",
+"company": "Northwind Retail Ltd.",
+"location": "",
+"start": "Mar 2023",
+"end": "Present",
+"bullets": [
+"Built a Power BI sales dashboard used by 40 regional managers, replacing 6 weekly Excel reports.",
+"Wrote SQL queries to clean 2 million transaction records, cutting month-end reporting from 3 days to 4 hours.",
+"Analysed customer churn with Python (pandas) and presented findings that shaped a loyalty pilot.",
+"Worked with the IT team to document data definitions for 120 fields."
+]
+},
+{
+"role": "Junior Business Analyst",
+"company": "Brightpath Logistics",
+"location": "",
+"start": "Jan 2022",
+"end": "Feb 2023",
+"bullets": [
+"Tracked delivery delays across 18 routes and flagged the 3 causing most late shipments.",
+"Automated a daily stock report with Python, saving the operations team about 5 hours a week.",
+"Prepared weekly KPI summaries for senior management."
+]
+}
+],
+"education": [
+{
+"degree": "B.Sc. in Statistics",
+"school": "University of Dhaka",
+"location": "",
+"start": "2017",
+"end": "2021",
+"details": "CGPA 3.62 / 4.00"
+}
+],
+"projects": [
+{
+"name": "github.com/ayesha",
+"link": "github.com/ayesha-",
+"bullets": [
+"example/aqi\t• Collected public air-quality readings and built a small Streamlit app showing daily",
+"trends."
+]
+}
+],
+"skills": [
+{
+"group": "Analysis",
+"items": [
+"SQL",
+"Python (pandas)",
+"Excel",
+"A/B testing",
+"Statistics"
+]
+},
+{
+"group": "Visualisation",
+"items": [
+"Power BI",
+"Tableau",
+"Matplotlib"
+]
+},
+{
+"group": "Ways of working",
+"items": [
+"Stakeholder communication",
+"Documentation",
+"Agile"
+]
+}
+],
+"languages": [],
+"personal": []
+},
+"leftover": [
+"ayesha-example"
+]
+}
+},
+"docx": {
+"text": "Ayesha Rahman\nData Analyst\nayesha.rahman@example.com  ·  +880 1700-000000  ·  Dhaka, Bangladesh  ·  https://linkedin.com/in/ayesha-example  ·  https://github.com/ayesha-example\nSUMMARY\nData analyst with 3 years of experience turning messy sales and operations data into dashboards that managers actually use. Comfortable with SQL, Python and Power BI, and happiest when a report replaces a weekly spreadsheet chore.\nEXPERIENCE\nData Analyst, Northwind Retail Ltd.  |  Mar 2023 – Present\nDhaka\n• Built a Power BI sales dashboard used by 40 regional managers, replacing 6 weekly Excel reports.\n• Wrote SQL queries to clean 2 million transaction records, cutting month-end reporting from 3 days to 4 hours.\n• Analysed customer churn with Python (pandas) and presented findings that shaped a loyalty pilot.\n• Worked with the IT team to document data definitions for 120 fields.\nJunior Business Analyst, Brightpath Logistics  |  Jan 2022 – Feb 2023\nChattogram\n• Tracked delivery delays across 18 routes and flagged the 3 causing most late shipments.\n• Automated a daily stock report with Python, saving the operations team about 5 hours a week.\n• Prepared weekly KPI summaries for senior management.\nPROJECTS\nDhaka Air Quality Tracker\ngithub.com/ayesha-example/aqi\n• Collected public air-quality readings and built a small Streamlit app showing daily trends.\nEDUCATION\nB.Sc. in Statistics, University of Dhaka  |  2017 – 2021\nDhaka · CGPA 3.62 / 4.00\nSKILLS\nAnalysis: SQL, Python (pandas), Excel, A/B testing, Statistics\nVisualisation: Power BI, Tableau, Matplotlib\nWays of working: Stakeholder communication, Documentation, Agile\nLANGUAGES\n• English (fluent)\n• Bangla (native)",
+"expected": {
+"doc": {
+"schema_version": 1,
+"doc_type": "industry",
+"lang": "en",
+"basics": {
+"name": "Ayesha Rahman",
+"headline": "Data Analyst",
+"email": "ayesha.rahman@example.com",
+"phone": "+880 1700-000000",
+"location": "Dhaka, Bangladesh",
+"links": [
+{
+"label": "linkedin.com/in/ayesha-example",
+"url": "https://linkedin.com/in/ayesha-example"
+},
+{
+"label": "github.com/ayesha-example",
+"url": "https://github.com/ayesha-example"
+}
+],
+"summary": "Data analyst with 3 years of experience turning messy sales and operations data into dashboards that managers actually use. Comfortable with SQL, Python and Power BI, and happiest when a report replaces a weekly spreadsheet chore."
+},
+"experience": [
+{
+"role": "Data Analyst",
+"company": "Northwind Retail Ltd.",
+"location": "Dhaka",
+"start": "Mar 2023",
+"end": "Present",
+"bullets": [
+"Built a Power BI sales dashboard used by 40 regional managers, replacing 6 weekly Excel reports.",
+"Wrote SQL queries to clean 2 million transaction records, cutting month-end reporting from 3 days to 4 hours.",
+"Analysed customer churn with Python (pandas) and presented findings that shaped a loyalty pilot.",
+"Worked with the IT team to document data definitions for 120 fields."
+]
+},
+{
+"role": "Junior Business Analyst",
+"company": "Brightpath Logistics",
+"location": "Chattogram",
+"start": "Jan 2022",
+"end": "Feb 2023",
+"bullets": [
+"Tracked delivery delays across 18 routes and flagged the 3 causing most late shipments.",
+"Automated a daily stock report with Python, saving the operations team about 5 hours a week.",
+"Prepared weekly KPI summaries for senior management."
+]
+}
+],
+"education": [
+{
+"degree": "B.Sc. in Statistics",
+"school": "University of Dhaka",
+"location": "",
+"start": "2017",
+"end": "2021",
+"details": "CGPA 3.62 / 4.00, Dhaka"
+}
+],
+"projects": [
+{
+"name": "Dhaka Air Quality Tracker",
+"link": "github.com/ayesha-example/aqi",
+"bullets": [
+"Collected public air-quality readings and built a small Streamlit app showing daily trends."
+]
+}
+],
+"skills": [
+{
+"group": "Analysis",
+"items": [
+"SQL",
+"Python (pandas)",
+"Excel",
+"A/B testing",
+"Statistics"
+]
+},
+{
+"group": "Visualisation",
+"items": [
+"Power BI",
+"Tableau",
+"Matplotlib"
+]
+},
+{
+"group": "Ways of working",
+"items": [
+"Stakeholder communication",
+"Documentation",
+"Agile"
+]
+}
+],
+"languages": [
+"English (fluent)",
+"Bangla (native)"
+],
+"personal": []
+},
+"leftover": []
+}
+}
+}

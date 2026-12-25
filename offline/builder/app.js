@@ -9,6 +9,7 @@
   var TEXT = window.SeamlineText;
   var SAMPLES = window.SeamlineSamples;
   var T = window.SeamlineTailor;
+  var IMPORT = window.SeamlineImport;
   var MAX_PHOTO_PX = 480;
 
   // ------------------------------------------------------------ where we run
@@ -541,8 +542,9 @@
 
   function openTailor(baseId, text) {
     var base = baseId && findResume(baseId);
-    tailorState = { step: "input", baseId: base ? base.id : (state.resumes[0] ? state.resumes.slice().sort(function (a, b) { return b.updated - a.updated; })[0].id : "sample"),
-      text: text || "", from: current ? current.id : null };
+    tailorState = { step: "input", text: text || "", from: current ? current.id : null,
+      person: base ? IMPORT.toText(base.doc) : (state.personInfo || ""), savedId: base ? base.id : null };
+    if (base) tailorState.savedText = tailorState.person;
     current = null;
     show();
   }
@@ -555,22 +557,34 @@
   }
 
   function makeTailored() {
-    var text = (tailorState.text || "").trim();
-    if (!text) { toast(t.tailorEmpty); return; }
-    var base = tailorState.baseId === "sample" ? { doc: SAMPLES.industry, template: "bold", accent: "#4338CA", title: "" } : findResume(tailorState.baseId);
-    if (!base) base = { doc: SAMPLES.industry, template: "bold", accent: "#4338CA", title: "" };
+    var person = (tailorState.person || "").trim(), text = (tailorState.text || "").trim();
+    if (!person) { toast(t.personEmpty); focusBox("person-text"); return; }
+    if (!text) { toast(t.tailorEmpty); focusBox("jd-text"); return; }
+    // Unchanged text from a saved CV: use that CV as it is. Anything else: read what was typed.
+    var saved = tailorState.savedId && tailorState.person === tailorState.savedText ? findResume(tailorState.savedId) : null;
+    var base, leftover = [];
+    if (saved) base = saved;
+    else {
+      var read;
+      try { read = IMPORT.readPerson(tailorState.person); } catch (e) { toast(e && e.tooShort ? t.personTooShort : String(e && e.message || e)); focusBox("person-text"); return; }
+      base = { doc: read.doc, template: "bold", accent: "" };
+      leftover = read.leftover;
+      state.personInfo = tailorState.person;
+    }
     var p;
     try { p = T.plan(normalise(base.doc), text); } catch (e) { toast(e && e.tooLong ? t.tailorTooLong : String(e && e.message || e)); return; }
-    if (!p.analysis.keywords.length) { toast(t.tailorNoSkills); return; }
+    if (!p.analysis.keywords.length) { toast(t.tailorNoSkills); focusBox("jd-text"); return; }
     var a = p.analysis;
     var jobName = a.title && a.company ? t.tailorAt.replace("{title}", a.title).replace("{company}", a.company) : (a.title || a.company || t.tailorUntitled);
     var built = T.build(p);
     var r = addResume(built.doc, jobName, base.template, base.accent);
     r.job = { title: jobName, text: text, before: p.before, score: built.score };
     save();
-    tailorState = { step: "result", plan: p, id: r.id, baseId: tailorState.baseId, from: null };
+    tailorState = { step: "result", plan: p, id: r.id, leftover: leftover, person: tailorState.person, savedId: tailorState.savedId, savedText: tailorState.savedText, from: null };
     show();
   }
+
+  function focusBox(id) { var b = document.getElementById(id); if (b) b.focus(); }
 
   function rebuildTailored() {
     var r = findResume(tailorState.id);
@@ -627,17 +641,33 @@
 
   function tailorInput() {
     var sorted = state.resumes.slice().sort(function (a, b) { return b.updated - a.updated; });
-    var select = el("select", { id: "tailor-base", class: "input", onchange: function (e) { tailorState.baseId = e.target.value; } },
-      sorted.map(function (r) {
-        return el("option", { value: r.id, selected: tailorState.baseId === r.id ? true : null, text: r.title || r.doc.basics.name || t.untitled });
-      }).concat([el("option", { value: "sample", selected: tailorState.baseId === "sample" ? true : null, text: t.tailorSample })]));
+    var person = el("textarea", { id: "person-text", class: "input jd", rows: 12, placeholder: t.personPlaceholder, spellcheck: "false" });
+    person.value = tailorState.person || "";
+    person.addEventListener("input", function () { tailorState.person = person.value; });
+    var pick = sorted.length ? el("select", { class: "input small-select", "aria-label": t.personFromSaved,
+      onchange: function (e) {
+        var r = findResume(e.target.value);
+        if (!r) return;
+        tailorState.savedId = r.id;
+        tailorState.person = tailorState.savedText = IMPORT.toText(r.doc);
+        person.value = tailorState.person;
+        e.target.value = "";
+      } }, [el("option", { value: "", text: t.personFromSaved })].concat(sorted.map(function (r) {
+        return el("option", { value: r.id, text: r.title || r.doc.basics.name || t.untitled });
+      }))) : null;
     var box = el("textarea", { id: "jd-text", class: "input jd", rows: 12, placeholder: t.tailorPlaceholder, spellcheck: "false" });
     box.value = tailorState.text;
     box.addEventListener("input", function () { tailorState.text = box.value; });
     return el("div", { class: "form" }, [
       el("section", { class: "t-hero" }, [el("h1", { text: t.tailorHeading }), el("p", { text: t.tailorIntro })]),
-      el("div", { class: "field" }, [el("label", { for: "tailor-base", text: t.tailorBase }), select]),
-      el("div", { class: "field" }, [el("label", { for: "jd-text", text: t.tailorPaste }), box]),
+      el("section", { class: "t-card box-person" }, [
+        el("div", { class: "box-head" }, [el("span", { class: "step", "aria-hidden": "true", text: "1" }), el("label", { for: "person-text", class: "pane-title", text: t.personTitle })]),
+        el("p", { class: "hint", text: t.personHint }), person, pick
+      ]),
+      el("section", { class: "t-card box-job" }, [
+        el("div", { class: "box-head" }, [el("span", { class: "step", "aria-hidden": "true", text: "2" }), el("label", { for: "jd-text", class: "pane-title", text: t.jobTitleBox })]),
+        el("p", { class: "hint", text: t.tailorPlaceholder }), box
+      ]),
       el("button", { type: "button", class: "btn hot big", "aria-label": t.tailorGo, onclick: makeTailored }, [el("span", { class: "ico", "aria-hidden": "true", text: "◎" }), t.tailorGo])
     ]);
   }
@@ -688,7 +718,13 @@
       p.asks.length ? el("section", { class: "t-card" }, [el("h2", { class: "pane-title", text: t.asksTitle }), el("p", { class: "hint", text: t.asksNote }),
         el("div", { class: "kw-chips" }, p.asks.map(function (x) { return el("span", { class: "kw kw-missing" + (x.importance === "required" ? " req" : ""), text: x.label }); }))]) : null,
       keywordBox(built.results),
-      el("div", { class: "center-row" }, [button(t.tryAnother, function () { openTailor(tailorState.baseId === "sample" ? null : tailorState.baseId); }, "btn ghost")])
+      (tailorState.leftover || []).length ? el("section", { class: "t-card" }, [el("h2", { class: "pane-title", text: t.leftoverTitle }), el("p", { class: "hint", text: t.leftoverNote }),
+        el("ul", { class: "changes" }, tailorState.leftover.map(function (x) { return el("li", { text: x }); }))]) : null,
+      el("div", { class: "center-row" }, [button(t.tryAnother, function () {
+        var keep = { person: tailorState.person, savedId: tailorState.savedId, savedText: tailorState.savedText };
+        tailorState = { step: "input", text: "", from: null, person: keep.person, savedId: keep.savedId, savedText: keep.savedText };
+        show();
+      }, "btn ghost")])
     ]);
   }
 

@@ -1,0 +1,23 @@
+Name: Rafiq Islam
+Junior Data Analyst
+Mirpur, Dhaka | rafiq.islam@example.com | +880 1812-345678 | github.com/rafiq-example
+
+About me
+I like turning messy spreadsheets into clear reports. Comfortable with Excel and SQL, learning Python.
+
+Experience
+Data Intern | Grameen Foods Ltd. | Dhaka | Jan 2024 - Jun 2024
+- Cleaned weekly sales data for 40 shops in Excel
+- Built a Power BI dashboard the sales team used every Monday
+- Wrote SQL queries to check stock levels
+
+Education
+B.Sc. in Statistics, Jahangirnagar University | 2019 - 2023
+CGPA 3.41 / 4.00
+
+Skills
+Analysis: Excel, SQL, Power BI
+Programming: Python (pandas), R
+
+Languages
+Bangla (native), English (fluent)

@@ -30,7 +30,7 @@ function boot(platform) {
       saveFile: async (name, text) => { sent.push({ type: "file", name, text }); return true; },
     };
   }
-  for (const f of ["render.js", "i18n.js", "samples.js", "skills.js", "tailor.js", "app.js"]) w.eval(fs.readFileSync(path.join(DIR, f), "utf8"));
+  for (const f of ["render.js", "i18n.js", "samples.js", "skills.js", "tailor.js", "importer.js", "app.js"]) w.eval(fs.readFileSync(path.join(DIR, f), "utf8"));
   const $ = (s) => w.document.querySelector(s);
   const $$ = (s) => [...w.document.querySelectorAll(s)];
   const click = (text) => {
@@ -140,7 +140,12 @@ test("Bangla screens, and restoring a backup", async () => {
 test("Tailor to a job: paste a post, get a tailored copy, tick what's true, save the PDF", async () => {
   const app = boot("android");
   const post = fs.readFileSync(path.join(__dirname, "..", "..", "apps", "tailoring", "demo_jd.txt"), "utf8");
+  const me = fs.readFileSync(path.join(__dirname, "importer_inputs", "notes.txt"), "utf8");
   app.click("Tailor to a job");
+  assert.ok(app.$("#person-text") && app.$("#jd-text"), "two boxes");
+  app.click("Make my tailored CV");
+  assert.ok(app.$("#toast").textContent.includes("Add your details first"));
+  app.type("#person-text", me);
   app.click("Make my tailored CV");
   assert.ok(app.$("#toast").textContent.includes("Paste the job post first"));
   app.type("#jd-text", post);
@@ -152,7 +157,10 @@ test("Tailor to a job: paste a post, get a tailored copy, tick what's true, save
   const store = () => JSON.parse(app.w.localStorage.getItem("seamline.offline.v1"));
   const tailored = store().resumes[0];
   assert.equal(tailored.title, "Data Analyst at Northwind Retail");
-  assert.equal(tailored.doc.basics.name, "Ayesha Rahman");
+  assert.equal(tailored.doc.basics.name, "Rafiq Islam");
+  assert.equal(tailored.doc.experience[0].company, "Grameen Foods Ltd.");
+  // The details are kept for next time.
+  assert.equal(store().personInfo, me);
   // Ticking a skill the person says they have adds it and raises the match.
   const skill = app.$$(".opt input").find((x) => x.id.startsWith("opt-k"));
   assert.ok(skill, "no skill to tick");
@@ -172,8 +180,26 @@ test("Tailor to a job: paste a post, get a tailored copy, tick what's true, save
 test("Tailor to a job: a post with no skills says so", () => {
   const app = boot("browser");
   app.click("Tailor to a job");
+  app.type("#person-text", fs.readFileSync(path.join(__dirname, "importer_inputs", "plain.txt"), "utf8"));
   app.type("#jd-text", "আমরা লোক নিচ্ছি");
   app.click("Make my tailored CV");
   assert.ok(app.$("#toast").textContent.includes("couldn't find any skills"));
   assert.ok(app.$("#jd-text"));
+});
+
+test("Tailor to a job: a saved CV can fill the first box and is used as it is", () => {
+  const app = boot("browser");
+  app.click("Try the sample");
+  app.click("Back");
+  app.click("Tailor to a job");
+  const pick = app.$("select.small-select");
+  pick.value = pick.options[1].value;
+  pick.dispatchEvent(new app.w.Event("change"));
+  assert.ok(app.$("#person-text").value.startsWith("Ayesha Rahman"));
+  app.type("#jd-text", fs.readFileSync(path.join(__dirname, "..", "..", "apps", "tailoring", "demo_jd.txt"), "utf8"));
+  app.click("Make my tailored CV");
+  const saved = JSON.parse(app.w.localStorage.getItem("seamline.offline.v1")).resumes;
+  assert.equal(saved[0].doc.basics.name, "Ayesha Rahman");
+  assert.equal(saved[0].doc.projects[0].name, saved[1].doc.projects[0].name);
+  assert.deepEqual(app.errors, []);
 });

@@ -102,7 +102,9 @@ details, pick a template (Bold, Sidebar, Modern, Bangladesh, Classic or Minimal)
 English or Bangla headings, and press **Save PDF**. **Back up** saves a copy of a resume as a file,
 and **Restore a backup** brings it back on any device.
 
-**Tailor to a job:** paste a job post and the app makes a copy of your CV for that role. It puts the
+**Tailor to a job:** the screen has two boxes. In the first, paste your CV or write your details (name,
+contact, jobs with dates, education, skills), or fill it from a saved CV. In the second, paste the job
+post. The app reads your details the same way the website's resume import does, then makes a CV for that role. It puts the
 bullets, projects and skills that fit the post first, uses the post's words for things you've already
 done, adds those skills to your summary, and shows a job match score before and after. Anything new
 (a skill you didn't list, the job title as your headline) is added only when you tick that it's true.

@@ -550,7 +550,7 @@
         setPath(out, s.path, s.suggested);
         changes.push({ kind: s.kind, path: s.path, keyword: s.keyword.label, text: s.suggested, spans: s.spans });
       } else {
-        options.push({ id: "s" + options.length, kind: "sibling", path: s.path, keyword: s.keyword.label, term: s.keyword.term,
+        options.push({ id: "s" + options.length, kind: "sibling", path: s.path, original: s.original, keyword: s.keyword.label, term: s.keyword.term,
           text: s.suggested, spans: s.spans, weight: weights[s.keyword.term] || 0 });
       }
     });
@@ -626,7 +626,11 @@
     p.options.forEach(function (o) {
       if (!o.on) return;
       if (o.kind === "headline") doc.basics.headline = o.text;
-      else if (o.kind === "sibling") setPath(doc, o.path, o.text);
+      else if (o.kind === "sibling") {
+        // Bullets may have moved since the suggestion was made, so find the bullet by its words.
+        var f = iterFields(doc).filter(function (x) { return normalise(x.text) === o.original; })[0];
+        if (f) setPath(doc, f.path, o.text);
+      }
       else if (o.kind === "skill") added.push(o.keyword);
     });
     if (added.length) {

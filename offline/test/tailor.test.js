@@ -52,3 +52,18 @@ test("a post with no skills in it gives no keywords, and a huge one is refused",
   assert.equal(T.analyze("বিক্রয় নির্বাহী নিয়োগ").keywords.length, 0);
   assert.throws(() => T.analyze("x".repeat(T.MAX_JD_CHARS + 1)), (e) => e.tooLong);
 });
+
+test("a ticked mention lands on its own bullet even after the bullets were reordered", () => {
+  const me = { basics: { name: "R" }, experience: [{ role: "Data Intern", bullets: [
+    "Cleaned weekly sales data for 40 shops in Excel", "Built a Power BI dashboard the sales team used", "Wrote SQL queries to check stock levels"] }],
+    skills: [{ group: "", items: ["Excel", "SQL"] }] };
+  const p = T.plan(me, X.jds["demo_jd.txt"]);
+  const sib = p.options.find((o) => o.kind === "sibling");
+  assert.ok(sib);
+  sib.on = true;
+  const bullets = T.build(p).doc.experience[0].bullets;
+  assert.equal(bullets.length, 3);
+  assert.ok(bullets.includes(sib.text));
+  assert.ok(bullets.some((b) => b.startsWith("Cleaned weekly sales data")));
+  assert.equal(new Set(bullets).size, 3);
+});
