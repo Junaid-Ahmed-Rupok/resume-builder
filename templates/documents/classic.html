@@ -1,6 +1,5 @@
 {% load documents %}{# Classic: centred serif header, small caps headings, conservative. #}
-<link rel="stylesheet" href="/static/css/resume-print.css">
-<style>
+{% include "documents/_styles.html" %}<style>
 .doc--classic { font-family: "Doc Serif", "Doc Serif Bangla", serif; font-size: 10.3pt; }
 .doc--classic .head { text-align: center; margin-bottom: 8pt; }
 .doc--classic .name { color: var(--accent, #111827); font-size: 20pt; font-weight: 700; letter-spacing: 0.02em; }

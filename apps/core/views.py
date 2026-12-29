@@ -201,7 +201,7 @@ def example(request, slug):
     others = [e for e in EXAMPLES if e["slug"] != slug][:4]
     return render(request, "core/example.html", {
         "ex": ex, "doc_type": doc["doc_type"], "others": others,
-        "doc_html": render_document_html(ex["template"], doc, show_footer=False),
+        "doc_html": render_document_html(ex["template"], doc, show_footer=False, web=True),
     })
 
 

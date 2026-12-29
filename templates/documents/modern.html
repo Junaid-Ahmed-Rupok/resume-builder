@@ -1,6 +1,5 @@
 {% load documents %}{# Modern: one column, indigo accents, sans-serif. ATS-friendly: real text, single column, standard headings. #}
-<link rel="stylesheet" href="/static/css/resume-print.css">
-<style>
+{% include "documents/_styles.html" %}<style>
 .doc--modern { font-family: "Doc Sans", "Doc Bangla", sans-serif; }
 .doc--modern .head { border-bottom: 2.2pt solid var(--accent, #4338CA); padding-bottom: 8pt; margin-bottom: 10pt; }
 .doc--modern .name { font-size: 22pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }

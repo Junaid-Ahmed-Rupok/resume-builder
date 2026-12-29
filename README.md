@@ -14,7 +14,7 @@ publications formatted in APA (American Psychological Association) or IEEE (Inst
 and Electronics Engineers) style and your name in bold.
 
 - Brings in an old resume from PDF, Word or pasted text
-- Resume check that says what to fix first, as you type
+- Resume check that finds spelling slips and weak lines as you type, and takes you to each one
 - Seven templates in eight colours, in English and Bangla
 - Free PDF download, no account needed; Word (.docx) export with Premium
 - Job tracker, cover letters, and a saved version of your resume for each job
@@ -28,7 +28,7 @@ WeasyPrint for PDFs, Huey for background jobs. Runs in Docker.
 
 ![The editor, with the resume check](docs/screenshots/site-editor.png)
 
-**Put it online for free and make a first sale:** [docs/first-sale.md](docs/first-sale.md)
+**Put it online for free and make a first sale:** [docs/first-sale.md](docs/first-sale.md). **Why it works the way it does:** [docs/ux-research.md](docs/ux-research.md)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Junaid-Ahmed-Rupok/resume-builder)
 

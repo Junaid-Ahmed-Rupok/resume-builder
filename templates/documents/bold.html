@@ -1,6 +1,5 @@
 {% load documents %}{# Bold (Premium): a coloured band on top, skills as tags. Same look as the offline apps. #}
-<link rel="stylesheet" href="/static/css/resume-print.css">
-<style>
+{% include "documents/_styles.html" %}<style>
 .doc--bold { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 10pt;  }
 .doc--bold .band { background: var(--accent, #E11D48); color: #fff; border-radius: 6pt; padding: 14pt 16pt 12pt; margin-bottom: 4pt; }
 .doc--bold .name { font-size: 24pt; font-weight: 700; letter-spacing: -0.015em; line-height: 1.08; }

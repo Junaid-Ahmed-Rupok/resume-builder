@@ -182,7 +182,8 @@ def upgrade(doc: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 _SAFE_URL = re.compile(r"^(https?://|mailto:)[^\s<>\"']+$", re.I)
-_CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+# Characters that Word files, PDFs and UTF-8 can't hold: control codes, half an emoji (a lone surrogate), non-characters.
+_CTRL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff\ufffe\uffff]")
 
 
 def safe_url(value: str) -> str:

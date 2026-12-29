@@ -1,6 +1,5 @@
 {% load documents %}{# Minimal: lots of white space, left label column, grey hierarchy. #}
-<link rel="stylesheet" href="/static/css/resume-print.css">
-<style>
+{% include "documents/_styles.html" %}<style>
 .doc--minimal { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 9.6pt; color: #1F2937; }
 .doc--minimal .name { color: var(--accent, #1F2937); font-size: 19pt; font-weight: 600; letter-spacing: -0.01em; }
 .doc--minimal .headline { color: #4B5563; margin-top: 1pt; }
@@ -32,7 +31,7 @@
     {% for p in doc.projects %}<div class="entry"><table class="grid2"><tr><td class="when">{{ p.link }}</td><td><p class="role">{{ p.name }}</p><ul class="bullets">{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul></td></tr></table></div>{% endfor %}
   </section>{% endif %}
   {% if doc.skills %}<section class="section"><h2 class="sec-title">{{ "Skills"|doclabel:doc.lang }}</h2>
-    <table class="grid2">{% for s in doc.skills %}<tr><td class="when">{{ s.group }}</td><td>{{ s.items|join:", " }}</td></tr>{% endfor %}</table>
+    <table class="grid2 skills">{% for s in doc.skills %}<tr><td class="when">{{ s.group }}</td><td>{{ s.items|join:", " }}</td></tr>{% endfor %}</table>
   </section>{% endif %}
   {% if show_footer %}<p class="made-with">Made with {{ site_name|default:"Seamline" }}</p>{% endif %}
 </article>

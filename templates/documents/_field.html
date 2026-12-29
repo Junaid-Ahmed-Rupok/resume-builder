@@ -5,8 +5,14 @@
       <label class="label" :for="fid({{ idp }}, f.key)" x-text="f.label"></label>
       <input class="input" :id="fid({{ idp }}, f.key)" :type="f.type === 'email' ? 'email' : (f.type === 'url' ? 'url' : 'text')"
              :maxlength="f.max" :placeholder="f.placeholder" x-model="{{ obj }}[f.key]"
-             @beforeinput="snapshot(false)" @input="changed()" :aria-describedby="f.tip ? fid({{ idp }}, f.key, 'tip') : null"
+             @beforeinput="snapshot(false)" @input="changed()" @blur="touched[fid({{ idp }}, f.key)] = true"
+             :inputmode="f.key === 'phone' ? 'tel' : null" :autocomplete="{{ obj }} === doc.basics ? ({ name: 'name', email: 'email', phone: 'tel' })[f.key] || 'off' : 'off'"
+             :spellcheck="!['name', 'email', 'phone', 'company', 'school'].includes(f.key)"
+             :aria-invalid="problem(fid({{ idp }}, f.key), f.key, {{ obj }}[f.key], {{ obj }}) ? 'true' : null"
+             :aria-describedby="[f.tip && fid({{ idp }}, f.key, 'tip'), problem(fid({{ idp }}, f.key), f.key, {{ obj }}[f.key], {{ obj }}) && fid({{ idp }}, f.key, 'note')].filter(Boolean).join(' ') || null"
              :lang="f.key === 'name_bn' ? 'bn' : null">
+      <p x-show="problem(fid({{ idp }}, f.key), f.key, {{ obj }}[f.key], {{ obj }})" x-cloak role="status" class="mt-1.5 flex items-start gap-1.5 text-sm text-miss-fg" :id="fid({{ idp }}, f.key, 'note')">{% icon "circle-alert" "size-4 mt-0.5 shrink-0" %}<span><span x-text="(problem(fid({{ idp }}, f.key), f.key, {{ obj }}[f.key], {{ obj }}) || {}).text"></span>
+        <button type="button" class="ml-1 font-semibold underline" x-show="(problem(fid({{ idp }}, f.key), f.key, {{ obj }}[f.key], {{ obj }}) || {}).fix" @click="useFix({{ obj }}, f.key, problem(fid({{ idp }}, f.key), f.key, {{ obj }}[f.key], {{ obj }}).fix)">Use this</button></span></p>
       <p x-show="f.tip" class="mt-1 text-xs text-ink-700" :id="fid({{ idp }}, f.key, 'tip')" x-text="f.tip"></p>
     </div>
   </template>
@@ -56,14 +62,14 @@
             <span class="mt-2.5 cursor-grab text-ink-500" title="Drag to reorder">{% icon "grip-vertical" "size-4" %}</span>
             <label class="sr-only" :for="fid({{ idp }}, f.key, j)" x-text="f.label + ' ' + (j + 1)"></label>
             <textarea class="input min-h-11 text-sm" rows="2" :id="fid({{ idp }}, f.key, j)" :placeholder="f.placeholder"
-                      x-model="{{ obj }}[f.key][j]" @beforeinput="snapshot(false)" @input="changed()"></textarea>
+                      spellcheck="true" x-model="{{ obj }}[f.key][j]" @beforeinput="snapshot(false)" @input="changed()"></textarea>
             <div class="flex shrink-0 flex-col">
-              <button type="button" class="rounded p-1 text-ink-700 hover:bg-ink-100 disabled:opacity-30" :disabled="j === 0"
+              <button type="button" class="rounded p-1.5 text-ink-700 hover:bg-ink-100 disabled:opacity-30" :disabled="j === 0"
                       @click="moveItem({{ obj }}[f.key], j, j - 1)" :aria-label="'Move line ' + (j + 1) + ' up'">{% icon "arrow-left" "size-4 rotate-90" %}</button>
-              <button type="button" class="rounded p-1 text-ink-700 hover:bg-ink-100 disabled:opacity-30" :disabled="j === {{ obj }}[f.key].length - 1"
+              <button type="button" class="rounded p-1.5 text-ink-700 hover:bg-ink-100 disabled:opacity-30" :disabled="j === {{ obj }}[f.key].length - 1"
                       @click="moveItem({{ obj }}[f.key], j, j + 1)" :aria-label="'Move line ' + (j + 1) + ' down'">{% icon "arrow-right" "size-4 rotate-90" %}</button>
             </div>
-            <button type="button" class="mt-1.5 rounded p-1 text-ink-700 hover:bg-red-50 hover:text-miss-fg"
+            <button type="button" class="mt-1 rounded p-2 text-ink-700 hover:bg-red-50 hover:text-miss-fg"
                     @click="removeLine({{ obj }}, f.key, j)" :aria-label="'Remove line ' + (j + 1)">{% icon "trash-2" "size-4" %}</button>
           </li>
         </template>
@@ -92,8 +98,9 @@
       <template x-for="(link, j) in {{ obj }}[f.key]" :key="rev + '-' + j">
         <div class="mb-2 grid grid-cols-[1fr_1.4fr_auto] gap-2">
           <input class="input text-sm" :aria-label="'Link ' + (j + 1) + ' text'" placeholder="linkedin.com/in/you" x-model="link.label" @beforeinput="snapshot(false)" @input="changed()">
-          <input class="input text-sm" type="url" :aria-label="'Link ' + (j + 1) + ' address'" placeholder="https://…" x-model="link.url" @beforeinput="snapshot(false)" @input="changed()">
+          <input class="input text-sm" type="url" :aria-label="'Link ' + (j + 1) + ' address'" placeholder="https://…" x-model="link.url" @beforeinput="snapshot(false)" @input="changed()" @blur="touched['link-' + j] = true" :aria-invalid="problem('link-' + j, 'url', link.url) ? 'true' : null">
           <button type="button" class="rounded p-2 text-ink-700 hover:bg-red-50" @click="removeLine({{ obj }}, f.key, j)" :aria-label="'Remove link ' + (j + 1)">{% icon "trash-2" "size-4" %}</button>
+          <p x-show="problem('link-' + j, 'url', link.url)" x-cloak role="status" class="col-span-3 text-sm text-miss-fg" x-text="(problem('link-' + j, 'url', link.url) || {}).text"></p>
         </div>
       </template>
       <button type="button" class="btn-ghost btn-sm" @click="addLink()">{% icon "plus" "size-4" %}Add a link</button>

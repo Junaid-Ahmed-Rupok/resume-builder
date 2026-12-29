@@ -88,6 +88,10 @@
         step: 0,
         tab: "edit",
         side: "check",               // the right-hand panel: check | tailor
+        allChecks: false,            // the check shows three things at a time until asked for more
+        glance: false,               // "first glance": fade everything recruiters don't look at first
+        touched: {},                 // boxes the person has left; only those show a problem
+        preview: "idle",             // idle | busy | failed
         incoming: { text: "", busy: false, error: "", leftover: [] },
         rev: 0,
         saveState: "idle",          // idle | saving | saved | error
@@ -115,6 +119,7 @@
         _accountTimer: null,
         _toastTimer: null,
         _reTimer: null,
+        _previewTimer: null,
 
         init: function () {
           var doc = null;
@@ -133,18 +138,36 @@
               if (p === "A4" || p === "Letter") this.pageSize = p;
             } catch (e) { /* storage blocked: work in memory */ }
           }
-          // Opened from an example page: start from that example (asking first if a draft is here).
+          // Opened from an example page: start from that example. A draft already here is one Undo away.
+          var replaced = null;
           if (cfg.example && !cfg.initial && !this.tooNew) {
-            if (!doc || window.confirm("Start from this example? It replaces the draft saved in this browser.")) {
-              doc = clone(cfg.example);
-              if (cfg.exampleTemplate) this.template = cfg.exampleTemplate;
-            }
+            if (doc) replaced = JSON.stringify({ doc: doc, template: this.template });
+            doc = clone(cfg.example);
+            if (cfg.exampleTemplate) this.template = cfg.exampleTemplate;
           }
           if (!doc) { doc = clone(cfg.sample); this.isSample = !this.tooNew; }
           this._autoClaim = !!cfg.claim && !this.isSample && !this.tooNew;
           this.doc = this.normalise(doc);
           if (!this.isSample && !this.tooNew) this.saveState = "saved";
           var self = this;
+          if (replaced) {
+            this.undoStack.push(replaced);
+            this.say("Started from the example. Your own draft is one Undo away.", true, 15000);
+          }
+          // Say when the preview is behind, and catch up by itself.
+          var onPreview = function (name, state) {
+            document.body.addEventListener(name, function (e) {
+              if (e.target.id !== "preview-form") return;
+              self.preview = state;
+              clearTimeout(self._previewTimer);
+              if (state === "failed") self._previewTimer = setTimeout(function () { self.refreshPreview(); }, 6000);
+            });
+          };
+          onPreview("htmx:beforeRequest", "busy");
+          onPreview("htmx:afterOnLoad", "idle");
+          onPreview("htmx:sendError", "failed");
+          onPreview("htmx:timeout", "failed");
+          window.addEventListener("online", function () { self.refreshPreview(); });
           // htmx starts listening on DOMContentLoaded; ask for the first preview after that.
           var first = function () { setTimeout(function () { self.refreshPreview(); }, 0); };
           if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", first); else first();
@@ -205,8 +228,57 @@
           return this.schema.sections.filter(function (s) { return !s.templates || s.templates.indexOf(t) >= 0; });
         },
         get check() {
-          return this.doc && this.docType !== "academic" ? window.seamlineReview(this.doc) : { score: 0, items: [], good: [] };
+          return this.doc && this.docType !== "academic" ? window.seamlineReview(this.doc, this.isSample ? null : cfg.sample) : { score: 0, items: [], good: [] };
         },
+        get shownChecks() { return this.allChecks ? this.check.items : this.check.items.slice(0, 3); },
+        /* What would embarrass someone in a sent resume. Shown at the download button; it never blocks. */
+        get beforeSending() {
+          if (this.docType === "academic") return [];
+          if (this.isSample) return [{ text: "This is still our sample", why: "Ayesha's name and jobs will be on the PDF." }];
+          return this.check.items.filter(function (i) { return i.cost >= 12 || i.fixes; }).slice(0, 3);
+        },
+        /* The problem to show under a box, once the person has left it. */
+        problem: function (id, key, value, item) {
+          return this.touched[id] ? window.seamlineFieldProblem(key, value, item) : null;
+        },
+        useFix: function (obj, key, value) { this.before(); obj[key] = value; this.changed(); },
+        fixSpelling: function (item) {
+          var self = this, paths = {};
+          this.before();
+          item.fixes.forEach(function (f) { paths[f.path] = paths[f.path] || []; paths[f.path].push(f); });
+          Object.keys(paths).forEach(function (path) {
+            var now = getPath(self.doc, path);
+            if (typeof now !== "string") return;
+            setPath(self.doc, path, paths[path].length === 1 && paths[path][0].bad === now ? paths[path][0].good : window.seamlineSpelling.correct(now));
+          });
+          this.rev++;
+          this.changed();
+          this.say("Fixed " + item.fixes.length + (item.fixes.length === 1 ? " slip" : " slips"), true);
+        },
+        /* From a finding to the exact line it's about. */
+        showMe: function (item) {
+          var self = this, m = /^(\w+)(?:\[(\d+)\])?(?:\.(\w+))?(?:\[(\d+)\])?$/.exec(item.path || "");
+          this.goToSection(item.section);
+          this.downloadOpen = false;
+          if (!m) return;
+          var parts = [m[1], m[2], m[3]].concat(m[3] === "items" ? [] : [m[4]]).filter(function (x) { return x !== undefined; });
+          setTimeout(function () {
+            var el = document.getElementById(self.fid.apply(self, parts));
+            if (!el) return;
+            el.focus({ preventScroll: true });
+            el.scrollIntoView({ block: "center" });
+            el.classList.add("found");
+            setTimeout(function () { el.classList.remove("found"); }, 2200);
+          }, 60);
+        },
+        /* One line on when to use the chosen template, so nobody has to compare all of them. */
+        get templateAdvice() {
+          return { modern: "Modern suits most jobs. Not sure? Stay with this one.", classic: "Classic suits banks, law firms and government offices.",
+            minimal: "Minimal suits senior roles with a lot to say.", bd: "Bangladesh format has personal details and a declaration, for local employers.",
+            bold: "Bold suits marketing, sales and start-ups.", sidebar: "Sidebar suits a resume a person opens first. For online application forms, pick a one-column template." }[this.template] || "";
+        },
+        /* A template that needs Premium to download, chosen by someone on Free. */
+        get lockedTemplate() { return (cfg.locked || []).indexOf(this.template) >= 0; },
         get current() { return this.sections[Math.min(this.step, this.sections.length - 1)]; },
         visibleFields: function (fields) {
           var t = this.template;
@@ -218,9 +290,12 @@
           if (s.kind === "text") return hasContent(this.doc.basics[s.field.key]);
           return hasContent(this.doc[s.key]);
         },
+        /* Progress counts what a resume needs. Optional sections never hold it below 100%. */
+        optional: function (s) { return this.docType === "academic" ? ["basics", "education"].indexOf(s.key) < 0 : ["languages", "projects", "personal", "interests"].indexOf(s.key) >= 0; },
         get progress() {
-          var self = this, list = this.sections;
-          var done = list.filter(function (s) { return self.filled(s); }).length;
+          var self = this;
+          var list = this.sections.filter(function (s) { return !self.optional(s); });
+          var done = list.filter(function (s) { return self.filled(s) || (s.key === "experience" && hasContent(self.doc && self.doc.projects)); }).length;
           return { done: done, total: list.length, pct: Math.round((done / Math.max(1, list.length)) * 100) };
         },
         go: function (i) {
@@ -363,7 +438,7 @@
           if (this.step >= this.sections.length) this.step = this.sections.length - 1;
           this.scheduleSave();
           this.refreshPreview();
-          this.say("Template changed. Your text stays the same.");
+          this.say("Template changed. Your text stays the same.", true);
         },
         setAccent: function (colour) {
           this.before();
@@ -724,11 +799,11 @@
         },
 
         /* ---------- messages ---------- */
-        say: function (text, withUndo) {
+        say: function (text, withUndo, ms) {
           var self = this;
           this.toast = { text: text, undo: !!withUndo };
           clearTimeout(this._toastTimer);
-          this._toastTimer = setTimeout(function () { self.toast = null; }, withUndo ? 7000 : 3000);
+          this._toastTimer = setTimeout(function () { self.toast = null; }, ms || (withUndo ? 9000 : 4000));
         },
       };
     });

@@ -11,5 +11,5 @@
     {% endif %}
   {% endif %}
   {% if attrs.errors %}<p class="mt-1 text-sm text-miss-fg">{% for e in attrs.errors %}{{ e }} {% endfor %}</p>{% endif %}
-  {% if slots.help_text %}<p class="mt-1 text-xs text-ink-700">{% slot help_text %}{% endslot %}</p>{% endif %}
+  {% if slots.help_text %}<div class="help mt-1 text-xs text-ink-700">{% slot help_text %}{% endslot %}</div>{% endif %}
 </div>

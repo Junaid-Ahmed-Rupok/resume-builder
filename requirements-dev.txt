@@ -2,3 +2,4 @@
 pytest==8.*
 pytest-django==4.*
 pypdf==5.*               # tests: page counts, fonts and reading order of our PDFs
+hypothesis==6.*            # tests: rules that must hold for any input

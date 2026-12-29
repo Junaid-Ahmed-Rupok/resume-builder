@@ -4,7 +4,7 @@
 <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"4..","swap":true,"error":false},{"code":"...","swap":false,"error":true}],"includeIndicatorStyles":false}'>{% endblock %}
 {% block body %}
 {{ editor_config|json_script:"editor-config" }}
-<div x-data="editor" x-cloak class="flex min-h-screen flex-col bg-white">
+<div x-data="editor" x-cloak id="editor" class="flex min-h-screen flex-col bg-white">
 
   {# ---------- Top bar ---------- #}
   <header class="sticky top-0 z-30 border-b border-ink-200 bg-white">
@@ -56,6 +56,14 @@
               <button type="button" class="btn-ghost btn-sm" :class="pageSize === 'A4' && 'ring-2 ring-primary-600'" @click="setPageSize('A4')">A4</button>
               <button type="button" class="btn-ghost btn-sm" :class="pageSize === 'Letter' && 'ring-2 ring-primary-600'" @click="setPageSize('Letter')">US Letter</button>
             </div>
+            <div x-show="beforeSending.length" class="mt-3 rounded-md bg-weak-bg p-3 text-weak-fg">
+              <p class="font-semibold">Before you send it</p>
+              <ul class="mt-1.5 space-y-2"><template x-for="item in beforeSending" :key="item.text"><li>
+                <span class="block font-medium" x-text="item.text"></span><span class="block text-xs" x-text="item.why"></span>
+                <button type="button" class="py-1 text-xs font-semibold underline" x-show="item.fixes" @click="fixSpelling(item)">Fix it</button>
+                <button type="button" class="py-1 text-xs font-semibold underline" x-show="!item.fixes && item.section" @click="showMe(item)">Take me there</button>
+              </li></template></ul>
+            </div>
             <button type="button" class="btn-primary mt-3 w-full" @click="download()">{% icon "file-down" "size-4" %}Make my PDF (<span x-text="pageSize === 'A4' ? 'A4' : 'US Letter'"></span>)</button>
             <div class="mt-3" id="export-slot"><div id="export-status"></div></div>
             {% if premium %}
@@ -85,16 +93,16 @@
     <section aria-label="Edit" class="border-r border-ink-200 bg-white" :class="tab === 'edit' ? 'block' : 'hidden lg:block'">
       <div class="border-b border-ink-200 px-4 py-3">
         <div class="flex items-center justify-between text-xs text-ink-700">
-          <span><span x-text="progress.done"></span> of <span x-text="progress.total"></span> sections filled</span>
+          <span x-text="progress.done === progress.total ? 'Every essential section is filled' : progress.done + ' of ' + progress.total + ' essential sections filled'"></span>
           <span x-text="progress.pct + '%'"></span>
         </div>
-        <div class="mt-1.5 h-1.5 rounded-full bg-ink-100" role="progressbar" aria-label="Sections filled" :aria-valuenow="progress.pct" aria-valuemin="0" aria-valuemax="100">
+        <div class="mt-1.5 h-1.5 rounded-full bg-ink-100" role="progressbar" aria-label="Essential sections filled" :aria-valuenow="progress.pct" aria-valuemin="0" aria-valuemax="100">
           <div class="h-1.5 rounded-full bg-accent-700 transition-all" :style="'width:' + progress.pct + '%'"></div>
         </div>
       </div>
       <nav aria-label="Sections" class="flex gap-1 overflow-x-auto border-b border-ink-200 px-3 py-2 text-sm font-medium">
         <template x-for="(s, i) in sections" :key="s.key">
-          <button type="button" class="flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1.5" @click="go(i)"
+          <button type="button" class="flex shrink-0 items-center gap-1 rounded-md px-2.5 py-2" @click="go(i)"
                   :aria-current="i === step ? 'step' : null" :class="i === step ? 'bg-primary-50 text-primary-800' : 'text-ink-700 hover:bg-ink-50'">
             <span x-show="filled(s)" class="text-accent-700">{% icon "circle-check" "size-3.5" %}</span><span x-text="s.title"></span>
           </button>
@@ -117,7 +125,7 @@
         <div class="space-y-4 p-4">
           <div class="flex items-baseline justify-between gap-2">
             <h1 id="section-heading" tabindex="-1" class="text-lg font-semibold outline-none" x-text="current.title"></h1>
-            <span class="text-xs text-ink-700">Step <span x-text="step + 1"></span> of <span x-text="sections.length"></span></span>
+            <span class="text-xs text-ink-700"><span x-show="optional(current)">Optional. </span>Step <span x-text="step + 1"></span> of <span x-text="sections.length"></span></span>
           </div>
 
           {# Contact #}
@@ -222,7 +230,26 @@
           </div>
           {% else %}<span class="text-xs text-primary-200">Dashed lines show where pages end</span>{% endif %}
         </div>
-        <div id="preview-box" class="w-full">
+        {% if doc_type != 'academic' %}
+        <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-primary-100">
+          <button type="button" class="inline-flex items-center gap-2 rounded-full px-3.5 py-2 font-semibold ring-1 transition-colors" :class="glance ? 'bg-marigold-400 text-primary-950 ring-marigold-400' : 'text-white ring-primary-300/60 hover:bg-white/10'" :aria-pressed="glance ? 'true' : 'false'" @click="glance = !glance">{% icon "eye" "size-4" %}First glance</button>
+          <p class="min-w-0 flex-1 basis-56" x-text="glance ? 'What stays bright is what recruiters look at first: name, titles, employers and dates. Does it say you fit the job?' : templateAdvice"></p>
+        </div>
+        <div x-show="lockedTemplate" x-cloak class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md bg-white/10 px-4 py-3 text-sm text-white">
+          <p class="min-w-0 flex-1 basis-56">Try this template as long as you like. Downloading it needs Premium.</p>
+          <button type="button" class="py-1 font-semibold underline" @click="setTemplate('modern')">Use Modern, it's free</button><a class="py-1 font-semibold text-marigold-300 underline" href="{% url 'pricing' %}">See Premium</a>
+        </div>
+        {% endif %}
+        <div class="mb-4 flex flex-wrap items-center gap-3 text-sm text-white lg:hidden">
+          <label class="flex items-center gap-2">Page language
+            <select class="rounded-md border border-primary-300 bg-primary-900 px-2 py-2 text-sm" :value="doc && doc.lang" @change="doc.lang = $event.target.value; changed()"><option value="en">English</option><option value="bn" lang="bn">বাংলা</option></select></label>
+          <label class="flex items-center gap-2 sm:hidden">Paper
+            <select class="rounded-md border border-primary-300 bg-primary-900 px-2 py-2 text-sm" :value="pageSize" @change="setPageSize($event.target.value)"><option value="A4">A4</option><option value="Letter">US Letter</option></select></label>
+        </div>
+        <div x-show="preview === 'failed'" x-cloak role="status" class="mb-4 flex flex-wrap items-center gap-3 rounded-md bg-weak-bg px-4 py-3 text-sm text-weak-fg">
+          <p class="min-w-0 flex-1 basis-56">The preview can't reach our server. Your text is safe, and we'll keep trying.</p><button type="button" class="py-1 font-semibold underline" @click="refreshPreview()">Try now</button>
+        </div>
+        <div id="preview-box" class="w-full" :class="{ 'glance': glance, 'is-behind': preview === 'busy' }" :aria-busy="preview === 'busy' ? 'true' : 'false'">
           <div class="mx-auto overflow-hidden">
             <div id="preview-scale" class="preview-scale" aria-live="off">
               <p class="p-6 text-sm text-ink-700">Loading preview…</p>
@@ -233,7 +260,8 @@
     </section>
 
     {# ---------- Right: tailor panel ---------- #}
-    <aside aria-label="{% if doc_type == 'academic' %}Tailor to a program or professor{% else %}Tailor to a job{% endif %}" class="border-l border-ink-200 bg-white" :class="tab === 'tailor' ? 'block' : 'hidden lg:block'">
+    <aside :class="tab === 'tailor' ? 'block' : 'hidden lg:block'" aria-label="{% if doc_type == 'academic' %}Tailor to a program or professor{% else %}Tailor to a job{% endif %}" class="border-l border-ink-200 bg-white">
+      <h1 class="sr-only" x-show="tab === 'tailor'">{% if doc_type == 'academic' %}Tailor to a program or professor{% else %}Improve your resume{% endif %}</h1>
       {% if doc_type == 'academic' %}{% include "tailoring/_program_panel.html" %}{% else %}
       <div role="tablist" aria-label="Improve" class="grid grid-cols-2 border-b border-ink-200 text-sm font-semibold">
         <button type="button" role="tab" :aria-selected="side === 'check'" @click="side = 'check'" class="py-3.5" :class="side === 'check' ? 'shadow-[inset_0_-3px] shadow-marigold-400' : 'text-ink-700 hover:bg-ink-50'">Resume check <span class="tabular-nums text-ink-700" x-text="check.score"></span></button>
@@ -242,12 +270,14 @@
       <div x-show="side === 'check'" class="p-5">
         <canvas class="weave" :data-score="check.score" role="img" aria-label="Threads that straighten as your resume improves"></canvas>
         <p class="mt-3 flex items-baseline gap-2"><span class="font-display text-5xl font-bold tabular-nums" x-text="check.score"></span><span class="text-sm text-ink-700">out of 100</span></p>
-        <p class="mt-1 text-sm text-ink-700" x-text="check.items.length ? (isSample ? 'This is the sample. Bring in your own to see how it does.' : 'Fix these first, biggest gain at the top.') : 'Nothing left to fix here. Now fit it to a job.'"></p>
+        <p class="mt-1 text-sm text-ink-700" x-text="check.items.length ? (isSample ? 'This is the sample. Bring in your own to see how it does.' : 'Press one to go to the line. Biggest gain first.') : 'Nothing left to fix here. Now fit it to a job.'"></p>
         <ol class="mt-5 divide-y divide-ink-200 border-y border-ink-200" x-show="check.items.length">
-          <template x-for="item in check.items" :key="item.text"><li><button type="button" class="group flex w-full items-start gap-3 py-3 text-left" @click="goToSection(item.section)">
+          <template x-for="item in shownChecks" :key="item.text"><li class="py-1"><button type="button" class="group flex w-full items-start gap-3 py-2 text-left" @click="showMe(item)">
             <span class="mt-0.5 shrink-0 rounded-sm bg-marigold-200 px-1.5 text-xs font-bold tabular-nums text-primary-950" x-text="'+' + item.cost"></span>
-            <span><span class="block text-sm font-semibold group-hover:underline" x-text="item.text"></span><span class="block text-sm text-ink-700" x-text="item.why"></span></span></button></li></template>
+            <span><span class="block text-sm font-semibold group-hover:underline" x-text="item.text"></span><span class="block text-sm text-ink-700" x-text="item.why"></span></span></button>
+            <button type="button" x-show="item.fixes" class="btn-ghost btn-sm mb-2 ml-10" @click="fixSpelling(item)">{% icon "check" "size-4" %}<span x-text="item.fixes && item.fixes.length > 1 ? 'Fix all ' + item.fixes.length : 'Fix it'"></span></button></li></template>
         </ol>
+        <button type="button" x-show="check.items.length > 3" class="mt-2 py-2 text-sm font-semibold text-primary-700 underline" @click="allChecks = !allChecks" x-text="allChecks ? 'Show the top three' : 'Show ' + (check.items.length - 3) + ' more'"></button>
         <ul class="mt-5 space-y-2 text-sm text-ink-700"><template x-for="g in check.good" :key="g"><li class="flex gap-2">{% icon "check" "size-4 mt-0.5 shrink-0 text-accent-700" %}<span x-text="g"></span></li></template></ul>
         <button type="button" class="btn-primary mt-6 w-full" @click="side = 'tailor'">{% icon "target" "size-4" %}Fit it to a job</button>
         <p class="mt-3 text-xs text-ink-700">Our own checklist, worked out in your browser. It isn't a score any employer uses.</p>
@@ -283,6 +313,16 @@
   </div>
 </div>
 
+{# Something to look at while the editor loads on a slow connection. CSS hides it once Alpine has started. #}
+<div class="editor-loading" role="status">
+  <div class="flex h-14 items-center gap-3 border-b border-ink-200 px-4">{% include "partials/logo.html" with cls="size-7" %}<span class="text-sm font-semibold">Opening the editor…</span></div>
+  <div class="grid lg:grid-cols-[minmax(320px,420px)_minmax(0,1fr)]">
+    <div class="space-y-4 p-4" aria-hidden="true"><div class="h-5 w-32 rounded bg-ink-100"></div><div class="h-11 rounded-md bg-ink-100"></div><div class="h-11 rounded-md bg-ink-100"></div><div class="h-11 rounded-md bg-ink-100"></div></div>
+    <div class="desk hidden min-h-screen p-8 lg:block" aria-hidden="true"><div class="mx-auto h-[70vh] max-w-xl bg-white/90"></div></div>
+  </div>
+  <noscript><p class="p-4 text-sm">The editor needs JavaScript. Turn it on in your browser's settings and reload this page.</p></noscript>
+</div>
+
 {# Hidden forms that carry the document to the server. #}
 <form id="preview-form" hidden hx-post="{% url 'documents:preview' %}" hx-trigger="docchange from:body delay:300ms"
       hx-target="#preview-scale" hx-swap="innerHTML" hx-sync="this:replace"
@@ -300,6 +340,7 @@
 {% block scripts %}
 <script src="{% static 'vendor/htmx-2.0.4.min.js' %}" defer></script>
 <script src="{% static 'js/loom.js' %}" defer></script>
+<script src="{% static 'js/spelling.js' %}" defer></script>
 <script src="{% static 'js/review.js' %}" defer></script>
 <script src="{% static 'js/editor.js' %}" defer></script>
 <script src="{% static 'vendor/alpine-3.14.9.min.js' %}" defer></script>

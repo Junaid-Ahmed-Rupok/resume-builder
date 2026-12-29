@@ -1,6 +1,5 @@
 {% load documents %}{# Bangladesh convention: optional photo, personal details, Bangla-friendly line height. #}
-<link rel="stylesheet" href="/static/css/resume-print.css">
-<style>
+{% include "documents/_styles.html" %}<style>
 .doc--bd { font-family: "Doc Sans", "Doc Bangla", sans-serif; font-size: 10pt; line-height: 1.55; }
 .doc--bd .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12pt; border-bottom: 1.5pt solid var(--accent, #0F766E); padding-bottom: 8pt; }
 .doc--bd .name { font-size: 20pt; font-weight: 700; line-height: 1.15; }

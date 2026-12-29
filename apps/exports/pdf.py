@@ -24,9 +24,9 @@ PUB_GROUPS = [("journal", "Journal articles"), ("conference", "Conference papers
               ("preprint", "Preprints"), ("thesis", "Theses"), ("other", "Other publications")]
 
 
-def document_context(doc: dict, *, show_footer: bool = True) -> dict:
-    """Everything a document template needs, derived from the JSON document."""
-    ctx = {"doc": doc, "show_footer": show_footer, "site_name": getattr(settings, "SITE_NAME", "Seamline")}
+def document_context(doc: dict, *, show_footer: bool = True, web: bool = False) -> dict:
+    """Everything a document template needs, derived from the JSON document. `web`: for a browser, not a PDF."""
+    ctx = {"doc": doc, "show_footer": show_footer, "web": web, "site_name": getattr(settings, "SITE_NAME", "Seamline")}
     pubs = doc.get("publications") or []
     pub_name = (doc.get("basics") or {}).get("pub_name") or ""
     style = doc.get("cite_style") or "apa"

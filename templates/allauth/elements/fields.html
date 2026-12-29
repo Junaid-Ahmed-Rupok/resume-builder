@@ -3,12 +3,13 @@
 {% for f in attrs.form.visible_fields %}
 <div>
   {% if f.widget_type == "checkbox" %}
-    <label class="flex items-center gap-2 text-sm">{{ f }} {{ f.label }}</label>
+    <label class="inline-flex min-h-8 items-center gap-2.5 text-sm">{{ f }} {{ f.label }}</label>
   {% else %}
     <label class="label" for="{{ f.id_for_label }}">{{ f.label }}</label>
     {{ f }}
+    {% if f.name == "password" %}<p class="mt-1.5"><a class="inline-block py-1.5 text-sm text-primary-700 underline" href="{% url 'account_reset_password' %}">Forgot your password?</a></p>{% endif %}
   {% endif %}
   {% if f.errors %}<p class="mt-1 text-sm text-miss-fg">{{ f.errors|join:" " }}</p>{% endif %}
-  {% if f.help_text %}<p class="mt-1 text-xs text-ink-700">{{ f.help_text|safe }}</p>{% endif %}
+  {% if f.help_text and f.name != "password" %}<div class="help mt-1 text-xs text-ink-700">{{ f.help_text|safe }}</div>{% endif %}
 </div>
 {% endfor %}

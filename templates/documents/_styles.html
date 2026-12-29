@@ -1,0 +1,2 @@
+{% load static %}{# The PDF gets the full fonts by plain path (WeasyPrint reads our static folder); browsers get small, cacheable ones. #}
+{% if web %}<link rel="stylesheet" href="{% static 'css/resume-fonts-web.css' %}"><link rel="stylesheet" href="{% static 'css/resume-print.css' %}">{% else %}<link rel="stylesheet" href="/static/css/resume-fonts-print.css"><link rel="stylesheet" href="/static/css/resume-print.css">{% endif %}

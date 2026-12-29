@@ -1,0 +1,16 @@
+/* Document fonts for WeasyPrint: the full files, embedded in the PDF. The browser gets resume-fonts-web.css. */
+@font-face { font-family: "Doc Sans"; font-weight: 400; src: url("/static/fonts/print/Inter-Regular.otf"); }
+@font-face { font-family: "Doc Sans"; font-weight: 400; font-style: italic; src: url("/static/fonts/print/Inter-Italic.otf"); }
+@font-face { font-family: "Doc Sans"; font-weight: 500; src: url("/static/fonts/print/Inter-Medium.otf"); }
+@font-face { font-family: "Doc Sans"; font-weight: 600; src: url("/static/fonts/print/Inter-SemiBold.otf"); }
+@font-face { font-family: "Doc Sans"; font-weight: 700; src: url("/static/fonts/print/Inter-Bold.otf"); }
+@font-face { font-family: "Doc Bangla"; font-weight: 400; src: url("/static/fonts/print/NotoSansBengali-Regular.ttf"); }
+@font-face { font-family: "Doc Bangla"; font-weight: 500; src: url("/static/fonts/print/NotoSansBengali-Bold.ttf"); }
+@font-face { font-family: "Doc Bangla"; font-weight: 700; src: url("/static/fonts/print/NotoSansBengali-Bold.ttf"); }
+@font-face { font-family: "Doc Serif"; font-weight: 400; src: url("/static/fonts/print/NotoSerif-Regular.ttf"); }
+@font-face { font-family: "Doc Serif"; font-weight: 400; font-style: italic; src: url("/static/fonts/print/NotoSerif-Italic.ttf"); }
+@font-face { font-family: "Doc Serif"; font-weight: 600; src: url("/static/fonts/print/NotoSerif-Bold.ttf"); }
+@font-face { font-family: "Doc Serif"; font-weight: 700; src: url("/static/fonts/print/NotoSerif-Bold.ttf"); }
+@font-face { font-family: "Doc Serif Bangla"; font-weight: 400; src: url("/static/fonts/print/NotoSerifBengali-Regular.ttf"); }
+@font-face { font-family: "Doc Serif Bangla"; font-weight: 600; src: url("/static/fonts/print/NotoSerifBengali-Bold.ttf"); }
+@font-face { font-family: "Doc Serif Bangla"; font-weight: 700; src: url("/static/fonts/print/NotoSerifBengali-Bold.ttf"); }

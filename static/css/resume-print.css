@@ -1,22 +1,7 @@
 /* resume-print.css: shared by every document template, in the live preview AND
    in WeasyPrint. Only CSS that WeasyPrint supports: blocks, tables, simple flex,
-   @page margin boxes, break-* properties. No grid, no transforms, no JS. */
-
-@font-face { font-family: "Doc Sans"; font-weight: 400; src: url("/static/fonts/print/Inter-Regular.otf"); }
-@font-face { font-family: "Doc Sans"; font-weight: 400; font-style: italic; src: url("/static/fonts/print/Inter-Italic.otf"); }
-@font-face { font-family: "Doc Sans"; font-weight: 500; src: url("/static/fonts/print/Inter-Medium.otf"); }
-@font-face { font-family: "Doc Sans"; font-weight: 600; src: url("/static/fonts/print/Inter-SemiBold.otf"); }
-@font-face { font-family: "Doc Sans"; font-weight: 700; src: url("/static/fonts/print/Inter-Bold.otf"); }
-@font-face { font-family: "Doc Bangla"; font-weight: 400; src: url("/static/fonts/print/NotoSansBengali-Regular.ttf"); }
-@font-face { font-family: "Doc Bangla"; font-weight: 500; src: url("/static/fonts/print/NotoSansBengali-Bold.ttf"); }
-@font-face { font-family: "Doc Bangla"; font-weight: 700; src: url("/static/fonts/print/NotoSansBengali-Bold.ttf"); }
-@font-face { font-family: "Doc Serif"; font-weight: 400; src: url("/static/fonts/print/NotoSerif-Regular.ttf"); }
-@font-face { font-family: "Doc Serif"; font-weight: 400; font-style: italic; src: url("/static/fonts/print/NotoSerif-Italic.ttf"); }
-@font-face { font-family: "Doc Serif"; font-weight: 600; src: url("/static/fonts/print/NotoSerif-Bold.ttf"); }
-@font-face { font-family: "Doc Serif"; font-weight: 700; src: url("/static/fonts/print/NotoSerif-Bold.ttf"); }
-@font-face { font-family: "Doc Serif Bangla"; font-weight: 400; src: url("/static/fonts/print/NotoSerifBengali-Regular.ttf"); }
-@font-face { font-family: "Doc Serif Bangla"; font-weight: 600; src: url("/static/fonts/print/NotoSerifBengali-Bold.ttf"); }
-@font-face { font-family: "Doc Serif Bangla"; font-weight: 700; src: url("/static/fonts/print/NotoSerifBengali-Bold.ttf"); }
+   @page margin boxes, break-* properties. No grid, no transforms, no JS.
+   The fonts are in resume-fonts-print.css (PDF) and resume-fonts-web.css (browser). */
 
 @page { size: A4; margin: 15mm 16mm 16mm 16mm; }
 @page :first { margin-top: 13mm; }

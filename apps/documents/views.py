@@ -137,6 +137,7 @@ def editor(request, pk=None):
             "claim": bool(request.GET.get("claim")) and request.user.is_authenticated and not document,
             "canImport": can_import_publications(request.user),
             "canProgram": can_tailor_program(request.user),
+            "locked": sorted(locked_templates(request.user, [k for k, _ in TEMPLATES_BY_TYPE[doc_type]])),
             "urls": {
                 "importResume": reverse("documents:import_resume"),
                 "claim": reverse("documents:claim"),
@@ -169,7 +170,7 @@ def preview(request):
         doc, template, page_size = _read_post(request)
     except BadDocument as exc:
         return _error(request, exc.message, exc.status)
-    html = render_document_html(template, doc, show_footer=show_footer_for(request.user))
+    html = render_document_html(template, doc, show_footer=show_footer_for(request.user), web=True)
     return render(request, "documents/_preview.html", {"doc_html": mark_safe(html), "page_size": page_size})  # noqa: S308 - template output, autoescaped
 
 

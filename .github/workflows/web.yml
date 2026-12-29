@@ -37,6 +37,22 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: pytest -q
+      - run: node --test offline/test/review.test.js
+      - name: Check the pages in a browser (accessibility, errors, weight)
+        env:
+          DJANGO_DEBUG: "True"
+          DJANGO_SECRET_KEY: only-for-this-check
+          DATABASE_URL: sqlite:////tmp/check.sqlite3
+          HUEY_IMMEDIATE: "True"
+        run: |
+          pip install playwright
+          npm install --prefix /tmp/axe axe-core@4 tailwindcss@4 @tailwindcss/cli@4
+          ln -s /tmp/axe/node_modules node_modules
+          npx @tailwindcss/cli -i static/src/input.css -o static/css/app.css --minify
+          python manage.py migrate --noinput
+          (python manage.py runserver --noreload 8000 > /tmp/server.log 2>&1 &)
+          for i in $(seq 30); do curl -sf localhost:8000/livez && break; sleep 1; done
+          python scripts/check_accessibility.py --axe /tmp/axe/node_modules/axe-core/axe.min.js
 
   image:
     needs: test
